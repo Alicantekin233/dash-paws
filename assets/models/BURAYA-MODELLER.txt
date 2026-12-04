@@ -1,0 +1,1 @@
+3D modelleri (.glb) bu klasöre koy. Örnek: kurye.glb, araba.glb, ev.glb
