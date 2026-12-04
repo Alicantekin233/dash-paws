@@ -1,6 +1,6 @@
 # Dash & Paws: Lojistik İmparatorluğu
 
-Tarayıcıda çalışan kargo oyunu (prototip 0.7). Oynamak için: https://alicantekin233.github.io/dash-paws/
+Tarayıcıda çalışan kargo oyunu (prototip 0.8). Oynamak için: https://alicantekin233.github.io/dash-paws/
 
 - `index.html`: oyunun tamamı
 - `lib/`: Three.js r128 ve yükleyiciler (GLTFLoader, RGBELoader, SkeletonUtils), `retarget.js` (animasyon aktarımı)
@@ -16,6 +16,7 @@ Tarayıcıda çalışan kargo oyunu (prototip 0.7). Oynamak için: https://alica
 | `assets/models/kadin.glb` | Mixamo karakteri "Michelle", three.js örnek deposundan; sadeleştirildi | Adobe Mixamo kullanım koşulları |
 | `assets/models/anim.glb` | Mixamo animasyonları (Xbot), three.js örnek deposundan; yalnızca iskelet ve klipler | Adobe Mixamo kullanım koşulları |
 | `assets/env/sehir.hdr` | Poly Haven "Pedestrian Overpass" (three.js örnek deposu) | CC0 |
+| `assets/models/sehir.glb` | KayKit City Builder Bits (Kay Lousberg, kaylousberg.com): binalar, arabalar, sokak lambası, bank, yangın musluğu, çöp konteyneri; Kenney Car Kit ve City Kit (kenney.nl): van, kamyon, SUV, ambulans, spor araba, müstakil ev, apartman. Tek dosyada birleştirildi ve sadeleştirildi | CC0 |
 | `assets/tex/cimen.jpg` | three.js örnek deposu `grasslight-big.jpg` | three.js örnekleri |
 
 Ticari yayından önce her varlığın lisansı ayrıca kontrol edilmeli; Mixamo ve Ready Player Me
