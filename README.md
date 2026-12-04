@@ -1,6 +1,6 @@
 # Dash & Paws: Lojistik İmparatorluğu
 
-Tarayıcıda çalışan kargo oyunu (prototip 1.0). Oynamak için: https://alicantekin233.github.io/dash-paws/
+Tarayıcıda çalışan kargo oyunu (prototip 1.1). Oynamak için: https://alicantekin233.github.io/dash-paws/
 
 - `index.html`: oyunun tamamı
 - `lib/`: Three.js r128 ve yükleyiciler (GLTFLoader, RGBELoader, SkeletonUtils), `retarget.js` (animasyon aktarımı)
