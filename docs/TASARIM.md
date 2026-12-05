@@ -339,3 +339,34 @@ Toplam şube: 30. Ada teslimatları yol mesafesine göre ödenir (+%15 ada payı
 - **Camlar**: trafikteki gerçek araba modellerinde cam üçgenleri dokunun renginden bulunur ve yarı saydam ayrı bir parçaya alınır; gövde iç yüzü görünür. El yapımı arabalarda, tır kabininde ve otobüste kabin içi boşaltıldı (tavan + direkler).
 - Oyuncunun arabası, minibüsü, tırı ve helikopteri de şoförlü görünür; araç içi kamerada (C) şoför gizlenir, iç kokpit yalnızca bu kamerada görünür.
 - Otobüs kapıları kaldırım tarafına (sağ) alındı.
+
+## 20. Giriş, profil ve kayıt (taslak — henüz yapılmadı)
+
+**İlke:** Çocuk hiçbir şey yazmadan 10 saniyede oyuna girer. Oyun çocuktan kişisel veri istemez (ad, e-posta, doğum tarihi, konum, fotoğraf yok). Hesap gerekiyorsa bu **velinin** hesabıdır.
+
+### Akış
+1. **Açılış (2 sn):** logo + kurye köpeği animasyonu, yükleme çubuğu. Uzun metin ve tuş listesi buradan kalkar (tuşlar Ayarlar > Nasıl oynanır'a taşınır).
+2. **Profil seçimi:** cihazdaki profiller avatar kartları olarak (en fazla 4, kardeşler için). Altta "＋ Yeni kurye". Tek profil varsa doğrudan "Devam et".
+3. **Yeni kurye (3 adım, yazı yok):**
+   - Karakter ve renk seç (mevcut görünüm seçici).
+   - Takma ad: hazır listeden üretilir, "🎲 Başka" ile değişir (ör. *Hızlı Panda 42*, *Neşeli Martı 7*). Serbest yazı yok: gerçek isim ve kötü söz girilemez.
+   - Yaş grubu: "6-8 / 9-11 / 12-14" (doğum tarihi değil). Yalnızca zorluk ve ipucu sıklığını ayarlar.
+4. **Oyun modu** (mevcut kurye/serbest seçimi) → **Günlük ödül** (mevcut seri) → şehir.
+
+### İlerlemeyi koruma (isteğe bağlı)
+- **Cihazda otomatik kayıt** (bugünkü gibi). Profil başına ayrı kayıt.
+- **Kayıt kodu** (mevcut DP1 kodu): sunucusuz, cihaz değiştirmek için. Profil kartında "📋 Kodu al / kodla gir".
+- **Veli hesabı (ileride, sunucu gerekir):** Ebeveyn kapısından geçilir, veli Google / Apple / e-posta bağlantısı ile girer. Hesap velinin; çocuk profilleri bunun altında durur, tüm cihazlarda eşitlenir. Sunucuda yalnızca takma ad, avatar, yaş grubu ve oyun ilerlemesi tutulur.
+
+### Ebeveyn kapısı
+Satın alma, mağaza, dış bağlantılar, hesap/kayıt ayarları, "kaydı sil" bu kapının arkasında: "Bir yetişkin çözsün: 7 × 8 = ?" (rastgele, 3 deneme) veya 3 saniye basılı tut. Bugünkü açılış ekranındaki "Kaydı sıfırla" düğmesi buraya taşınır.
+
+### Veli paneli
+Oyun süresi (bugün / bu hafta), günlük süre sınırı (isteğe bağlı, süre dolunca "Kuryemiz dinleniyor" ekranı), mağazayı kapat/aç, profili ve hesabı sil, gizlilik açıklaması (sade Türkçe).
+
+### Çevrimiçi (sonra)
+Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır selam çarkı (T) kullanılır.
+
+### Açık kararlar
+- Veli hesabı için sunucu: Firebase (Google) veya Supabase; ücretsiz katman yeter. Kurulumu veli hesabı adına kullanıcı yapar.
+- Veli hesabı ve veri saklama başlamadan önce KVKK açısından hukuki görüş alınmalı.
