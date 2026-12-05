@@ -330,3 +330,12 @@ Toplam şube: 30. Ada teslimatları yol mesafesine göre ödenir (+%15 ada payı
 - Çevrimiçi ortak kargo havuzu (bkz. 17).
 - Ada temalı özel görevler (kayak dağına kargo, gemiye konteyner, çiftlikten pazara sebze).
 - Köprülerde trafik.
+
+## 19. Sürücüler ve bisiklet (3.1 — yapıldı)
+
+- **Bisiklet**: sele, sele borusu, aynakol, dönen pedallar, jant telleri, gidon ve elcikler. Sürücü iki kemikli IK ile oturur: kalça selede, ayaklar pedalda, eller gidonda. Sele yüksekliği sürücünün bacak boyuna göre ayarlanır. Pedal ve tekerlek hıza göre döner. Trafikteki bisikletliler kask takar. Bacak hesabı yalnızca kameraya 70 m'den yakın bisikletlerde yapılır.
+- **Motosiklet**: sürücü kalçası ölçülerek oturtulur (kadın modelinin havada kalması düzeltildi), eller gidona konur, kask başa takılır.
+- **Şoförler**: her arabada, kamyonda, otobüste ve helikopterde camın ardında şoför oturur, otobüste rastgele yolcular da var. Hepsi 5 instanced çizimle çizilir (koltuk, gömlek, ten, saç, direksiyon), 150 m'den uzakta çizilmez.
+- **Camlar**: trafikteki gerçek araba modellerinde cam üçgenleri dokunun renginden bulunur ve yarı saydam ayrı bir parçaya alınır; gövde iç yüzü görünür. El yapımı arabalarda, tır kabininde ve otobüste kabin içi boşaltıldı (tavan + direkler).
+- Oyuncunun arabası, minibüsü, tırı ve helikopteri de şoförlü görünür; araç içi kamerada (C) şoför gizlenir, iç kokpit yalnızca bu kamerada görünür.
+- Otobüs kapıları kaldırım tarafına (sağ) alındı.
