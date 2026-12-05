@@ -356,7 +356,7 @@ Toplam şube: 30. Ada teslimatları yol mesafesine göre ödenir (+%15 ada payı
 ### İlerlemeyi koruma (isteğe bağlı)
 - **Cihazda otomatik kayıt** (bugünkü gibi). Profil başına ayrı kayıt.
 - **Kayıt kodu** (mevcut DP1 kodu): sunucusuz, cihaz değiştirmek için. Profil kartında "📋 Kodu al / kodla gir".
-- **Veli hesabı (ileride, sunucu gerekir):** Ebeveyn kapısından geçilir, veli Google / Apple / e-posta bağlantısı ile girer. Hesap velinin; çocuk profilleri bunun altında durur, tüm cihazlarda eşitlenir. Sunucuda yalnızca takma ad, avatar, yaş grubu ve oyun ilerlemesi tutulur.
+- **Sunucu ve hesap yok (karar):** hiçbir veri sunucuda tutulmaz. Cihaz değiştirmek için yalnızca kayıt kodu kullanılır.
 
 ### Ebeveyn kapısı
 Satın alma, mağaza, dış bağlantılar, hesap/kayıt ayarları, "kaydı sil" bu kapının arkasında: "Bir yetişkin çözsün: 7 × 8 = ?" (rastgele, 3 deneme) veya 3 saniye basılı tut. Bugünkü açılış ekranındaki "Kaydı sıfırla" düğmesi buraya taşınır.
@@ -367,6 +367,6 @@ Oyun süresi (bugün / bu hafta), günlük süre sınırı (isteğe bağlı, sü
 ### Çevrimiçi (sonra)
 Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır selam çarkı (T) kullanılır.
 
-### Açık kararlar
-- Veli hesabı için sunucu: Firebase (Google) veya Supabase; ücretsiz katman yeter. Kurulumu veli hesabı adına kullanıcı yapar.
-- Veli hesabı ve veri saklama başlamadan önce KVKK açısından hukuki görüş alınmalı.
+### Kararlar
+- Veri tutulmaz, hesap ve sunucu yok. Her şey cihazda; taşıma kayıt koduyla.
+- Çevrimiçi özellikler (ileride) gelirse bu karar yeniden ele alınır.
