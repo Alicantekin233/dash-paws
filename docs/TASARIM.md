@@ -218,3 +218,14 @@ Tek teker, drift, gösteri puanı, selam çarkı, hikâyenin son 5 bölümü, ö
 - Olay zamanlayıcıları tek bir `events` yöneticisinde toplanmalı; aynı anda en çok bir büyük olay.
 - Kayıt alanları: `S.mode, S.paws[], S.pawsLv, S.pawsName, S.friends{}, S.album{}, S.badges[], S.story, S.wheelDay, S.petted{day,n}`.
 - Zayıf ekran kartı (Intel UHD) hedeftir: yeni canlıların toplamı 60 çizim çağrısını geçmemeli; güvercin sürüsü tek instanced mesh olmalı.
+
+## 13. Evim ve dükkânım (2.1)
+
+- **Yer:** Başlangıç noktasının hemen doğusundaki mahalle arsası (blok 4,12). Arsada pembe halka ev kapısı, turuncu halka dükkân yeri; haritada da aynı renklerle görünür.
+- **Ev:** Arsa → Küçük ev (2.000 coin) → İki katlı ev (15.000) → Villa (60.000). Her seviye odayı büyütür ve eşya yerini artırır (15 / 30 / 50). Dış boya ücretsiz.
+- **İç mekân:** Kapıda E ile girilir. Oda yukarıdan "bebek evi" gibi görünür; ok tuşları ya da dokunmatik ok tuşlarıyla yürünür, 🔄 Açı ile oda döndürülür.
+- **Eşyalar (19 çeşit):** yatak, kanepe, koltuk, masa, sandalye, sehpa, lambader, saksı, halı, TV, kitaplık, köpek yatağı, kedi ağacı, akvaryum (balıklar yüzer), oyuncak kutusu, buzdolabı, mutfak tezgâhı, piyano, ödül dolabı (rozet sayısı kadar kupa). Para yerleştirince alınır; satınca yarısı geri gelir. Eşyaya dokununca: çevir, renk değiştir, taşı, sat.
+- **Hayvanlar evde:** Paws ve sahip olunan petler odada dolaşır; köpek yatağına ve kedi ağacına kendileri gider.
+- **Dükkân:** Kargo kulübesi (5.000, saatte 40) → Kargo dükkânı (25.000, saatte 150) → Kargo deposu (90.000, saatte 400). Dükkân seviyesi ev seviyesini geçemez. Kasa gerçek saatle dolar, en çok 6 saatlik birikir; dolunca üstünde "Kasa doldu" yazar.
+- **Kayıt kodu:** Ayarlar › Kayıt kodu. İlerleme sıkıştırılıp kod olarak verilir; başka cihazda yapıştırılınca geri yüklenir.
+- **Sonra:** evde mini oyunlar (piyano çalma, Paws'la top), misafir sakinler, bahçe düzenleme, mağaza sürümünde bulut kaydı.
