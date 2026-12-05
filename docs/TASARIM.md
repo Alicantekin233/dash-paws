@@ -226,7 +226,7 @@ Tek teker, drift, gösteri puanı, selam çarkı, hikâyenin son 5 bölümü, ö
 - **İç mekân:** Kapıda E ile girilir. Oda yukarıdan "bebek evi" gibi görünür; ok tuşları ya da dokunmatik ok tuşlarıyla yürünür, 🔄 Açı ile oda döndürülür.
 - **Eşyalar (19 çeşit):** yatak, kanepe, koltuk, masa, sandalye, sehpa, lambader, saksı, halı, TV, kitaplık, köpek yatağı, kedi ağacı, akvaryum (balıklar yüzer), oyuncak kutusu, buzdolabı, mutfak tezgâhı, piyano, ödül dolabı (rozet sayısı kadar kupa). Para yerleştirince alınır; satınca yarısı geri gelir. Eşyaya dokununca: çevir, renk değiştir, taşı, sat.
 - **Hayvanlar evde:** Paws ve sahip olunan petler odada dolaşır; köpek yatağına ve kedi ağacına kendileri gider.
-- **Dükkân:** Kargo kulübesi (5.000, saatte 40) → Kargo dükkânı (25.000, saatte 150) → Kargo deposu (90.000, saatte 400). Dükkân seviyesi ev seviyesini geçemez. Kasa gerçek saatle dolar, en çok 6 saatlik birikir; dolunca üstünde "Kasa doldu" yazar.
+- **Dükkân:** Kargo kulübesi (5.000, saatte 125) → Kargo dükkânı (25.000, saatte 625) → Kargo deposu (90.000, saatte 2.250). Dükkân seviyesi ev seviyesini geçemez. Kasa gerçek saatle dolar, en çok 6 saatlik birikir; dolunca üstünde "Kasa doldu" yazar.
 - **Kayıt kodu:** Ayarlar › Kayıt kodu. İlerleme sıkıştırılıp kod olarak verilir; başka cihazda yapıştırılınca geri yüklenir.
 - **Sonra:** evde mini oyunlar (piyano çalma, Paws'la top), misafir sakinler, bahçe düzenleme, mağaza sürümünde bulut kaydı.
 
@@ -238,12 +238,35 @@ Ev süs olarak kalır; asıl döngü şu: **teslimatla coin topla → daha büy�
 - **Şubeler (Garaj › Şubeler):** Şirket artık ilk şube alınınca kurulur (ayrı kuruluş ücreti yok).
   | Bölge | Şube | Fiyat | Açılır | Kasa/saat (Sv.1) | Bölgeyi tamamlama ödülü |
   |---|---|---|---|---|---|
-  | 🌳 Batı Yakası | 6 | 15.000 | Seviye 5 | 120 | 20.000 + 5 💎 |
-  | 🏙️ Şehir Merkezi | 5 | 45.000 | Seviye 10 | 300 | 60.000 + 10 💎 |
-  | 🏭 Doğu Yakası | 5 | 90.000 | Seviye 14 | 550 | 120.000 + 15 💎 |
-  | 🏝️ Ada | 1 | 160.000 | Seviye 16 | 900 | 150.000 + 20 💎 |
+  | 🌳 Batı Yakası | 6 | 15.000 | Seviye 5 | 375 | 20.000 + 5 💎 |
+  | 🏙️ Şehir Merkezi | 5 | 45.000 | Seviye 10 | 1.125 | 60.000 + 10 💎 |
+  | 🏭 Doğu Yakası | 5 | 90.000 | Seviye 14 | 2.250 | 120.000 + 15 💎 |
+  | 🏝️ Ada | 1 | 160.000 | Seviye 16 | 4.000 | 150.000 + 20 💎 |
   Şube geliştirme: Sv.2 (fiyatın %60'ı, kasa ×1,6), Sv.3 (fiyatın %120'si, kasa ×2,4). Bölgenin tamamı alınınca o bölgenin kasaları +%30.
 - **Kendi kendine kazanç, ama sınırlı:** Her kasa gerçek saatle dolar, **en çok 4 saatlik** biriktirir ve durur. "Hepsini topla" bütün şubeleri, terminalleri ve dükkânı birden toplar. Kasalar dolunca sol üstte yeşil "Kasalarda … · topla" düğmesi çıkar; oyuna girince de kasalarda ne biriktiği söylenir.
-- **Büyük hedef — tır mı uçak mı:** 10 şubeye ulaşınca terminaller açılır. 🚛 Tır Terminali (Sanayi, 350.000, saatte 1.500, tır ve kamyon teslimatı +%30) ve ✈️ Hava Kargo Terminali (Havaalanı, 450.000, saatte 2.000, uçak ve helikopter teslimatı +%30). Oyuncu birini ya da ikisini kurar.
+- **Büyük hedef — tır mı uçak mı:** 10 şubeye ulaşınca terminaller açılır. 🚛 Tır Terminali (Sanayi, 350.000, saatte 8.750, tır ve kamyon teslimatı +%30) ve ✈️ Hava Kargo Terminali (Havaalanı, 450.000, saatte 11.250, uçak ve helikopter teslimatı +%30). Oyuncu birini ya da ikisini kurar.
 - **Rozetler:** İlk Şube, Bölge Sahibi, Lojistik İmparatoru (bütün şubeler), Terminal Sahibi.
 - Elemanlar (Şirket sekmesi) aynen sürer; her şube 3 eleman yeri ekler.
+
+## 15. Ekonomi kuralları (2.3)
+
+Ölçüm (Kurye kademesi, ortalama teslimat, dakikada kazanç): yaya ~60, scooter ~150, bisiklet ~200, motor ~450-600, araba ~650, ticari ~1.000, kamyon/tır ~1.400 coin.
+Hedef süreler (aktif oyun): ilk scooter 2 dk, motor ~1 saat, ilk şube ~1,5 saat, Batı Yakası ~5-6 saat, Şehir Merkezi ~10-12 saat, ilk terminal ~15-20 saat.
+
+- **Kasalar:** Her şube/terminal fiyatının kırkta birini saatte kazandırır. Kasa 4 saatte dolar; günde 2-3 kez toplayan oyuncu yatırımını ~4-5 günde çıkarır. Pasif gelir hiçbir zaman oynayarak kazanılanın önüne geçmez.
+- **Bahşiş (hız):** sürenin %50'sinde teslim → +%15, %70'inde → +%10, %85'inde → +%5. (Eski "erken teslim +%20" ve "bahşiş +%10" kaldırıldı.)
+- **Telafi:** Kargo yolda hasar gördüyse ama sürenin %70'inden önce teslim edildiyse müşteri hasar kesintisinin yarısını affeder.
+- **İleride ücretli hızlanma kuralı:** Gerçek parayla yalnızca jeton satılır. Jeton doğrudan coine çevrilmez; şube, terminal ve araçlar coinle alınır. Jeton yalnızca hızlandırır (2× coin, 2× XP, erken seviye/araç açma). Böylece parayla terminal tek seferde alınamaz, yine çalışmak gerekir.
+
+## 16. Şehir hayatı (2.3)
+
+- **Sokak adları:** Kuzey-güney yolları çiçek (Lale Sokak, Papatya Caddesi…), doğu-batı yolları ağaç adı taşır (Çınar Sokak, Kavak Caddesi…); ortada Atatürk Bulvarı ve Cumhuriyet Caddesi, kıyıda Sahil Yolları. Her 4. yol caddedir. Kavşaklarda mavi sokak tabelaları var.
+- **Mahalleler:** Şehir 5×5 bloklu mahallelere ayrılır (Çamlıca, Yeşiltepe, Bahçelievler…). Sağ üstte "📍 Sokak · Mahalle" görünür.
+- **Adres:** Her teslimat "Sokak No · Mahalle" adresine gider; kargo listesinde ve görev kartında yazar.
+- **Tabelalar:** Merkezdeki binaların zemin katlarında kafe, restoran, banka, eczane, market, fırın, kuaför, kitapçı, oyuncakçı, dondurmacı, pizzacı, pastane… tabelaları.
+- **Yeni yapılar:** 🏥 Şehir Hastanesi (ambulanslar, helikopter pisti), 🚌 Şehir Otogarı (5 peron, otobüsler), 🏦 Kumbara Bankası (ATM'ler), 🍽️ Lezzet Sokağı (10 dükkân, şemsiyeli masalar).
+- **Büyük harita:** Mini haritaya dokun ya da M. Yakınlaştırınca sokak adları, uzaklaşınca mahalle adları; şubeler, yakıt, iskeleler, ev ve kargo hedefleri işaretli.
+
+## 17. Çevrimiçi (ileride, şimdilik yok)
+
+Ortak kargo havuzu (bir yerde 10 kargo, gelen alır, biten başka yere gider) gerçek sunucu ister: oyuncu hesabı, anlık eşleşme, hile koruması, sunucu ücreti ve çocuk güvenliği (sohbetsiz, kişisel veri yok). Mağaza sürümü oturduktan sonra ayrıca planlanacak.
