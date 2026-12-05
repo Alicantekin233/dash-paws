@@ -229,3 +229,21 @@ Tek teker, drift, gösteri puanı, selam çarkı, hikâyenin son 5 bölümü, ö
 - **Dükkân:** Kargo kulübesi (5.000, saatte 40) → Kargo dükkânı (25.000, saatte 150) → Kargo deposu (90.000, saatte 400). Dükkân seviyesi ev seviyesini geçemez. Kasa gerçek saatle dolar, en çok 6 saatlik birikir; dolunca üstünde "Kasa doldu" yazar.
 - **Kayıt kodu:** Ayarlar › Kayıt kodu. İlerleme sıkıştırılıp kod olarak verilir; başka cihazda yapıştırılınca geri yüklenir.
 - **Sonra:** evde mini oyunlar (piyano çalma, Paws'la top), misafir sakinler, bahçe düzenleme, mağaza sürümünde bulut kaydı.
+
+## 14. Şube imparatorluğu (2.2) — oyunun ana ilerlemesi
+
+Ev süs olarak kalır; asıl döngü şu: **teslimatla coin topla → daha büyük araç al → şube al → bölgeyi tamamla → terminal kur.**
+
+- **Sıradaki hedef:** Sol üstte hep bir hedef görünür (sıradaki araç ya da şube) ve ne kadar biriktirildiği çubukla gösterilir. Dokununca ilgili Garaj sekmesi açılır.
+- **Şubeler (Garaj › Şubeler):** Şirket artık ilk şube alınınca kurulur (ayrı kuruluş ücreti yok).
+  | Bölge | Şube | Fiyat | Açılır | Kasa/saat (Sv.1) | Bölgeyi tamamlama ödülü |
+  |---|---|---|---|---|---|
+  | 🌳 Batı Yakası | 6 | 15.000 | Seviye 5 | 120 | 20.000 + 5 💎 |
+  | 🏙️ Şehir Merkezi | 5 | 45.000 | Seviye 10 | 300 | 60.000 + 10 💎 |
+  | 🏭 Doğu Yakası | 5 | 90.000 | Seviye 14 | 550 | 120.000 + 15 💎 |
+  | 🏝️ Ada | 1 | 160.000 | Seviye 16 | 900 | 150.000 + 20 💎 |
+  Şube geliştirme: Sv.2 (fiyatın %60'ı, kasa ×1,6), Sv.3 (fiyatın %120'si, kasa ×2,4). Bölgenin tamamı alınınca o bölgenin kasaları +%30.
+- **Kendi kendine kazanç, ama sınırlı:** Her kasa gerçek saatle dolar, **en çok 4 saatlik** biriktirir ve durur. "Hepsini topla" bütün şubeleri, terminalleri ve dükkânı birden toplar. Kasalar dolunca sol üstte yeşil "Kasalarda … · topla" düğmesi çıkar; oyuna girince de kasalarda ne biriktiği söylenir.
+- **Büyük hedef — tır mı uçak mı:** 10 şubeye ulaşınca terminaller açılır. 🚛 Tır Terminali (Sanayi, 350.000, saatte 1.500, tır ve kamyon teslimatı +%30) ve ✈️ Hava Kargo Terminali (Havaalanı, 450.000, saatte 2.000, uçak ve helikopter teslimatı +%30). Oyuncu birini ya da ikisini kurar.
+- **Rozetler:** İlk Şube, Bölge Sahibi, Lojistik İmparatoru (bütün şubeler), Terminal Sahibi.
+- Elemanlar (Şirket sekmesi) aynen sürer; her şube 3 eleman yeri ekler.

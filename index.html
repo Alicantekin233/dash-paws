@@ -160,7 +160,7 @@ button:disabled{background:#4a5673;color:var(--muted);cursor:not-allowed}
 
 <div id="start" class="overlay"><div class="win">
   <h1>Dash &amp; Paws</h1>
-  <div class="tag">Lojistik İmparatorluğu · prototip 2.1</div>
+  <div class="tag">Lojistik İmparatorluğu · prototip 2.2</div>
   <p>Sırt çantalı bir stajyer kurye olarak başlıyorsun. Şubeden görev al, paketi yetiştir, coin biriktir. Araç almak, yakıt ve bakım para ister; seviye atlamak emek ister. Araçtayken kırmızı ışıkta dur, kasiste yavaşla, yol çalışmasına dikkat et: ihlal ve hasar ücreti düşürür. Süreler dar; geç kalan kargo para kazandırmaz.</p>
   <div id="keys">
     <kbd>W A S D</kbd><span>Sür / yürü (ok tuşları da olur)</span>
@@ -193,7 +193,7 @@ if(!window.THREE){$('start').querySelector('p').textContent='3D kütüphanesi y�
 
 /* ───────── kayıt ───────── */
 const SAVE='dashpaws_v2';
-const FRESH=()=>({coins:0,jeton:3,xp:0,owned:['yaya'],veh:'yaya',pets:[],pet:null,deliv:0,fuel:{},wear:{},day:'',boost:0,xpb:0,mode:null,pawsOn:false,pawsName:'Paws',pawsD:0,pawF:[],dolph:0,balloons:0,petDay:null,res:{},album:{pets:{},views:{}},badges:[],story:0,cnt:{clean:0,night:0,rain:0,frag:0},adN:0,maxAir:0,lostN:0,wheelDay:'',iceDay:null,hasanW:0,ufoN:0,rushBest:0,early:[],warnOk:true,clean:0,co:null,streak:0,best:0,login:0,chest:0,chestProg:0,q:null,cos:[],home:{lv:0,shop:0,shopT:0,items:[],wall:0,floor:0,ext:0},look:{skin:0,body:0,hair:0,hairc:0,hat:0,glass:0,jacket:0,pants:0,shoes:0,bag:0}});
+const FRESH=()=>({coins:0,jeton:3,xp:0,owned:['yaya'],veh:'yaya',pets:[],pet:null,deliv:0,fuel:{},wear:{},day:'',boost:0,xpb:0,mode:null,pawsOn:false,pawsName:'Paws',pawsD:0,pawF:[],dolph:0,balloons:0,petDay:null,res:{},album:{pets:{},views:{}},badges:[],story:0,cnt:{clean:0,night:0,rain:0,frag:0},adN:0,maxAir:0,lostN:0,wheelDay:'',iceDay:null,hasanW:0,ufoN:0,rushBest:0,early:[],warnOk:true,clean:0,co:null,streak:0,best:0,login:0,chest:0,chestProg:0,q:null,cos:[],emp:{br:{},term:{},regs:[]},home:{lv:0,shop:0,shopT:0,items:[],wall:0,floor:0,ext:0},look:{skin:0,body:0,hair:0,hairc:0,hat:0,glass:0,jacket:0,pants:0,shoes:0,bag:0}});
 const S=FRESH();
 try{const r=localStorage.getItem(SAVE);if(r)Object.assign(S,JSON.parse(r));}catch(e){}
 S.look=Object.assign(FRESH().look,S.look||{});if(!Array.isArray(S.cos))S.cos=[];if(!Array.isArray(S.early))S.early=[];if(!Array.isArray(S.pawF))S.pawF=[];if(!S.res)S.res={};if(!S.album)S.album={pets:{},views:{}};if(!S.album.pets)S.album.pets={};if(!S.album.views)S.album.views={};if(!Array.isArray(S.badges))S.badges=[];if(!S.cnt)S.cnt={clean:0,night:0,rain:0,frag:0};if(!S.pawsName)S.pawsName='Paws';if(S.warnOk===undefined)S.warnOk=true;S.home=Object.assign(FRESH().home,S.home&&typeof S.home==='object'?S.home:{});if(!Array.isArray(S.home.items))S.home.items=[];
@@ -1117,11 +1117,10 @@ function coNewDay(){const co=S.co;if(!co)return;let tot=0;for(const e of co.emps
   if(dayIdx-(co.candDay||0)>=1)refreshCands();save();refreshStats();}
 function refuseRaise(e,silent){e.mor-=20;if(e.mor<20&&Math.random()<0.5){S.co.emps=S.co.emps.filter(x=>x!==e);toast('🚪 '+e.name+' zam alamayınca istifa etti','bad');}else if(e.mor<35){e.strike=1;toast('✊ '+e.name+' bugün grevde','bad');}else if(!silent)toast(e.name+' bozuldu ama çalışmaya devam ediyor');}
 function coTab(){const co=S.co,lv=levelInfo(S.xp).l;let h='';
-  if(!co){h+='<div class="row"><div class="em">🏢</div><div class="tx"><b>Kendi lojistik şirketini kur</b><span>Seviye '+CO_LVL+' ve 🪙 '+fmt(CO_COST)+' gerekir. Şirket kurunca bir şubenin sahibi olursun, adını sen verirsin, eleman çalıştırırsın. Logon araçlarında ve şubende görünür.</span>'+
-      (lv>=CO_LVL?'<input type="text" id="coName" maxlength="22" placeholder="Şirket adı, örn. Alican Lojistik">':'')+'</div><button data-cofound="1"'+(lv<CO_LVL||S.coins<CO_COST?' disabled':'')+'>'+(lv<CO_LVL?'🔒 Seviye '+CO_LVL:'🪙 '+fmt(CO_COST))+'</button></div>';return h;}
+  if(!co){h+='<div class="row"><div class="em">🏢</div><div class="tx"><b>Önce bir şube al</b><span>İlk şubeni aldığında şirketin kurulur ve eleman çalıştırabilirsin. Şubeler seviye 5\'te açılır: Garaj › Şubeler.</span></div><button data-tab="imp">Şubeler</button></div>';return h;}
   const tot=co.emps.reduce((a,e)=>a+e.sal,0);
   h+='<div class="stat"><b>🏢 '+esc(co.name)+'</b><b>🏬 '+co.br+' şube</b><b>👥 '+co.emps.length+'/'+empMax()+' eleman</b><b>💼 Günlük maaş 🪙 '+fmt(tot)+'</b>'+(co.unpaid?'<b style="color:var(--stop)">💸 '+co.unpaid+' gün maaş borcu</b>':'')+'</div>';
-  h+='<div class="row"><div class="em">🏬</div><div class="tx"><b>Yeni şube satın al</b><span>Her şube 3 eleman kapasitesi ekler ve haritadaki bir şubeyi senin adınla yeniden açar. O şubeden aldığın kargolar +%10 kazandırır.</span></div><button data-cobr="1"'+(S.coins<brCost()?' disabled':'')+'>🪙 '+fmt(brCost())+'</button></div>';
+  h+='<div class="row"><div class="em">🏬</div><div class="tx"><b>Şubeler</b><span>Her şube 3 eleman yeri ekler. Yeni şube almak ve kasaları toplamak için Garaj › Şubeler.</span></div><button data-tab="imp">Şubeler</button></div>';
   for(const r of co.req||[]){const e=co.emps.find(x=>x.id===r.id);if(!e)continue;h+='<div class="row"><div class="em">💬</div><div class="tx"><b>'+esc(e.name)+' zam istiyor</b><span>Maaşı 🪙 '+fmt(e.sal)+' → '+fmt(e.sal+r.amt)+' / gün. Reddedersen morali düşer; çok düşerse grev yapar ya da istifa eder.</span></div><div class="acts"><button data-raiseok="'+e.id+'">Kabul</button><button class="ghost" data-raiseno="'+e.id+'">Reddet</button></div></div>';}
   h+='<div class="sect">👥 Elemanlar</div>';if(!co.emps.length)h+='<div class="row locked"><div class="tx"><span>Henüz elemanın yok. Aşağıdaki adaylardan seç.</span></div></div>';
   for(const e of co.emps){const r=ROLES.find(x=>x.id===e.role),mo=e.mor>70?'😀':e.mor>45?'🙂':e.mor>25?'😐':'😠';
@@ -1216,7 +1215,7 @@ function openOffers(b,keep){
 let gtab='veh';
 function openGarage(){
   modalOpen='garage';$('modal').classList.toggle('side',gtab==='look');const lv=levelInfo(S.xp).l;
-  let h='<h2>🏪 Garaj</h2><p>Bakiye: <b style="color:var(--sun)">🪙 '+fmt(S.coins)+'</b> · <b style="color:var(--gem)">💎 '+S.jeton+' jeton</b></p><div class="tabs">'+[['veh','Araçlar'],['look','Karakter'],['odul','Ödüller'+(giftReady()?' 🎁':'')],['sirket','Şirket'+(S.co&&S.co.req&&S.co.req.length?' 💬':'')],['pet','Petler'],['hikaye','Hikâye'+(storyReady()?' ✨':'')],['album','Albüm'],['gem','Jeton']].map(([k,n])=>'<button class="'+(gtab===k?'':'ghost')+'" data-tab="'+k+'">'+n+'</button>').join('')+'</div><div class="rowlist">';
+  let h='<h2>🏪 Garaj</h2><p>Bakiye: <b style="color:var(--sun)">🪙 '+fmt(S.coins)+'</b> · <b style="color:var(--gem)">💎 '+S.jeton+' jeton</b></p><div class="tabs">'+[['veh','Araçlar'],['imp','Şubeler'+(kasaTotal().a>0&&ownedBr().length&&kasaTotal().a>=kasaTotal().cap*0.25?' 🪙':'')],['look','Karakter'],['odul','Ödüller'+(giftReady()?' 🎁':'')],['sirket','Şirket'+(S.co&&S.co.req&&S.co.req.length?' 💬':'')],['pet','Petler'],['hikaye','Hikâye'+(storyReady()?' ✨':'')],['album','Albüm'],['gem','Jeton']].map(([k,n])=>'<button class="'+(gtab===k?'':'ghost')+'" data-tab="'+k+'">'+n+'</button>').join('')+'</div><div class="rowlist">';
   if(gtab==='veh'){let lc='';const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
    VEH.forEach(v=>{if(v.cls!==lc){lc=v.cls;h+='<div class="sect">'+CLSN[v.cls]+'</div>';}
     const own=S.owned.includes(v.id),act=S.veh===v.id,w=S.wear[v.id]||0,worn=w>=WEAR_MAX,open=v.lvl<=lv||S.early.includes(v.id),ecost=(v.lvl-lv)*3+2;
@@ -1227,6 +1226,7 @@ function openGarage(){
       else a='<button data-buy="'+v.id+'"'+(S.coins<v.price?' disabled':'')+'>🪙 '+fmt(v.price)+'</button>';}
     else{a=act?'<button disabled>Kullanımda</button>':'<button data-use="'+v.id+'">Kullan</button>';if(v.price&&w>0)a+='<button class="ghost" data-fix="'+v.id+'"'+(S.coins<repairCost(v)?' disabled':'')+'>🔧 Bakım 🪙 '+fmt(repairCost(v))+'</button>';}
     h+='<div class="row"><div class="em">'+v.e+'</div><div class="tx"><b>'+esc(v.n)+'</b><span>'+esc(st)+'</span></div><div class="acts">'+a+'</div></div>';});}
+  else if(gtab==='imp')h+=impTab();
   else if(gtab==='sirket')h+=coTab();
   else if(gtab==='hikaye')h+=storyHTML();
   else if(gtab==='album')h+=albumHTML();
@@ -1360,6 +1360,7 @@ function deliver(m){
     if(m.health<1){const k=m.type.id==='kirilgan'?1:0.7;r*=1-(1-m.health)*k;notes.push('📦 Hasar −%'+Math.round((1-m.health)*k*100));}else if(m.type.id==='kirilgan'){r*=1.15;notes.push('🥚 Pamuk eller +%15');}
     if(dayF<0.35){r*=1.2;notes.push('🌙 Gece +%20');}
     if(m.own){r*=1.1;notes.push('🏢 Kendi şuben +%10');}
+    {const tb=termBonus(v.cls);if(tb>1){r*=tb;notes.push('🌍 Terminal +%30');}}
     if(m.pen>0){r*=1-m.pen;notes.push('🚦 Kural ihlali −%'+Math.round(m.pen*100));}else if(v.id!=='yaya'){r*=1.1;notes.push('✅ Kurallı sürüş +%10');}
     const pt=curPet();if(pt&&pt.coin>1){r*=pt.coin;notes.push(pt.e+' +%'+Math.round((pt.coin-1)*100));}
     if(v.price&&(S.wear[v.id]||0)>=WEAR_MAX){r*=0.7;notes.push('🔧 Bakım gerekli −%30');}
@@ -1452,7 +1453,7 @@ const MZ=0.42; /* ekran pikseli / dünya birimi */
 function drawMini(){const cw=mini.width,ch=mini.height,k=MZ/BGS;mx.fillStyle='#1f6fb0';mx.fillRect(0,0,cw,ch);
   mx.save();mx.translate(cw/2,ch/2);mx.scale(k,k);mx.translate(-bgX(P.x),-bgZ(P.z));mx.drawImage(mapBg,0,0);mx.restore();{const X0=cw/2+(AX0-P.x)*MZ,Z0=ch/2+(AZ0-P.z)*MZ;mx.fillStyle='#c9b98f';mx.fillRect(X0,Z0,(AX1-AX0)*MZ,(AZ1-AZ0)*MZ);mx.fillStyle='#5a5f6b';mx.fillRect(cw/2+(RWX0-P.x)*MZ,ch/2+(RWZ-22-P.z)*MZ,(RWX1-RWX0)*MZ,44*MZ);}
   const sx=x=>cw/2+(x-P.x)*MZ,sz=z=>ch/2+(z-P.z)*MZ;
-  for(const b of POI){const X=sx(b.x),Z=sz(b.z);if(X<-8||X>cw+8||Z<-8||Z>ch+8)continue;mx.fillStyle=b.kind==='home'?'#ff8fb1':b.kind==='shop'?'#ffb74d':b.kind==='fuel'?'#5cc8ff':b.kind==='dock'?'#e3f2fd':b.kind==='airport'?'#b39ddb':'#f2b01e';mx.beginPath();mx.arc(X,Z,6,0,6.3);mx.fill();mx.strokeStyle='#16264a';mx.lineWidth=2;mx.stroke();}
+  for(const b of POI){const X=sx(b.x),Z=sz(b.z);if(X<-8||X>cw+8||Z<-8||Z>ch+8)continue;mx.fillStyle=b.kind==='branch'&&S.co&&S.co.owned&&S.co.owned.includes(b.name)?'#3ddc84':b.kind==='home'?'#ff8fb1':b.kind==='shop'?'#ffb74d':b.kind==='fuel'?'#5cc8ff':b.kind==='dock'?'#e3f2fd':b.kind==='airport'?'#b39ddb':'#f2b01e';mx.beginPath();mx.arc(X,Z,6,0,6.3);mx.fill();mx.strokeStyle='#16264a';mx.lineWidth=2;mx.stroke();}
   const dot=(x,z,c,r)=>{const X=clamp(sx(x),9,cw-9),Z=clamp(sz(z),9,ch-9);mx.fillStyle=c;mx.beginPath();mx.arc(X,Z,r,0,6.3);mx.fill();mx.strokeStyle='#fff';mx.lineWidth=2;mx.stroke();};const blink=Math.sin(performance.now()/150)>0;
   if(EVX.mr){mx.strokeStyle='#ff3b30';mx.lineWidth=4;mx.beginPath();mx.moveTo(sx(EVX.mr.r),0);mx.lineTo(sx(EVX.mr.r),ch);mx.stroke();}
   if(POT.visible)dot(POT.position.x,POT.position.z,blink?'#ffd54a':'#ff8a65',7);if(UFOEV.st==='beam')dot(UFOEV.p.x,UFOEV.p.z,blink?'#8ef9c3':'#2e7d5b',7);if(HAS.st==='ride'&&HAS.g)dot(HAS.g.position.x,HAS.g.position.z,'#d7263d',5);if(ICE)dot(ICE.g.position.x,ICE.g.position.z,'#f48fb1',4);
@@ -2547,7 +2548,7 @@ function homeKey(e){const c=e.code;
   return false;}
 
 /* ev arayüzü */
-{const st=document.createElement('style');st.textContent='body.inhome #mission,body.inhome #right,body.inhome #prompt,body.inhome #padT,body.inhome #garageBtn,body.inhome #emoUI{display:none!important}'
+{const st=document.createElement('style');st.textContent='body.inhome #mission,body.inhome #right,body.inhome #prompt,body.inhome #padT,body.inhome #garageBtn,body.inhome #emoUI,body.inhome #goalW{display:none!important}'
   +'#homeUI{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(720px,calc(100% - 32px));pointer-events:none}'
   +'#homeUI .hb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:auto}#homeUI .hb button{font-size:15px;padding:10px 14px}#homeUI .chip{pointer-events:none;font-size:13px;text-align:center}'
   +'@media (pointer:coarse){#homeUI{bottom:150px}}';document.head.appendChild(st);
@@ -2592,7 +2593,93 @@ $('win').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
       try{localStorage.setItem(SAVE,JSON.stringify(o));}catch(err){}m.textContent='Yüklendi, oyun yeniden açılıyor…';setTimeout(()=>location.reload(),600);}).catch(()=>{bkArm=false;t.textContent='Geri yükle';m.textContent='Bu kod okunamadı. Tamamını kopyaladığından emin ol.';sfx.no();});}
 });
 
-function liveUpdate(dt){if(!started)return;homeOutUpd(dt);surpriseUpdate(dt);albumUpdate(dt);showUpdate(dt);skyUpdate(dt);finishUpdate(dt);updDog(dt);updCrit(dt);updDolph(dt);updAirdrop(dt);updBalloons(dt);updPaws(dt);updCust(dt);updAudio(dt);updBreak(dt);
+/* ═════════ ŞUBE İMPARATORLUĞU ═════════
+   İlerleme: teslimatla coin topla → daha büyük araç al → seviye 5'ten itibaren şube satın al → bir bölgenin
+   bütün şubelerini al (bölge bonusu) → 10 şubeyle Tır Terminali ya da Hava Kargo Terminali kur.
+   Her şubenin kasası gerçek saatle dolar ama en çok 4 saatlik birikir: oyuncu arada bir gelip toplamalı. */
+const REGS=[
+ {id:'bati',n:'Batı Yakası',e:'🌳',price:15000,lvl:5,rate:120,rw:[20000,5]},
+ {id:'merkez',n:'Şehir Merkezi',e:'🏙️',price:45000,lvl:10,rate:300,rw:[60000,10]},
+ {id:'dogu',n:'Doğu Yakası',e:'🏭',price:90000,lvl:14,rate:550,rw:[120000,15]},
+ {id:'ada',n:'Ada',e:'🏝️',price:160000,lvl:16,rate:900,rw:[150000,20]}];
+const BR_CAP=4,BRUP=[0,1,1.6,2.4],BRUPC=[0,0,0.6,1.2],REG_BONUS=1.3;
+const TERMS={tir:{n:'Tır Terminali',e:'🚛',need:10,price:350000,rate:1500,cls:['tir'],where:'Sanayi Bölgesi',d:'Kamyon ve tır teslimatları +%30'},
+  ucak:{n:'Hava Kargo Terminali',e:'✈️',need:10,price:450000,rate:2000,cls:['ucak','heli'],where:'Havaalanı',d:'Uçak ve helikopter teslimatları +%30'}};
+const BRREG={};for(const k in BRDEF){const i=+k.split(',')[0];BRREG[BRDEF[k]]=i<=7?'bati':i<=13?'merkez':'dogu';}BRREG['Ada Şubesi']='ada';
+const brAll=()=>POI.filter(b=>b.kind==='branch');
+const ownedBr=()=>S.co?(S.co.owned||[]):[];
+const isOwn=n=>ownedBr().includes(n);
+const regOf=n=>REGS.find(r=>r.id===BRREG[n])||REGS[0];
+const regBranches=id=>brAll().filter(b=>BRREG[b.name]===id);
+const regDone=id=>{const l=regBranches(id);return l.length>0&&l.every(b=>isOwn(b.name));};
+function empInit(){if(!S.emp||typeof S.emp!=='object')S.emp={};if(!S.emp.br)S.emp.br={};if(!S.emp.term)S.emp.term={};if(!Array.isArray(S.emp.regs))S.emp.regs=[];
+  for(const n of ownedBr())if(!S.emp.br[n])S.emp.br[n]={lv:1,t:Date.now()};for(const k in S.emp.term)if(S.emp.term[k]&&!S.emp.term[k].t)S.emp.term[k]={t:Date.now()};}
+empInit();
+const brRate=n=>{const b=S.emp.br[n];if(!b)return 0;const r=regOf(n);return Math.round(r.rate*BRUP[b.lv]*(regDone(r.id)?REG_BONUS:1));};
+const accOf=(t,rate)=>Math.floor(Math.min(BR_CAP,Math.max(0,(Date.now()-(t||Date.now()))/3.6e6))*rate);
+const brAcc=n=>S.emp.br[n]?accOf(S.emp.br[n].t,brRate(n)):0;
+const termAcc=k=>S.emp.term[k]?accOf(S.emp.term[k].t,TERMS[k].rate):0;
+function kasaTotal(){let a=0,cap=0;for(const n of ownedBr()){a+=brAcc(n);cap+=brRate(n)*BR_CAP;}for(const k in TERMS)if(S.emp.term[k]){a+=termAcc(k);cap+=TERMS[k].rate*BR_CAP;}return{a,cap};}
+function collectAll(){let a=0;const now=Date.now();for(const n of ownedBr()){const x=brAcc(n);if(x>0){a+=x;S.emp.br[n].t=now;}}for(const k in TERMS)if(S.emp.term[k]){const x=termAcc(k);if(x>0){a+=x;S.emp.term[k].t=now;}}
+  const sh=typeof shopAcc==='function'?shopAcc():0;if(sh>0){a+=sh;S.home.shopT=now;}
+  if(a<1){toast('Kasalar boş, biraz sonra tekrar gel');return 0;}S.coins+=a;save();refreshStats();sfx.level();burst(P.x,P.y+1.8,P.z,[0xffd54a,0xffc533,0xfff3c4],90,7);pop('+'+fmt(a)+' 🪙','🏦 Bütün kasalar toplandı');return a;}
+function buyBranch(n){const b=brAll().find(x=>x.name===n),r=regOf(n),lv=levelInfo(S.xp).l;if(!b||isOwn(n)||lv<r.lvl||S.coins<r.price)return false;
+  if(!S.co){const nm=(($('impName')||{}).value||'').trim().slice(0,22);if(!nm){toast('Önce şirketine bir ad ver','bad');const i=$('impName');if(i)i.focus();return false;}
+    S.co={name:nm,br:0,emps:[],req:[],cand:[],unpaid:0,owned:[]};refreshCands();setLogo(nm);}
+  S.coins-=r.price;S.co.owned.push(n);S.co.br=S.co.owned.length;S.emp.br[n]={lv:1,t:Date.now()};ownBranchLabels();sfx.buy();burst(b.x,8,b.z-11,FEST,120,8);
+  const first=S.co.owned.length===1;if(first)pop('🏢 '+S.co.name,n+' artık senin! Kasası saatte 🪙 '+fmt(brRate(n))+' biriktirir');else toast('🏬 '+n+' artık '+S.co.name+' şubesi','good');
+  if(regDone(r.id)&&!S.emp.regs.includes(r.id)){S.emp.regs.push(r.id);S.coins+=r.rw[0];S.jeton+=r.rw[1];setTimeout(()=>{sfx.level();pop(r.e+' '+r.n+' senin!','Bölgenin bütün şubeleri sende · kasalar +%30 · ödül 🪙 '+fmt(r.rw[0])+' + 💎 '+r.rw[1]);},first?2600:300);}
+  save();refreshStats();return true;}
+function upBranch(n){const b=S.emp.br[n],r=regOf(n);if(!b||b.lv>=3)return false;const c=Math.round(r.price*BRUPC[b.lv+1]);if(S.coins<c)return false;S.coins-=c;S.coins+=brAcc(n);b.t=Date.now();b.lv++;save();refreshStats();sfx.level();toast('⬆️ '+n+' seviye '+b.lv+' · saatte 🪙 '+fmt(brRate(n)),'good');return true;}
+function buyTerm(k){const T=TERMS[k];if(S.emp.term[k]||ownedBr().length<T.need||S.coins<T.price)return false;S.coins-=T.price;S.emp.term[k]={t:Date.now()};termLabels();save();refreshStats();sfx.level();pop(T.e+' '+T.n,'Kuruldu! '+T.d+' · kasası saatte 🪙 '+fmt(T.rate));return true;}
+const termBonus=cls=>{for(const k in TERMS)if(S.emp.term[k]&&TERMS[k].cls.includes(cls))return 1.3;return 1;};
+const TERMLBL={};
+function termLabels(){const pos={tir:[blockPos(22),Y0+26,blockPos(3)],ucak:[APORT.x,Y0+30,APORT.z-30]};for(const k in TERMS){if(!S.emp.term[k]||TERMLBL[k])continue;const s=label(TERMS[k].e+' '+(S.co?S.co.name+' ':'')+TERMS[k].n,'#1f7a4d','#fff',24);s.position.set(...pos[k]);scene.add(s);TERMLBL[k]=s;}}
+termLabels();
+
+/* panel: Garaj › Şubeler */
+function impTab(){const lv=levelInfo(S.xp).l,own=ownedBr(),tot=brAll().length,k=kasaTotal(),sh=typeof shopAcc==='function'?shopAcc():0;let h='';
+  h+='<div class="stat"><b>🏬 '+own.length+'/'+tot+' şube</b><b>🗺️ '+S.emp.regs.length+'/'+REGS.length+' bölge</b><b>⏳ Kasalar en çok '+BR_CAP+' saatlik biriktirir</b></div>';
+  h+='<div class="row"><div class="em">🏦</div><div class="tx"><b>Kasalarda 🪙 '+fmt(k.a+sh)+'</b><span>'+(own.length?'Şubelerin sen yokken de kazanır. Kasa dolunca durur, arada bir gelip topla.':'Şube aldıkça burada para birikir.')+(sh?' (Dükkânın dahil)':'')+'</span></div><button data-impcol="1"'+(k.a+sh<1?' disabled':'')+'>Hepsini topla</button></div>';
+  if(!S.co)h+='<div class="row"><div class="em">🏢</div><div class="tx"><b>Şirketini kur</b><span>İlk şubeni aldığında şirketin kurulur. Adını şimdiden yaz; logon şubelerde ve araçlarında görünür.</span><input type="text" id="impName" maxlength="22" placeholder="Şirket adı, örn. Alican Lojistik"></div></div>';
+  for(const r of REGS){const bl=regBranches(r.id),n=bl.filter(b=>isOwn(b.name)).length,done=n===bl.length,lock=lv<r.lvl;
+    h+='<div class="sect">'+r.e+' '+r.n+' · '+n+'/'+bl.length+(done?' · ✅ bölge senin, kasalar +%30':' · hepsini al: 🪙 '+fmt(r.rw[0])+' + 💎 '+r.rw[1]+' ödül')+'</div>';
+    for(const b of bl){const o=S.emp.br[b.name];
+      if(isOwn(b.name)){const c=o.lv<3?Math.round(r.price*BRUPC[o.lv+1]):0,a=brAcc(b.name),full=a>=brRate(b.name)*BR_CAP;
+        h+='<div class="row"><div class="em">🏢</div><div class="tx"><b>'+esc(b.name)+' · Sv.'+o.lv+'</b><span>Saatte 🪙 '+fmt(brRate(b.name))+' · kasa 🪙 '+fmt(a)+(full?' · DOLU':'')+'</span></div>'+(o.lv<3?'<button class="ghost" data-impup="'+esc(b.name)+'"'+(S.coins<c?' disabled':'')+'>⬆️ 🪙 '+fmt(c)+'</button>':'<button disabled>En üst</button>')+'</div>';}
+      else h+='<div class="row'+(lock?' locked':'')+'"><div class="em">📦</div><div class="tx"><b>'+esc(b.name)+'</b><span>Saatte 🪙 '+fmt(r.rate)+' kazandırır · buradan alınan kargolar +%10</span></div><button data-impbuy="'+esc(b.name)+'"'+(lock||S.coins<r.price?' disabled':'')+'>'+(lock?'🔒 Seviye '+r.lvl:'🪙 '+fmt(r.price))+'</button></div>';}}
+  h+='<div class="sect">🌍 Büyük hedef: terminal kur (tır mı, uçak mı?)</div>';
+  for(const k in TERMS){const T=TERMS[k],has=!!S.emp.term[k],need=own.length<T.need;
+    h+='<div class="row'+(need&&!has?' locked':'')+'"><div class="em">'+T.e+'</div><div class="tx"><b>'+T.n+' · '+T.where+'</b><span>'+T.d+' · saatte 🪙 '+fmt(T.rate)+(has?' · kasa 🪙 '+fmt(termAcc(k)):' · '+T.need+' şube gerekir ('+own.length+'/'+T.need+')')+'</span></div>'+(has?'<button disabled>Senin ✅</button>':'<button data-impterm="'+k+'"'+(need||S.coins<T.price?' disabled':'')+'>'+(need?'🔒 '+T.need+' şube':'🪙 '+fmt(T.price))+'</button>')+'</div>';}
+  return h;}
+$('win').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+  if(d.impcol){collectAll();if(modalOpen==='garage')openGarage();}
+  else if(d.impbuy){if(buyBranch(d.impbuy))openGarage();}
+  else if(d.impup){if(upBranch(d.impup))openGarage();}
+  else if(d.impterm){if(buyTerm(d.impterm))openGarage();}});
+
+/* sıradaki hedef ve kasa göstergesi (sol üst) */
+function nextGoal(){const lv=levelInfo(S.xp).l,maxP=Math.max(0,...S.owned.map(id=>(VEH.find(v=>v.id===id)||{}).price||0));
+  const land=VEH.filter(v=>!S.owned.includes(v.id)&&v.price>maxP&&!SEAC[v.cls]&&!AIRC[v.cls]).sort((a,b)=>a.price-b.price)[0];
+  const g=[];if(land)g.push({e:land.e,n:land.n,p:land.price,lv:land.lvl,tab:'veh'});
+  const nb=REGS.find(r=>!regDone(r.id));if(nb)g.push({e:'🏬',n:nb.n+' şubesi',p:nb.price,lv:nb.lvl,tab:'imp'});
+  if(!nb||ownedBr().length>=10)for(const k in TERMS)if(!S.emp.term[k])g.push({e:TERMS[k].e,n:TERMS[k].n,p:TERMS[k].price,lv:0,tab:'imp',need:TERMS[k].need});
+  const ok=g.filter(x=>x.lv<=lv&&!(x.need&&ownedBr().length<x.need)).sort((a,b)=>a.p-b.p),save_=ok.find(x=>x.p>S.coins);if(save_)return save_;if(ok.length)return ok[ok.length-1];
+  g.sort((a,b)=>a.lv-b.lv||a.p-b.p);return g[0]||null;}
+{const st=document.createElement('style');st.textContent='#goal,#kasaB{pointer-events:auto;text-align:left;font-size:12px;padding:7px 9px;line-height:1.3;width:100%}#goal .gb{height:5px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:4px;overflow:hidden}#goal .gb i{display:block;height:100%;background:var(--sun)}#kasaB{background:rgba(31,122,77,.92);color:#fff;border:0}';document.head.appendChild(st);
+  const g=document.createElement('button');g.id='goal';g.className='ghost panel';g.hidden=true;$('stats').after(g);const kb=document.createElement('button');kb.id='kasaB';kb.className='panel';kb.hidden=true;g.after(kb);
+  const wrap=document.createElement('div');wrap.id='goalW';wrap.style.cssText='position:absolute;left:0;display:flex;flex-direction:column;gap:6px;width:200px';$('stats').parentNode.insertBefore(wrap,g);wrap.appendChild(g);wrap.appendChild(kb);
+  g.addEventListener('click',()=>{const n=nextGoal();gtab=n?n.tab:'imp';openGarage();});kb.addEventListener('click',()=>{gtab='imp';openGarage();});}
+let goalT=0;function goalUpd(dt){if((goalT-=dt)>0)return;goalT=1;const w=$('goalW'),s=$('stats');const gb=$('garageBtn'),fp_=$('fps');let top=Math.max(s.offsetTop+s.offsetHeight,gb.offsetTop+gb.offsetHeight)+8;if(fp_&&!fp_.hidden)top=Math.max(top,fp_.offsetTop+fp_.offsetHeight+6);w.style.top=top+'px';w.style.width=s.offsetWidth+'px';
+  const g=$('goal'),n=nextGoal(),lv=levelInfo(S.xp).l;if(n){g.hidden=false;const f=Math.min(1,S.coins/n.p),lk=n.lv>lv?' · 🔒 Sv.'+n.lv:n.need&&ownedBr().length<n.need?' · '+ownedBr().length+'/'+n.need+' şube':'';
+    g.innerHTML='🎯 <b>'+n.e+' '+esc(n.n)+'</b>'+lk+'<br>'+(f>=1&&!lk?'✅ Alabilirsin! 🪙 '+fmt(n.p):'🪙 '+fmt(Math.min(S.coins,n.p))+' / '+fmt(n.p))+'<div class="gb"><i style="width:'+(f*100)+'%"></i></div>';}else g.hidden=true;
+  const k=kasaTotal(),sh=typeof shopAcc==='function'?shopAcc():0,kb=$('kasaB');const show=(ownedBr().length||S.home.shop)&&(k.a+sh)>=Math.max(1,(k.cap+(S.home.shop?SRATE[S.home.shop]*SCAP:0))*0.25);
+  kb.hidden=!show;if(show)kb.textContent='🏦 Kasalarda 🪙 '+fmt(k.a+sh)+' · topla';}
+function empWelcome(){const k=kasaTotal();if(!ownedBr().length)return;const full=ownedBr().filter(n=>brAcc(n)>=brRate(n)*BR_CAP).length;
+  toast('🏦 Şube kasalarında 🪙 '+fmt(k.a)+' birikti'+(full?' · '+full+' kasa DOLU':'')+' (Garaj › Şubeler)','good');}
+BADGES.push(['sube1','🏬','İlk Şube','İlk şubeni satın al',()=>ownedBr().length>=1,[500,1]],['bolge','🗺️','Bölge Sahibi','Bir bölgenin bütün şubelerini al',()=>S.emp.regs.length>=1,[2000,3]],['imp','👑','Lojistik İmparatoru','Şehirdeki bütün şubeleri al',()=>ownedBr().length>=brAll().length,[20000,20]],['terminal','🌍','Terminal Sahibi','Tır ya da hava kargo terminali kur',()=>Object.keys(S.emp.term).length>=1,[5000,5]]);
+
+function liveUpdate(dt){if(!started)return;homeOutUpd(dt);goalUpd(dt);surpriseUpdate(dt);albumUpdate(dt);showUpdate(dt);skyUpdate(dt);finishUpdate(dt);updDog(dt);updCrit(dt);updDolph(dt);updAirdrop(dt);updBalloons(dt);updPaws(dt);updCust(dt);updAudio(dt);updBreak(dt);
   if((liveT-=dt)<=0){liveT=0.4;updPath();}}
 let liveT=0;
 
@@ -2745,13 +2832,14 @@ function start(){if(started)return;started=true;$('start').hidden=true;try{AC=ne
   camera.position.set(P.x-12,8,P.z);
   const today=dayStr();if(S.day!==today){S.login=S.day===dayStr(1)?(S.login||0)+1:1;S.day=today;const d7=(S.login-1)%7,rw=[[50,0],[100,0],[0,1],[200,0],[300,0],[0,2],[0,3]][d7];S.coins+=rw[0];S.jeton+=rw[1];if(d7===6)S.chest++;
     toast('📅 '+S.login+'. gün girişi: '+(rw[0]?'+'+rw[0]+' coin':'+'+rw[1]+' jeton')+(d7===6?' + sandık':'')+' · yarın daha fazlası','good');save();}
-  ensureQuests();refreshStats();if(S.co){setLogo(S.co.name);ownBranchLabels();offlineEarn();}applyGfx(true);
+  ensureQuests();refreshStats();if(S.co){setLogo(S.co.name);ownBranchLabels();offlineEarn();setTimeout(empWelcome,2600);}applyGfx(true);
   audioStart();specialStart();fixVehPos();if(!S.mode)setTimeout(()=>openMode(true),400);if(S.pawF.length>=HPAW.length)buildStatue();
   if(S.deliv===0)toast('Sarı halkaya yürü ve E’ye bas');}
 $('go').addEventListener('click',start);
 loadGLB();loadEnv();loadCity();loadAnimals();
 let resetArm=false;$('reset').addEventListener('click',()=>{if(!resetArm){resetArm=true;$('reset').textContent='Emin misin? Tekrar bas';return;}try{localStorage.removeItem(SAVE);}catch(e){}for(const k in S)delete S[k];while(Ms.length)endMission(Ms[0]);Object.assign(S,FRESH());buildHero();applyPet();$('reset').textContent='Sıfırlandı';});
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
+window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
 window.__home={HM,HOMEB,HDOOR,HSHOP,FUR,homeEnter,homeExit,homePlace,placeOk,placeCancel,homeRot,homePaint,homeSell,ghostTo,setView,shopAcc,openHomeM,openShopM,openCatM,openDecoM,buildRoom,saveCode,loadCode,openBackupM,homeTry,fits};
 window.__dp={EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}},liveUpdate,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
 })();
