@@ -270,3 +270,69 @@ Hedef süreler (aktif oyun): ilk scooter 2 dk, motor ~1 saat, ilk şube ~1,5 saa
 ## 17. Çevrimiçi (ileride, şimdilik yok)
 
 Ortak kargo havuzu (bir yerde 10 kargo, gelen alır, biten başka yere gider) gerçek sunucu ister: oyuncu hesabı, anlık eşleşme, hile koruması, sunucu ücreti ve çocuk güvenliği (sohbetsiz, kişisel veri yok). Mağaza sürümü oturduktan sonra ayrıca planlanacak.
+
+## 18. Büyük Dünya (TASLAK — onay bekliyor)
+
+Taslak harita: `docs/buyuk-dunya-taslak.png` (ölçekli). Yön kuralı: haritada yukarı (z eksi) kuzeydir.
+
+### 18.1 Hedef
+- Anakarayı çevreleyen bir **ada halkası**; adadan adaya köprülerle arabayla bütün haritanın çevresi dolaşılabilir ("Çevre Yolu").
+- **2 havalimanı**, ikisi de bugünkünden büyük; daha çok uçak.
+- Dünya, ileride **aynı anda 1.000 oyuncuyu** kaldıracak ölçüde.
+
+### 18.2 Yerleşim (dünya merkezi 0,0; ölçüler metre)
+| # | Yer | Merkez (x,z) | Boyut | Tema | İçerik |
+|---|---|---|---|---|---|
+| 0 | Anakara | 0,0 | 2016×2016 | şimdiki şehir | değişmez |
+| 1 | Çamlı Ada (K) | 0,−1750 | 700×420 | orman, kamp, göl | 3 şube, kamp alanı, bungalovlar |
+| 2 | Balıkçı Adası (KD) | 1650,−1650 | 480×480 | balıkçı köyü | 3 şube, balık hali, tersane |
+| 3 | Fener Adası (D) | 1348,40 | 320×340 | şimdiki ada | 1 şube (var) + 1 yeni |
+| 4 | Güney Havalimanı (GD) | 1950,1500 | 1000×700 | 2. havalimanı | 2 pist (800 m), terminal, kargo, 1 şube |
+| 5 | Liman Adası (G) | 0,1750 | 700×420 | konteyner limanı | 3 şube, vinçler, gemi rıhtımı |
+| 6 | Çiftlik Adası (GB) | −1650,1650 | 480×480 | çiftlikler | 3 şube, ahır, sera, pazar |
+| 7 | Batı Havalimanı (B) | −1508,0 | 1000×900 | bugünkü, büyütülür (560×600 → 1000×900) | 2 pist (800 m), büyük terminal, kargo, hangarlar |
+| 8 | Kar Adası (KB) | −1650,−1650 | 480×480 | hep karlı | 3 şube, kayak pisti, kardan adamlar |
+
+Toplam kara: ~4,5 km² → ~7,4 km². Dünya sınırı: ~4,9 × 4,3 km (bugün ~2,9 × 2 km). Şube sayısı: 17 → ~37. Teslimat noktaları ~2 katına çıkar.
+
+### 18.3 Köprüler
+- **Anakara köprüleri (3 + 1):** Doğu (var, Fener Adası), Kuzey (Atatürk Bulvarı uzar → Çamlı Ada), Güney (Atatürk Bulvarı → Liman Adası), Batı (havalimanı zaten karaya bitişik).
+- **Çevre Yolu (8 köprü):** Çamlı ↔ Balıkçı ↔ Fener ↔ Güney Havalimanı ↔ Liman ↔ Çiftlik ↔ Batı Havalimanı ↔ Kar ↔ Çamlı. Tam tur ~13 km.
+- 700 m'den uzun köprülerin ortasında **mola adacığı**: yakıt, iskele, seyir noktası. Köprüler 4 şeritli; tekneler altından geçer (orta açıklık yüksek).
+- Geçiş ücreti yalnızca anakara köprülerinde kalır; Çevre Yolu ücretsizdir.
+
+### 18.4 Havalimanları ve uçaklar
+- İki havalimanı haritanın karşı köşelerinde; aralarındaki uçuş ~3,7 km (uçakla ~1 dakika).
+- Her birinde: 2 pist, apron, yolcu terminali, kargo terminali, kule, hangarlar, yakıt, 8–10 park hâlinde uçak.
+- **Canlı hava trafiği:** 4–6 yapay zekâ uçağı iki havalimanı arasında kalkar, uçar, iner; pistte taksi yapar.
+- **Yeni oyuncu uçakları (2):** çift motorlu kargo uçağı (orta), kargo jeti (en büyük). Böylece hava filosu: drone, büyük drone, helikopter, küçük uçak, kargo uçağı, çift motorlu, jet.
+- **Hava kargo hattı:** havalimanından havalimanına büyük, yüksek ücretli işler. Hava Kargo Terminali iki havalimanında da geçerli olur.
+- Adalara helikopter pisti (her adada 1) → helikopter işleri anlam kazanır.
+
+### 18.5 1.000 oyuncu: önerilen çözüm
+- Tek haritaya 1.000 kişi sığdırmak için alanı ~10 kat büyütmek gerekir: yollar boş ve sıkıcı olur, telefon kaldırmaz, hiçbir cihaz 1.000 karakteri aynı anda çizemez.
+- **Öneri — kanallı dünya:** Her dünya kopyası (kanal) 100–125 oyuncu alır; 8–10 kanal = 1.000 oyuncu. Oyuncu arkadaşının kanalına geçebilir. Çoğu çevrimiçi çocuk oyunu böyle çalışır.
+- Bu taslaktaki dünya 100–125 kişiye göre boyutlandı: ~37 şube → şube başına ~3 oyuncu, ortak kargo havuzu fikrine uygun yoğunluk.
+- Her cihaz yalnızca yakındaki ~30–40 oyuncuyu çizer (sunucu yakınlığa göre süzer).
+- Çevrimiçi altyapı (sunucu, hesap, hile koruması, çocuk güvenliği) ayrı bir aşamadır (bkz. 17). Bu bölüm yalnızca dünyayı ona hazır hâle getirir.
+
+### 18.6 Ekonomi ve ilerlemeye etkisi
+- Her ada yeni bir **bölge** olur (Şube İmparatorluğu): Fener, Çamlı, Balıkçı, Liman, Çiftlik, Kar, iki havalimanı. Fiyatlar Ada bölgesinden (160.000) yukarı doğru kademeli artar; bölge ödülleri ve +%30 kasa bonusu aynı kural.
+- Uzun yol işleri: tır için adalar arası (Çevre Yolu), tekne için ada iskeleleri, uçak için havalimanı hattı. Üç büyük araç sınıfının da kendine ait rotası olur.
+- Mevcut kayıtlar bozulmaz: şube adları ve anakara aynen kalır.
+
+### 18.7 Teknik plan (uygulama sırası)
+1. **Dünya tablosu:** Ada ve köprüler koddaki sabitlerden (IX0, AX0…) çıkarılıp tek bir `ISLANDS` / `BRIDGES` tablosuna alınır. `walkable`, `groundY`, `zoneAt`, `isWater`, `canGo`, mini harita, büyük harita, kıyı noktaları, sınırlar bu tablodan çalışır. Önce yalnızca bugünkü ada ve havalimanı tabloya taşınır, hiçbir şey değişmediği testle doğrulanır.
+2. **Halka:** 6 yeni ada (basit 3×3 – 4×5 blok ızgarası, mevcut blok kurucularıyla), 3 anakara + 8 çevre köprüsü, mola adacıkları. Trafik ve yayalar adalarda da dolaşır.
+3. **Havalimanları:** Batı büyütülür, Güney kurulur; yapay zekâ uçakları; 2 yeni uçak.
+4. **İçerik:** şubeler, yakıt, iskeleler, helikopter pistleri, teslimat noktaları, sokak/mahalle adları, ada bölgeleri, uzun yol işleri, ada temaları (kar, çiftlik, liman).
+5. **Performans:** Her ada ayrı parça; uzaktayken gizlenir, çok uzaktayken düz siluet olarak görünür. Hedef: orta sınıf telefonda 30 kare/sn. Dosya büyüyeceği için dünya verisi ayrı bir .js dosyasına ayrılır.
+6. **Test ve yayın:** her adım ayrı sürüm (3.0 dünya tablosu + halka, 3.1 havalimanları, 3.2 içerik).
+
+### 18.8 Küçük düzeltme (bu işle birlikte)
+- İskele adlarında yön ters: "Güney İskelesi" haritanın kuzeyinde, "Kuzey İskelesi" güneyinde. Adlar yer değiştirecek.
+
+### 18.9 Karar bekleyenler
+1. 1.000 oyuncu için kanallı dünya (önerilen) mi, tek dev harita mı?
+2. Ada temaları ve adları uygun mu? (Kar, Çiftlik, Liman, Balıkçı, Çamlı)
+3. Fener Adası aynı boyda mı kalsın, o da büyütülsün mü?
