@@ -340,7 +340,7 @@ Toplam şube: 30. Ada teslimatları yol mesafesine göre ödenir (+%15 ada payı
 - Oyuncunun arabası, minibüsü, tırı ve helikopteri de şoförlü görünür; araç içi kamerada (C) şoför gizlenir, iç kokpit yalnızca bu kamerada görünür.
 - Otobüs kapıları kaldırım tarafına (sağ) alındı.
 
-## 20. Giriş, profil ve kayıt (taslak — henüz yapılmadı)
+## 20. Giriş, profil ve kayıt (3.2 — yapıldı)
 
 **İlke:** Çocuk hiçbir şey yazmadan 10 saniyede oyuna girer. Oyun çocuktan kişisel veri istemez (ad, e-posta, doğum tarihi, konum, fotoğraf yok). Hesap gerekiyorsa bu **velinin** hesabıdır.
 
@@ -370,3 +370,11 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 ### Kararlar
 - Veri tutulmaz, hesap ve sunucu yok. Her şey cihazda; taşıma kayıt koduyla.
 - Çevrimiçi özellikler (ileride) gelirse bu karar yeniden ele alınır.
+
+### 3.2'de yapılanlar
+- Açılış ekranı: profil kartları (avatar, ad, seviye, coin), "▶ Oyna", "❓ Nasıl oynanır" (eski tuş listesi), "👪 Veli". "Kaydı sıfırla" kaldırıldı (veli panelinde "Bu profili sil").
+- Profiller: `dashpaws_prof` dizini; profil 1'in kaydı eski `dashpaws_v2` anahtarında (eski oyuncuların kaydı korunur ve onlara rastgele bir takma ad verilir), diğerleri `dashpaws_v2_p<id>`. Profil değiştirmek sayfayı yeniler.
+- Yeni kurye sihirbazı: vücut, ten, saç rengi → hazır listeden takma ad (🎲) → yaş grubu. İlk profilde oyun hemen başlar.
+- Yaş grubu zorluk modunu seçer: 6-8 Çırak, 9-11 Kurye, 12-14 Usta (eski mod penceresi yeni kuryelerde çıkmaz). Veli panelinden değiştirilebilir.
+- Ebeveyn kapısı: rastgele çarpma sorusu, 3 hak. Veli paneli: bugünkü/haftalık süre, günlük sınır (yok/30/45/60/90/120 dk), yaş grubu, ad değiştirme, kayıt kodu, profil silme. Ayarlar'da "Veli paneli" ve "Kurye değiştir" satırları.
+- Süre dolunca oyun durur, "Kuryemiz dinleniyor" ekranı çıkar; veli kapıdan geçip 15 dk ekleyebilir.
