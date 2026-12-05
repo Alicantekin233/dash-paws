@@ -378,3 +378,7 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 - Yaş grubu zorluk modunu seçer: 6-8 Çırak, 9-11 Kurye, 12-14 Usta (eski mod penceresi yeni kuryelerde çıkmaz). Veli panelinden değiştirilebilir.
 - Ebeveyn kapısı: rastgele çarpma sorusu, 3 hak. Veli paneli: bugünkü/haftalık süre, günlük sınır (yok/30/45/60/90/120 dk), yaş grubu, ad değiştirme, kayıt kodu, profil silme. Ayarlar'da "Veli paneli" ve "Kurye değiştir" satırları.
 - Süre dolunca oyun durur, "Kuryemiz dinleniyor" ekranı çıkar; veli kapıdan geçip 15 dk ekleyebilir.
+
+## 21. Merak uyandıran açılış ve tanıtım modu (3.3)
+- Açılış ekranı oyunu göstermez: gece şehri silueti (iki katman yavaşça kayar, pencereler yanıp söner), yıldızlar ve ay, yoldan geçen kuryeli motor ve köpek, havaya uçan soru işaretli kutular. Başlığın altında ipuçları döner ("Bir adada hiç durmadan kar yağıyor ❄️" gibi). Oyna'ya basınca perde büyüyüp kaybolur ve şehir ortaya çıkar. Hareket azaltma ayarı açık cihazlarda animasyonlar durur.
+- Tanıtım modu: adres sonuna `?hepsi` eklenince seviye 25, tüm araçlar, 10 milyon coin ve 500 jeton. `dashpaws_demo` anahtarında ayrı saklanır; çocuk profilleri etkilenmez.
