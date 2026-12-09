@@ -419,3 +419,11 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 - Kumsallara şemsiye, havlu, palmiye, kumdan kale, top, cankurtaran kulesi ve kayık eklendi (Kar Adası hariç).
 
 **Dolgu.** Fener Adası ve köprü molalarındaki boş çimenlere koru, çalı, çiçek tarhı, piknik masası ve kaya eklendi. Yerleşim yol, bina ve teslimat noktalarından uzak durur; kendi rastgele sayı üretecini kullanır, şehrin geri kalanı değişmez.
+
+## 25. Hazır ev modelleri denemesi (3.6 üstüne, yalnızca Bahçelievler)
+
+- `assets/models/evler.glb`: Kenney City Kit Suburban (CC0, kenney.nl), 21 ev tipi, ev başına yaklaşık 1.300 üçgen, tek palet dokusu.
+- Renk çeşitliliği dokuyu değiştirmeden yapılır: çatı ve duvar köşe noktalarının palet hücresi kaydırılır (`EVV`, 12 çatı/duvar bileşimi).
+- Tek malzeme olduğu için bir parçadaki bütün evler tek geometride birleşir (`buildHouses`): parça başına tek çizim.
+- Şimdilik yalnızca Bahçelievler (`NEWH`). Diğer mahalleler eski tek tip evle (`k_ev`) duruyor; karşılaştırma için bilerek bırakıldı.
+- Dosya yüklenemezse aynı yerlere düz kutular konur.

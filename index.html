@@ -598,6 +598,31 @@ function mdim(n,s,u){const d=MD[n],k=u==='h'?s/d[1]:s/Math.max(d[0],d[2]);return
 function place(n,x,y,z,ry,s,opt){opt=opt||{};PLACE.push({n,x,y,z,ry,s,u:opt.u,cast:opt.cast!==false});
   if(opt.col!==false){const[w,h,dd]=mdim(n,s,opt.u),sw=Math.abs(Math.sin(ry))>0.5;addCol(x,z,(sw?dd:w)*(opt.cs||0.92),(sw?w:dd)*(opt.cs||0.92),y+h);}
   return mdim(n,s,opt.u);}
+/* ═════════ 3.7 DENEME: HAZIR EV MODELLERİ (assets/models/evler.glb) ═════════
+   Kenney City Kit Suburban (CC0, kenney.nl): 21 ev tipi, tek renk paleti dokusu.
+   Çatı ve duvar rengi, köşe noktalarının palet hücresi kaydırılarak değiştirilir; tek malzeme olduğu için
+   bir parçadaki (chunk) bütün evler tek geometriye birleştirilir: parça başına tek çizim.
+   Şimdilik yalnızca Bahçelievler'de (NEWH); beğenilirse bütün mahallelere yayılır. */
+const EVD={a:[1.3,0.83,1.02],b:[1.82,1.14,1.14],c:[1.28,1.03,1.02],d:[1.76,1.24,1.02],e:[1.3,1.14,1.02],f:[1.42,1.14,1.4],g:[1.46,0.77,1.18],h:[1.3,0.74,0.92],i:[1.28,0.74,1.02],j:[1.38,1.04,0.92],k:[0.92,1.15,1.02],l:[1.04,1.05,1.02],m:[1.42,0.74,1.42],n:[1.78,1.14,1.38],o:[1.27,1.14,1.02],p:[1.24,0.92,1],q:[1.24,0.92,0.88],r:[1.02,1.14,1.02],s:[1.4,1.14,1.08],t:[1.31,1.16,1.4],u:[1.42,1.14,1.08]};
+const EVL=Object.keys(EVD),EVK=10,EVP=[];
+/* [çatı du,dv , duvar du,dv] palet hücresi kayması (hücre = dokunun 1/8'i) */
+const EVV=[[3,0,3,0],[4,0,7,0],[0,0,3,0],[2,0,7,0],[4,4,3,0],[3,0,7,0],[4,0,3,0],[0,0,6,0],[2,0,3,0],[4,4,7,0],[3,0,5,-2],[6,0,3,0]];
+const NEWH=(i,j)=>(Math.floor(i/5)*5+Math.floor(j/5))%MAHN.length===2;
+function evPlace(l,x,z,ry,v){const d=EVD[l],sw=Math.abs(Math.sin(ry))>0.5,w=d[0]*EVK,dd=d[2]*EVK;EVP.push({l,x,z,ry,v});addCol(x,z,(sw?dd:w)*0.94,(sw?w:dd)*0.94,Y0+d[1]*EVK);}
+function evVariant(geo,v){const g=geo.clone(),uv=g.attributes.uv,[ru,rv,wu,wv]=EVV[v];
+  for(let i=0;i<uv.count;i++){const u=uv.getX(i),t=uv.getY(i);if(u>=0.125)continue;const row=Math.floor(t*8);if(row===2||row===3)uv.setXY(i,u+ru/8,t+rv/8);else if(row===4||row===5)uv.setXY(i,u+wu/8,t+wv/8);}
+  return g;}
+function buildHouses(EV,mat){const by=new Map(),cache={},m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(EVK,EVK,EVK),p=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
+  for(const h of EVP){const k=chunkKey(h.x,h.z);let l=by.get(k);if(!l)by.set(k,l=[]);l.push(h);}
+  for(const[,l]of by){const parts=[];let cx=0,cz=0;
+    for(const h of l){const key=h.l+h.v,base=cache[key]||(cache[key]=EV[h.l]?evVariant(EV[h.l],h.v):null);if(!base)continue;const g=base.clone();g.applyMatrix4(m4.compose(p.set(h.x,Y0,h.z),q.setFromAxisAngle(UP,h.ry),s));parts.push(g);cx+=h.x;cz+=h.z;}
+    if(!parts.length)continue;const geo=mergeGeos(parts);for(const g of parts)g.dispose();geo.computeBoundingSphere();const me=new THREE.Mesh(geo,mat);me.castShadow=true;me.receiveShadow=true;me.matrixAutoUpdate=false;scene.add(me);addChunk(me,cx/l.length,cz/l.length,geo.boundingSphere.radius);}}
+function loadHouses(){if(!EVP.length)return;
+  const fb=()=>{const o=new THREE.Object3D(),it=[];for(const h of EVP){const d=EVD[h.l];o.position.set(h.x,Y0+d[1]*EVK/2,h.z);o.rotation.set(0,h.ry,0);o.scale.set(d[0]*EVK,d[1]*EVK,d[2]*EVK);o.updateMatrix();it.push([h.x,h.z,o.matrix.clone()]);}chunkInst(UB,M(0xe9e1d2,0.8),it,{cast:true,recv:true});};
+  new THREE.GLTFLoader().load('assets/models/evler.glb',g=>{try{g.scene.updateMatrixWorld(true);const EV={};let mat=null;
+    g.scene.traverse(o=>{if(!o.isMesh)return;const l=(o.name.match(/ev_([a-u])/)||(o.parent&&o.parent.name.match(/ev_([a-u])/))||[])[1];if(!l)return;EV[l]=plainGeo(o.geometry,o.matrixWorld);mat=mat||o.material;});
+    if(!mat)throw new Error('ev modeli yok');mat.side=THREE.FrontSide;mat.roughness=0.8;mat.metalness=0;if(mat.map){mat.map.magFilter=THREE.NearestFilter;mat.map.minFilter=THREE.NearestFilter;mat.map.generateMipmaps=false;mat.map.needsUpdate=true;}
+    buildHouses(EV,mat);}catch(e){console.warn('Ev modelleri kurulamadı:',e);fb();}},undefined,e=>{console.warn('evler.glb yüklenemedi',e);fb();});}
 const PARKM=['car_sedan','car_hatchback','car_stationwagon','car_sedan','k_suv','car_hatchback','k_van','car_stationwagon','k_spor'];
 const CARLEN={car_sedan:4.5,car_hatchback:3.9,car_stationwagon:4.6,car_taxi:4.5,car_police:4.6,k_van:5.1,k_kamyon:6.6,k_suv:4.6,k_ambulans:5.6,k_spor:4.4};
 /* GLTF geometrisini düz Float32, indekssiz hale getirir (iç içe/normalize öznitelikleri de doğru okur) */
@@ -853,9 +878,10 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
   if(BRDEF[key]){branchAt(bx,bz+8,BRDEF[key]);tower(bx-15,bz-18,22,rr(12,24),16,rp(APTC),'apt',true);tower(bx+15,bz-18,22,rr(12,24),16,rp(APTC),'apt',true);trees.push([bx-27,bz+25],[bx+27,bz+25]);continue;}
   if(FUELDEF[key]){fuelAt(bx,bz);trees.push([bx-27,bz-27],[bx+27,bz-27]);continue;}
   if(d==='mahalle'){const HB=key===HOMEK||!!SPECIAL[key];if(SPECIAL[key])SPECIAL[key].b(bx,bz);/* evim arsası: rastgele sayılar aynı sırayla çekilir, şehrin geri kalanı değişmez */
-    for(const sx of[-1,0,1])for(const sz of[-1,1]){const cx=bx+sx*20,cz=bz+sz*15,w=rr(11.5,13),dd=w*7.23/9.14;if(!HB){place('k_ev',cx,Y0,cz,sz>0?0:Math.PI,w,{cs:0.95});
+    for(const sx of[-1,0,1])for(const sz of[-1,1]){const cx=bx+sx*20,cz=bz+sz*15,w=rr(11.5,13),dd=w*7.23/9.14;const nh=!HB&&NEWH(i,j),hh=((i*7+j*13)*5+(sx+1)*3+(sz>0?1:0))*2654435761>>>0;if(nh)evPlace(EVL[hh%EVL.length],cx,cz,sz>0?0:Math.PI,(hh>>>8)%EVV.length);
+      if(!HB&&!nh){place('k_ev',cx,Y0,cz,sz>0?0:Math.PI,w,{cs:0.95});
       bushes.push([cx-w/2+1.2,Y0+0.5,cz+sz*(dd/2+0.8),0.8],[cx+w/2-1.2,Y0+0.5,cz+sz*(dd/2+0.8),0.7]);sb(1.4,0.06,9.5,cx+1.5,Y0+0.05,bz+sz*26,CONC);}
-      if(R()<0.45&&!HB)sb(2.6,2.1,2.2,cx-w/2+1.3,Y0+1.05,cz-sz*(dd/2+1.6),M(0x8a6a4a,0.9),true);}
+      if(R()<0.45&&!HB&&!nh)sb(2.6,2.1,2.2,cx-w/2+1.3,Y0+1.05,cz-sz*(dd/2+1.6),M(0x8a6a4a,0.9),true);}
     for(const sx of[-1,1])for(const sz of[-1,1]){const tp=[bx+sx*10+rr(-1.5,1.5),bz+sz*rr(1.5,5)];if(!HB){sb(0.14,1.15,24,bx+sx*10,Y0+0.57,bz+sz*16,M(0xe9e4d8,0.9));trees.push(tp);}}
     if(!HB)sb(BLOCK-10,1.15,0.14,bx,Y0+0.57,bz,M(0xe9e4d8,0.9));}
   else if(d==='merkez'){if(R()<0.4){tower(bx,bz,rr(34,42),rr(70,150),rr(34,42),rp(GLASSC),'office',true);for(const sx of[-1,1])for(const sz of[-1,1]){trees.push([bx+sx*26.5,bz+sz*26.5]);sb(3,0.5,3,bx+sx*26.5,Y0+0.25,bz+sz*26.5,CONC);}}else for(const sx of[-1,1])for(const sz of[-1,1])tower(bx+sx*14.5,bz+sz*14.5,rr(19,24),rr(30,95),rr(19,24),rp(GLASSC),R()<0.7?'office':'apt',true);}
@@ -3965,13 +3991,13 @@ function start(){if(started)return;if(!PROF.cur||!$('wiz').hidden){if(!PROF.cur&
   audioStart();specialStart();fixVehPos();if(!S.mode)setTimeout(()=>openMode(true),400);if(S.pawF.length>=HPAW.length)buildStatue();
   if(S.deliv===0)toast('Sarı halkaya yürü ve E’ye bas');}
 $('go').addEventListener('click',start);
-loadGLB();loadEnv();loadCity();loadAnimals();
+loadGLB();loadEnv();loadCity();loadHouses();loadAnimals();
 
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
 window.__home={HM,HOMEB,HDOOR,HSHOP,FUR,homeEnter,homeExit,homePlace,placeOk,placeCancel,homeRot,homePaint,homeSell,ghostTo,setView,shopAcc,openHomeM,openShopM,openCatM,openDecoM,buildRoom,saveCode,loadCode,openBackupM,homeTry,fits};
 window.__w3={LANDS,BRIDGES,MOLAS,AIRPORTS,AIRT,routeD,seaD,landAt,spanAt,groundY,walkable,zoneAt,streetAt,addrOf,hoodAt,renderer,RUNWAYS};
-window.__dp={buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
+window.__dp={EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
 })();
 </script>
 
