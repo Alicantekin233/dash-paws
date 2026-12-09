@@ -202,7 +202,7 @@ button:disabled{background:#4a5673;color:var(--muted);cursor:not-allowed}
 
 <div id="start" class="overlay"><div id="stBg" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="lay far"></div><div class="lay near"></div><div class="road"><i></i></div><div class="run">🛵<b>📦</b></div><div class="run dog">🐕</div></div><div class="win">
   <h1>Dash &amp; Paws</h1>
-  <div class="tag">Lojistik İmparatorluğu · prototip 3.6</div>
+  <div class="tag">Lojistik İmparatorluğu · prototip 3.7</div>
   <div id="stTease" class="tease" aria-live="polite"></div><div id="demoTag" class="tease" hidden style="color:#7cf0b0">🧪 Tanıtım modu: her şey açık, 10 milyon coin. Çocukların kayıtları etkilenmez.</div>
   <div id="stMain"><p id="stMsg" class="stmsg"></p>
     <div id="profs"></div>
@@ -317,7 +317,7 @@ const curVeh=()=>VEH.find(v=>v.id===S.veh)||VEH[0];
 const curPet=()=>PETS.find(p=>p.id===S.pet)||null;
 function levelInfo(xp){let l=1,need=120;while(xp>=need){xp-=need;l++;need=Math.round(120*Math.pow(1.3,l-1));}return{l,cur:xp,need};}
 if(DEMO){let xp=0;for(let l=1;l<25;l++)xp+=Math.round(120*Math.pow(1.3,l-1));if(S.xp<xp)S.xp=xp;if(S.coins<1e6)S.coins=1e7;if(S.jeton<100)S.jeton=500;
-  for(const v of VEH)if(!S.owned.includes(v.id))S.owned.push(v.id);if(!S.mode)S.mode='kurye';if(!S.nick)S.nick='Tanıtım Kuryesi';if(!S.miniSeen){S.miniSeen=1;S.look.body=2;}}
+  for(const v of VEH)if(!S.owned.includes(v.id))S.owned.push(v.id);if(!S.mode)S.mode='kurye';if(!S.nick)S.nick='Tanıtım Kuryesi';if(!S.ekipSeen){S.ekipSeen=1;S.look.body=3;}}
 const rankOf=l=>{let r=RANKS[0];for(const k of RANKS)if(l>=k[0])r=k;return r;};
 const WEAR_MAX=10;
 const fuelOf=id=>S.fuel[id]===undefined?1:S.fuel[id];
@@ -1307,7 +1307,7 @@ const player=new THREE.Group();player.rotation.order='YXZ';scene.add(player);
 const jacket=new THREE.MeshStandardMaterial({color:lin(0xf28c28),roughness:0.8});
 const COS={
  skin:{n:'Ten',o:[['Açık'],['Buğday'],['Çok açık'],['Koyu']]},
- body:{n:'Karakter',o:[['Erkek'],['Kadın'],['Mini kurye ✨']]},
+ body:{n:'Karakter',o:[['Erkek'],['Kadın'],['Mini ✨'],['Deniz ✨'],['Aras ✨'],['Elif ✨'],['Can ✨']]},
  hair:{n:'Saç',o:[['Kısa'],['Uzun'],['Topuz',200],['Kazınmış']]},
  hairc:{n:'Saç rengi',o:[['Kahve'],['Siyah'],['Sarı'],['Kızıl',150],['Mavi',400],['Pembe',400]],c:[0x2b1d14,0x16181d,0xc9a55a,0xa3421f,0x2f6fd6,0xe667a8]},
  hat:{n:'Başlık',o:[['Kurye şapkası'],['Şapkasız'],['Bere',250],['Örgü bere',0,0,'Ayşe Teyze'],['Kasket',0,0,'Kemal Amca'],['Denizci şapkası',0,0,'Kaptan Deniz'],['Kulaklık',0,0,'DJ Mert'],['Hasır şapka',0,0,'Çiftçi Osman']]},
@@ -1338,8 +1338,9 @@ const heroSkin=new THREE.Color(),heroBot=new THREE.Color(),heroShoe=new THREE.Co
 function buildHeroGLB(){
   if(hero)player.remove(hero.g);const Lk=S.look,fem=Lk.body===1;
   heroSkin.copy(lin(SKIN_T[Lk.skin]||0xffffff));heroBot.copy(lin(COS.pants.c[Lk.pants]||COS.pants.c[0]));heroShoe.copy(lin(COS.shoes.c[Lk.shoes]||COS.shoes.c[0]));
-  const h=hero=glbHuman(Lk.body===2&&GL.k?'k':fem?'f':'m',{top:jacket.color,bot:heroBot,shoe:heroShoe,skin:heroSkin,cast:true});player.add(h.g);
-  if(h.kind==='k'){/* mini kurye: şapka, kulaklık ve çanta modelin kendisinde */h.hair={visible:true};for(const k of['cap','helmet','bag']){h[k]=new THREE.Group();h.g.add(h[k]);}applyVehicle();refreshStats();return;}
+  if(KUR[Lk.body]&&!kurKind(Lk.body))loadKur(Lk.body);
+  const h=hero=glbHuman(kurKind(Lk.body)||(fem?'f':'m'),{top:jacket.color,bot:heroBot,shoe:heroShoe,skin:heroSkin,cast:true});player.add(h.g);
+  if(h.kind[0]==='k'){/* ekip kuryeleri: saç, şapka ve çanta modelin kendisinde */h.hair={visible:true};for(const k of['cap','helmet','bag']){h[k]=new THREE.Group();h.g.add(h[k]);}applyVehicle();refreshStats();return;}
   const c=h.headC,r=h.headR,hairM=M(COS.hairc.c[Lk.hairc]||COS.hairc.c[0],0.85);
   const hl=(!fem&&Lk.hair!==3)?hairOn(h,hairM,Lk.hat===1?(Lk.hair||0):(Lk.hair===1?1:-1)):[];h.hair={set visible(v){for(const m of hl)m.visible=v;}};
   h.cap=new THREE.Group();h.cap.position.copy(c);
@@ -1529,7 +1530,7 @@ function applyVehicle(){
   if(id==='tir'){VM.tir.trailer.visible=vv.kind!=='kamyon';VM.tir.box.visible=vv.kind==='kamyon';VM.tir.trailer.scale.z=vv.kind==='pro'?1.24:1;VM.tir.trailer.position.z=(vv.kind==='pro'?-0.6:0)-1.6;}
   if(typeof showCockpit==='function')showCockpit();P.fall=null;P.th=P.h;P.sa=0;P.beta=0;VM.tir.hitch.rotation.y=0;applyDesign();
   if(h.glb){const closed=id==='araba'||id==='minivan'||id==='tir'||!!AIRC[id],two=id==='bisiklet'||id==='motor';h.g.visible=!closed;h.cap.visible=!two;h.helmet.visible=two;h.hair.visible=!two;h.bag.visible=id==='yaya'||id==='scooter';h.g.rotation.set(0,0,0);
-    h.bones.Hips.updateMatrixWorld(true);const hipY=h.rest.find(r=>r[0]===h.bones.Hips)[0].position.y*(h.kind==='f'?0.01:h.kind==='k'?GL.k.sc:1);
+    h.bones.Hips.updateMatrixWorld(true);const hipY=h.rest.find(r=>r[0]===h.bones.Hips)[0].position.y*(h.kind==='f'?0.01:h.kind[0]==='k'?GL[h.kind].sc:1);
     if(id==='scooter'){h.g.position.set(0,0,0);h.remount=()=>mountScooter(h,VM.scooter.rig);h.remount();}
     else if(id==='bisiklet'){h.g.position.set(0,0,0);mountBike(h,VM.bisiklet.rig);}
     else if(id==='motor'){h.g.position.set(0,0,0);h.remount=()=>mountMoto(h,VM.motor.rig);h.remount();}
@@ -1734,14 +1735,31 @@ function rideBike(h,rig,ph,lean){if(!h||!h.glb)return;lean=lean===undefined?0.5:
     _IK.copy(_IF).addScaledVector(_IS,-sd*0.15).addScaledVector(_IUp,-0.2);aimW(h,S_+'Hand',S_+'HandMiddle1',_IK);}}
 const HELMC=[0xf4f1ea,0xd7263d,0x1d6fd6,0xf2b01e,0x2e7d32,0x1c1c22].map(c=>M(c,0.35,0.1));
 function bikeHelmet(h){if(!h.glb||!h.headC||h.bhelm)return;restPose(h);const r=h.headR,hm=new THREE.Group();hm.position.copy(h.headC);part(USP,pick(HELMC),r*1.25,r*0.92,r*1.4,0,r*0.5,-r*0.15,hm);onBone(h,'Head',hm);h.bhelm=hm;}
+/* ═════════ 3.7: KURYE EKİBİ ═════════
+   Tripo (ücretli plan) ile üretilen, iskeleti Tripo'da takılan beş kurye. Her biri ayrı dosya (yaklaşık 1 MB) ve
+   yalnızca seçildiğinde yüklenir. Yürüme, koşma ve bekleme hareketleri anim.glb'den bu iskelete aktarılır. */
+const KUR=[null,null,'mini','deniz','aras','elif','can'],KURH=[0,0,1.2,1.32,1.34,1.28,1.22];
+let GLprep=null;
+function kurKind(b){const k=GL['k'+b];return KUR[b]&&k&&k.scene?'k'+b:null;}
+function loadKur(b){if(!KUR[b]||!GLprep||GL['k'+b])return;GL['k'+b]={loading:true};
+  new THREE.GLTFLoader().load('assets/models/k_'+KUR[b]+'.glb',g=>{try{const inner=g.scene,wrap=new THREE.Group();wrap.add(inner);wrap.updateMatrixWorld(true);
+    let sk=null,La=null,Ra=null;inner.traverse(o=>{if(o.isSkinnedMesh&&!sk)sk=o;if(o.isBone){if(/LeftArm$/.test(o.name))La=o;if(/RightArm$/.test(o.name))Ra=o;}});
+    /* yüzü +Z'ye çevir: sol kol +X'te olmalı */
+    if(La&&Ra){const a=La.getWorldPosition(new THREE.Vector3()),c=Ra.getWorldPosition(new THREE.Vector3());inner.rotation.y=Math.atan2(a.z-c.z,a.x-c.x);}
+    /* gerçek boy: nicemlenmiş geometri kutusu × (kemik dünya matrisi × ters bağlama matrisi) */
+    sk.geometry.computeBoundingBox();const D=sk.skeleton.bones[0].matrixWorld.clone().multiply(sk.skeleton.boneInverses[0]),bb=sk.geometry.boundingBox.clone().applyMatrix4(D),sc=KURH[b]/Math.max(1e-6,bb.max.y-bb.min.y);
+    inner.traverse(o=>{if(o.isMesh&&o.material){const m=o.material;m.metalness=0;m.roughness=0.92;m.envMapIntensity=0.2;m.color.setScalar(0.8);}});/* soluk görünmesin */
+    inner.scale.setScalar(sc);inner.position.y=-bb.min.y*sc;wrap.updateMatrixWorld(true);sk.frustumCulled=false;
+    GL['k'+b]=Object.assign(GLprep({scene:wrap},n=>n),{sc});
+    if(S.look.body===b){buildHero();if(VT.on)vitShow(VT.id);}
+  }catch(e){console.warn('Kurye kurulamadı:',KUR[b],e);GL['k'+b]={failed:true};}},undefined,e=>{console.warn('Kurye yüklenemedi:',KUR[b],e);GL['k'+b]={failed:true};});}
 async function loadGLB(){
   const L=new THREE.GLTFLoader(),ld=u=>new Promise((a,b)=>L.load(u,a,undefined,b));
   try{const[an,ku,ka]=await Promise.all([ld('assets/models/anim.glb'),ld('assets/models/kurye.glb'),ld('assets/models/kadin.glb')]);
     const clip=n=>an.animations.find(c=>c.name===n);
     const prep=(gl,nm)=>{const clips={};for(const k of['idle','walk','run'])clips[k]=retargetClip(an.scene,clip(k),gl.scene,nm);return{scene:gl.scene,clips};};
     GL.m=prep(ku,n=>'mixamorig'+n);GL.f=prep(ka,n=>n);
-    /* 3.6: yapay zekâ ile üretilen (Tripo) ve Mixamo'da iskelet takılan mini kurye; yüklenemezse sessizce atlanır */
-    try{const k2=await ld('assets/models/kurye2.glb');k2.scene.updateMatrixWorld(true);let y0=1e9,y1=-1e9;k2.scene.traverse(q=>{if(q.isBone){q.getWorldPosition(_V1);y0=Math.min(y0,_V1.y);y1=Math.max(y1,_V1.y);}});const sc=0.98/Math.max(1e-6,y1-y0);k2.scene.scale.setScalar(sc);k2.scene.updateMatrixWorld(true);GL.k=prep(k2,n=>n);GL.k.sc=sc;}catch(e){console.warn('Mini kurye yüklenemedi:',e);}
+    GLprep=prep;
     GL.ready=true;
     buildHero();upgradePeds();upgradeRiders();collectEnv();siteWorkers();if(VT.on)vitShow(VT.id);
   }catch(e){console.warn('Karakter modelleri yüklenemedi, çizim karakterlerle devam:',e);}}
@@ -1844,7 +1862,7 @@ const LBY=new THREE.Group();LBY.position.set(0,-300,0);LBY.visible=false;scene.a
  for(const z of[-2,1])add(UB,CHROME,0.06,2.6,1.3,7.88,1.3,z),add(UB,DARK,0.08,2.8,1.5,7.92,1.4,z),add(UB,Bm(0xff8a3d),0.04,0.18,0.4,7.86,2.95,z);
  for(const[z,c]of[[-5,0x2f6fd6],[-1.5,0xd7263d],[5.5,0xf2b01e]])add(UB,M(0x1c1d21,0.6),0.04,1.3,1.8,-7.88,2.4,z),add(UB,M(c,0.8),0.045,1.1,1.6,-7.86,2.4,z);
 }
-function lobbyHuman(rec){if(GL.ready){if(!rec&&S.look.body===2&&GL.k)return glbHuman('k',{cast:false});const h=rec?glbHuman('f',{cast:false}):glbHuman(S.look.body===1?'f':'m',{top:jacket.color,bot:heroBot,shoe:heroShoe,skin:heroSkin,cast:false});
+function lobbyHuman(rec){if(GL.ready){if(!rec&&kurKind(S.look.body))return glbHuman(kurKind(S.look.body),{cast:false});const h=rec?glbHuman('f',{cast:false}):glbHuman(S.look.body===1?'f':'m',{top:jacket.color,bot:heroBot,shoe:heroShoe,skin:heroSkin,cast:false});
     if(!rec&&h.kind==='m'){const c=h.headC,r=h.headR,cp=new THREE.Group();cp.position.copy(c);part(USP,jacket,r*1.08,r*0.8,r*1.12,0,r*0.2,-r*0.03,cp);part(UB,jacket,r*1.55,r*0.1,r*0.95,0,r*0.12,r*1.0,cp);onBone(h,'Head',cp);}
     if(!rec){h.root.updateMatrixWorld(true);h.bones.Spine2.getWorldPosition(_V1);const bag=new THREE.Group();bag.position.set(0,_V1.y-0.06,_V1.z-0.27);part(UB,BRAND,0.44,0.48,0.3,0,0,0,bag);part(UB,LOGOM,0.36,0.1,0.01,0,0.04,-0.155,bag);onBone(h,'Spine2',bag);}
     return h;}

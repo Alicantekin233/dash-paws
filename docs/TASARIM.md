@@ -427,3 +427,12 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 - Tek malzeme olduğu için bir parçadaki bütün evler tek geometride birleşir (`buildHouses`): parça başına tek çizim.
 - Şimdilik yalnızca Bahçelievler (`NEWH`). Diğer mahalleler eski tek tip evle (`k_ev`) duruyor; karşılaştırma için bilerek bırakıldı.
 - Dosya yüklenemezse aynı yerlere düz kutular konur.
+
+## 26. Kurye ekibi (3.7)
+
+- Beş kurye: Mini, Deniz, Aras, Elif, Can. Tripo'nun ücretli planında üretildi (HD v3.5, en fazla 30.000 üçgen), iskelet Tripo'nun kendi aracıyla takıldı (mixamo düzeni, 65 kemik). Tarifler ve model kimlikleri `docs/KARAKTERLER.md` içinde.
+- Dosyalar: `assets/models/k_<ad>.glb`, her biri yaklaşık 1 MB. Yalnızca seçilen kurye yüklenir (`loadKur`); yüklenene kadar eski karakter görünür.
+- Seçim: Garaj › Kuryem › Karakter (`S.look.body` 2-6). Tanıtım modunda ilk açılışta Deniz gelir.
+- Boy, nicemlenmiş geometri kutusundan ölçülür ve `KURH` tablosuna göre ayarlanır; modelin yüzü kol kemiklerine bakılarak +Z'ye çevrilir.
+- Ücretsiz planda üretilen ilk deneme modeli (`kurye2.glb`) depodan kaldırıldı; ticari kullanım hakkı belirsizdi.
+- Bilinen eksikler: kollar ve bacaklar kısa olduğu için motor ve bisiklette eller gidona tam yetişmiyor; kapalı araçlarda sorun yok. Saç, şapka ve kıyafet bu karakterlerde değiştirilemez (modelin içinde).
