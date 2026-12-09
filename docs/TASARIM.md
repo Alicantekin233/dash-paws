@@ -441,6 +441,6 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 
 - Hatchback, sedan ve minivan gövdeleri Tripo ile üretildi (`assets/models/a_<ad>.glb`, her biri yaklaşık 0,7 MB). SUV, spor araba, tır ve trafik araçları sırada.
 - **Yeşil anahtar:** gövde limon yeşili üretilir (`delight` açık). `paintMat` gölgelendiricisi yeşilin baskın olduğu yerleri `PAINT[cls]` rengine boyar; cam, far ve lastik boyanmaz. Garaj'daki boya seçimi aynen çalışır.
-- **Tekerlekler:** Tripo çoğu modelde tekerleri ayrı bağlantılı parça olarak verir. `arac/proc.py` (depo dışında, çalışma alanında) modeli gövde + dört teker düğümüne ayırır, önü +Z'ye çevirir, zemine oturtur, boya ve yükseklik sınırına göre ölçekler. Oyunda tekerler `LW` listesine girer: döner ve ön tekerler kırılır.
+- **Tekerlekler:** Tripo çoğu modelde tekerleri ayrı bağlantılı parça olarak verir. `tools/arac_hazirla.py` (ardından `tools/arac_sikistir.js`) modeli gövde + dört teker düğümüne ayırır, önü +Z'ye çevirir, zemine oturtur, boya ve yükseklik sınırına göre ölçekler. Oyunda tekerler `LW` listesine girer: döner ve ön tekerler kırılır.
 - Tekerleri gövdeye yapışık çıkan modeller (ilk SUV denemesi) kullanılamaz, yeniden üretilir.
 - Kayıp: camlar opak olduğu için şoför görünmez; jant rengi seçimi bu gövdelerde etkisiz.

@@ -618,7 +618,7 @@ function buildHouses(EV,mat){const by=new Map(),cache={},m4=new THREE.Matrix4(),
     for(const h of l){const key=h.l+h.v,base=cache[key]||(cache[key]=EV[h.l]?evVariant(EV[h.l],h.v):null);if(!base)continue;const g=base.clone();g.applyMatrix4(m4.compose(p.set(h.x,Y0,h.z),q.setFromAxisAngle(UP,h.ry),s));parts.push(g);cx+=h.x;cz+=h.z;}
     if(!parts.length)continue;const geo=mergeGeos(parts);for(const g of parts)g.dispose();geo.computeBoundingSphere();const me=new THREE.Mesh(geo,mat);me.castShadow=true;me.receiveShadow=true;me.matrixAutoUpdate=false;scene.add(me);addChunk(me,cx/l.length,cz/l.length,geo.boundingSphere.radius);}}
 /* ═════════ 3.8 DENEME: TRIPO ARAÇ GÖVDELERİ ═════════
-   Dosyada 'body' ve dört 'w_*' teker ayrı düğümdür (arac/proc.py hazırlar: ön +Z, zemin y=0, gerçek boy).
+   Dosyada 'body' ve dört 'w_*' teker ayrı düğümdür (tools/arac_hazirla.py hazırlar: ön +Z, zemin y=0, gerçek boy).
    Gövde limon yeşili üretilir (yeşil anahtar); boya gölgelendiricide yalnızca yeşil bölgelere uygulanır (cam, lastik, far boyanmaz).
    Malzemenin rengi PAINT[cls] ile aynı nesnedir, bu yüzden Garaj'daki boya seçimi aynen çalışır. */
 function paintMat(map,pm){const m=new THREE.MeshStandardMaterial({map,roughness:0.5,metalness:0.1,envMapIntensity:0.6});m.color=pm.color;
