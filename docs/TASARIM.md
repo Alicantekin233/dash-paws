@@ -403,3 +403,19 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 - **Gerçekçi sürüş:** direksiyon açısı yumuşak döner; dönüş = hız × tan(açı) / dingil mesafesi. Hızlandıkça direksiyon daralır (yanal ivme sınırı), yani viraja girmeden yavaşlamak gerekir; Çırak modunda sınır %40 daha geniş. Araç ortasından değil arka dingilden döner. Ön tekerlekler kırılır, tekerlekler döner. **Tırın dorsesi mafsallıdır** ve çekiciyi izler (en çok ~70° kırılır; geri giderken çocuk dostu: kendiliğinden düzelir). İki tekerlekliler viraja yatmayı yanal ivmeden hesaplar. Tekne/uçak/helikopter dönüşe yumuşak girer; helikopter ve dron artık havada dururken de dönebilir.
 - **Yakınlaştırma:** fare tekerleği, + / − tuşları ve sağ üstteki ＋ － düğmeleri (0,55×–2,6×, kayıtlı).
 - **Sonraki fikirler:** arkadaşla oynama (sunucu), yarış/zamana karşı parkurlar, mevsimlik etkinlikler, çıkartma/şerit tasarımları, korna ve egzoz sesi seçimi, hayvan dostlarına kıyafet.
+
+## 24. Yapay zekâ ile üretilen karakter denemesi, kıyılar ve dolgu (3.6)
+
+**Karakter hattı denemesi.** Mini kurye, Tripo ile üretildi (H2.5), 438 bin üçgenden 48 bine indirildi, Mixamo'da iskelet takıldı (parmaksız 25 kemik), `assets/models/kurye2.glb` olarak eklendi (1,2 MB). Oyundaki yürüme, koşma ve bekleme hareketleri `retargetClip` ile bu iskelete aktarılıyor; ek animasyon dosyası gerekmiyor.
+
+- Seçim: Garaj › Kuryem › Karakter › "Mini kurye ✨" (`S.look.body===2`). Tanıtım modunda (`?hepsi`) ilk açılışta bu karakter gelir.
+- Şapka, kulaklık ve çanta modelin kendisinde; kod bu karaktere ayrıca şapka, saç, kask ve çanta takmaz.
+- Bilinen eksikler: kollar kısa olduğu için bisiklet ve motorda eller gidona tam yetişmiyor; yüz dokusu sarımsı; 48 bin üçgen ana karakter için uygun, kalabalık için fazla.
+
+**Kıyılar.** Eskiden kıyıda görünmez bir duvar vardı.
+
+- Anakara: kıyı boyunca korkuluk (beton bordür, iki sıra boru, direkler). Köprü, iskele ve havalimanı girişlerinde boşluk bırakılır.
+- Kumsallı adalar: denize yürünebilir ve sürülebilir. Araç suya düşer, su sıçrar, oyuncu son güvenli noktaya geri konur (`seaSplash`, `SAFE`). Kargo varsa az hasar alır.
+- Kumsallara şemsiye, havlu, palmiye, kumdan kale, top, cankurtaran kulesi ve kayık eklendi (Kar Adası hariç).
+
+**Dolgu.** Fener Adası ve köprü molalarındaki boş çimenlere koru, çalı, çiçek tarhı, piknik masası ve kaya eklendi. Yerleşim yol, bina ve teslimat noktalarından uzak durur; kendi rastgele sayı üretecini kullanır, şehrin geri kalanı değişmez.
