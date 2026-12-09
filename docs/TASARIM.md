@@ -465,3 +465,11 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 **Yoğunluk**
 - Trafik 124 → 160 araç, yaya 84 → 120. Grafik ayarı Düşük/Orta'da trafik de %60/%80'e iner (`TRF`, yayalar zaten `PEDF` ile). Görüş dışına çıkan araçlar oyuncuya daha yakın yeniden doğar (170-340 m).
 - **Helikopter**: Tripo gövdesi (`a_heli.glb`, gerçek sivil helikopter biçimi, 9,6 m). `tools/heli_hazirla.py` önünü mavi camlardan bulur, tepedeki kısa pervane parçalarını keser, göbek ve kuyruk konumunu yazar. Dönen ana ve kuyruk pervaneleri eski koddan, yeni yerlerine taşınır. Boya yeşil anahtarla (`PAINT.heli`).
+
+## 29. Tır çekicisi, tekneler, uçaklar, park etmiş arabalar (3.10)
+- **Tır**: Tripo çekicisi (`a_cekici.glb`, 5,8 m, dört ayrı dönen teker). Eski kutu çekici gizlenir; dorse ve bağlantı aynı.
+- **Kamyon**: yeni Tripo kamyonu gelene kadar eski tek parça `a_kamyon.glb` kullanılır (`loadTripoCar` başarısız olursa `loadTripoBody` yedeği).
+- **Tekneler**: kayık 5,2 m, sürat teknesi 7,8 m, kargo gemisi 13,5 m (`a_kayik/a_surat/a_gemi.glb`), boylarının %20/%20/%14'ü suya batık.
+- **Uçaklar**: pervaneli 13 m, çift motorlu 22 m, jet 40 m (`a_ucak/a_ucak_cift/a_jet.glb`). Eski dönen pervaneler burna ve motorlara taşınır (`noseAt`).
+- **Park etmiş arabalar**: 2.666 kaldırım yeri, trafik gövdeleriyle (`t_*.glb`), model başına tek çizim, renk örnek başına (`paintMat` artık örnek rengini de okur).
+- `tools/arac_hazirla.py` yeni seçenekler: `rot=açı` (y ekseninde ön döndürme), `ax=0|2` (uzun ekseni zorla, kanat açıklığı gövdeden uzun uçaklar için), `fs=1|-1` (ön yönü zorla).

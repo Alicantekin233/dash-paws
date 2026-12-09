@@ -1,15 +1,19 @@
 # Tripo aracını oyuna hazırlar: gövde + ayrı tekerlekler, ön +Z, zemin y=0, gerçek boy.
-# Kullanım: arac_hazirla.py giriş.glb çıkış.glb UZUNLUK EN_FAZLA_YÜKSEKLİK [flip] [whole]
+# Kullanım: arac_hazirla.py giriş.glb çıkış.glb UZUNLUK EN_FAZLA_YÜKSEKLİK [flip] [whole] [rot=açı] [ax=0|2] [fs=1|-1]
 # Gövdeye yapışık çıkan tekerler, karşı taraftaki (ya da aynı taraftaki) ayrı tekerin kopyasıyla değiştirilir;
 # yapışık tekerin yüzleri gövdeden kesilir.
 import trimesh,numpy as np,sys,json
 src,dst,L=sys.argv[1],sys.argv[2],float(sys.argv[3]);HM=float(sys.argv[4]) if len(sys.argv)>4 else 9;flip='flip' in sys.argv[5:];whole='whole' in sys.argv[5:]  # whole: tekerleri ayırma (trafik için)
 m=trimesh.load(src,force='mesh',process=False)
+opt={a.split('=')[0]:a.split('=')[1] for a in sys.argv[5:] if '=' in a}  # rot=derece (y ekseni), ax=0|2 uzun eksen, fs=1|-1 ön yönü
+if 'rot' in opt:m.apply_transform(trimesh.transformations.rotation_matrix(np.radians(float(opt['rot'])),[0,1,0]))
 V=m.vertices.copy();F=m.faces;uv=m.visual.uv
 w=trimesh.Trimesh(V,F,process=False);w.merge_vertices(merge_tex=True,merge_norm=True)
 assert len(w.faces)==len(F)
 lab=trimesh.graph.connected_component_labels(w.face_adjacency,node_count=len(F))
-ext=m.bounds[1]-m.bounds[0];long_ax=0 if ext[0]>ext[2] else 2;lat_ax=2-long_ax;H=ext[1]
+ext=m.bounds[1]-m.bounds[0];long_ax=0 if ext[0]>ext[2] else 2;
+if 'ax' in opt:long_ax=int(opt['ax'])
+lat_ax=2-long_ax;H=ext[1]
 comps=[]
 for l in np.unique(lab):
     fm=lab==l;vi=np.unique(F[fm]);b=np.array([V[vi].min(0),V[vi].max(0)]);comps.append((l,fm,b,fm.sum()))
@@ -29,6 +33,7 @@ rp,rn=red[x>mid+0.3*ext[long_ax]].sum(),red[x<mid-0.3*ext[long_ax]].sum()
 top=V[:,1]>m.bounds[0][1]+0.8*H;rc=(x[top].mean()-mid)/ext[long_ax]
 # arka stoplar kırmızıdır; belirsizse tavan arkaya yakındır
 front=(1 if rn>rp else -1) if abs(rn-rp)>40 else ((-1 if rc>0 else 1) if abs(rc)>0.02 else 1)
+if 'fs' in opt:front=int(opt['fs'])
 if flip:front=-front
 print('red +',rp,'red -',rn,'roof shift',round(float(rc),3),'front sign',front,'long axis',long_ax)
 s=min(L/ext[long_ax],HM/H);L=s*ext[long_ax]

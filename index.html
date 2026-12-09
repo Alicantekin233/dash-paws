@@ -217,7 +217,7 @@ body.inhome #gauge{display:none!important}
 
 <div id="start" class="overlay"><div id="stBg" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="lay far"></div><div class="lay near"></div><div class="road"><i></i></div><div class="run">🛵<b>📦</b></div><div class="run dog">🐕</div></div><div class="win">
   <h1>Dash &amp; Paws</h1>
-  <div class="tag">Lojistik İmparatorluğu · prototip 3.9</div>
+  <div class="tag">Lojistik İmparatorluğu · prototip 3.10</div>
   <div id="stTease" class="tease" aria-live="polite"></div><div id="demoTag" class="tease" hidden style="color:#7cf0b0">🧪 Tanıtım modu: her şey açık, 10 milyon coin. Çocukların kayıtları etkilenmez.</div>
   <div id="stMain"><p id="stMsg" class="stmsg"></p>
     <div id="profs"></div>
@@ -637,16 +637,20 @@ function buildHouses(EV,mat){const by=new Map(),cache={},m4=new THREE.Matrix4(),
    Gövde limon yeşili üretilir (yeşil anahtar); boya gölgelendiricide yalnızca yeşil bölgelere uygulanır (cam, lastik, far boyanmaz).
    Malzemenin rengi PAINT[cls] ile aynı nesnedir, bu yüzden Garaj'daki boya seçimi aynen çalışır. */
 function paintMat(map,pm){const m=new THREE.MeshStandardMaterial({map,roughness:0.5,metalness:0.1,envMapIntensity:0.6});m.color=pm.color;
-  m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
+  m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','').replace('#include <map_fragment>',`vec3 pcol=diffuse;
+#if defined(USE_COLOR)||defined(USE_INSTANCING_COLOR)
+  pcol*=vColor;
+#endif
+#ifdef USE_MAP
   vec4 texelColor=texture2D(map,vUv);texelColor=mapTexelToLinear(texelColor);
   /* yeşil anahtar: gövde limon yeşili üretilir, yeşilin baskın olduğu yer boyadır */
   float gd=(texelColor.g-max(texelColor.r,texelColor.b))/max(texelColor.g,0.001),pk=smoothstep(0.12,0.3,gd);
-  diffuseColor.rgb=mix(texelColor.rgb,diffuse*clamp(texelColor.g*1.1+0.04,0.0,1.0),pk);
+  diffuseColor.rgb=mix(texelColor.rgb,pcol*clamp(texelColor.g*1.1+0.04,0.0,1.0),pk);
   /* camlar parlak mavi üretiliyor: koyu füme cama çevir */
   float bd=(texelColor.b-max(texelColor.r,texelColor.g))/max(texelColor.b,0.001),gl=smoothstep(0.25,0.5,bd);
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.035,0.05,0.075)+texelColor.rgb*0.1,gl);
 #endif`);};return m;}
-function loadTripoCar(file,sub,key,pm){new THREE.GLTFLoader().load('assets/models/'+file,g=>{try{g.scene.updateMatrixWorld(true);let body=null;const ws=[];
+function loadTripoCar(file,sub,key,pm,cb,fail){new THREE.GLTFLoader().load('assets/models/'+file,g=>{try{g.scene.updateMatrixWorld(true);let body=null;const ws=[];
     g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.name||(o.parent&&o.parent.name)||'',geo=plainGeo(o.geometry,o.matrixWorld);if(/^w_/.test(n))ws.push([n,geo]);else body=[geo,o.material];});
     if(!body||ws.length!==4)throw new Error('gövde ya da teker eksik');
     for(const c of sub.children)c.visible=false;sub.tripo=true;
@@ -654,8 +658,21 @@ function loadTripoCar(file,sub,key,pm){new THREE.GLTFLoader().load('assets/model
     const wm=new THREE.MeshStandardMaterial({map,roughness:0.75,metalness:0}),arr=LW[key]=LW[key]||[];arr.length=0;
     for(const[n,geo]of ws){geo.computeBoundingBox();const c=geo.boundingBox.getCenter(new THREE.Vector3()),r=(geo.boundingBox.max.y-geo.boundingBox.min.y)/2;geo.translate(-c.x,-c.y,-c.z);
       const pv=new THREE.Group();pv.position.copy(c);sub.add(pv);const sp=new THREE.Group();pv.add(sp);const w=new THREE.Mesh(geo,wm);w.castShadow=true;sp.add(w);arr.push({pv,sp,front:n.charAt(2)==='f',r});}
-    body[0].computeBoundingBox();const bb=body[0].boundingBox;plateAt(sub,0,bb.max.y*0.36,bb.min.z-0.012);
-  }catch(e){console.warn('Araç modeli kurulamadı:',file,e);}},undefined,e=>console.warn('Araç modeli yüklenemedi:',file,e));}
+    body[0].computeBoundingBox();const bb=body[0].boundingBox;plateAt(sub,0,bb.max.y*0.36,bb.min.z-0.012);if(cb)cb(sub,bb);
+  }catch(e){if(fail)fail();else console.warn('Araç modeli kurulamadı:',file,e);}},undefined,e=>console.warn('Araç modeli yüklenemedi:',file,e));}
+/* tekne ve uçak gövdeleri: yeşil anahtarlı tek parça; dönen pervaneler eski koddan, buruna ve motorlara taşınır */
+function loadTripoBody(file,sub,pm,o){new THREE.GLTFLoader().load('assets/models/'+file,g=>{try{g.scene.updateMatrixWorld(true);let me=null;g.scene.traverse(q=>{if(q.isMesh&&!me)me=q;});
+    const geo=plainGeo(me.geometry,me.matrixWorld);geo.computeBoundingBox();const bb=geo.boundingBox,m=new THREE.Mesh(geo,paintMat(me.material.map,pm));m.castShadow=true;m.position.y=(o.y||0)*(bb.max.y-bb.min.y);
+    const keep=o.keep||[];for(const c of sub.children)if(!keep.includes(c))c.visible=false;sub.add(m);sub.tripo=true;if(o.cb)o.cb(m,geo,bb);
+  }catch(e){console.warn('Model kurulamadı:',file,e);}},undefined,e=>console.warn('Model yüklenemedi:',file,e));}
+/* burundaki (ya da bir yandaki) en öndeki noktalar: pervane yeri */
+function noseAt(geo,sd,W){const p=geo.attributes.position;let zm=-1e9;for(let i=0;i<p.count;i++){const x=p.getX(i);if(sd?(Math.sign(x)===sd&&Math.abs(x)>W*0.12&&Math.abs(x)<W*0.45):Math.abs(x)<W*0.08)zm=Math.max(zm,p.getZ(i));}
+  let n=0,sx=0,sy=0;for(let i=0;i<p.count;i++){const x=p.getX(i);if((sd?(Math.sign(x)===sd&&Math.abs(x)>W*0.12&&Math.abs(x)<W*0.45):Math.abs(x)<W*0.08)&&p.getZ(i)>zm-0.25){n++;sx+=x;sy+=p.getY(i);}}return new THREE.Vector3(n?sx/n:0,n?sy/n:0,zm+0.06);}
+function loadTripoSeaAir(){const tk=VM.tekne&&VM.tekne.kinds,uk=VM.ucak&&VM.ucak.kinds;
+  if(tk){loadTripoBody('a_kayik.glb',tk.kayik,PAINT.tekne,{y:-0.2});loadTripoBody('a_surat.glb',tk.surat,PAINT.tekne,{y:-0.2});loadTripoBody('a_gemi.glb',tk.kargo,PAINT.tekne,{y:-0.14});}
+  if(uk){loadTripoBody('a_ucak.glb',uk.pervane,PAINT.ucak,{keep:[VM.ucak.pr],cb:(m,geo,bb)=>{VM.ucak.pr.position.copy(noseAt(geo,0,bb.max.x-bb.min.x));}});
+    loadTripoBody('a_ucak_cift.glb',uk.cift,PAINT.ucak,{keep:VM.ucak.prs||[],cb:(m,geo,bb)=>{const W=bb.max.x-bb.min.x;(VM.ucak.prs||[]).forEach((pr,i)=>pr.position.copy(noseAt(geo,i?1:-1,W)));}});
+    loadTripoBody('a_jet.glb',uk.jet,PAINT.ucak,{});}}
 const TCARS=[['a_hatch.glb','hatch'],['a_sedan.glb','sedan'],['a_suv.glb','suv']];
 function loadTripoCars(){if(VM.araba&&VM.araba.kinds)for(const[f,k]of TCARS)loadTripoCar(f,VM.araba.kinds[k],'araba:'+k,PAINT.araba);
   if(VM.minivan)loadTripoCar('a_van.glb',VM.minivan,'minivan',PAINT.minivan);
@@ -664,16 +681,21 @@ function loadTripoCars(){if(VM.araba&&VM.araba.kinds)for(const[f,k]of TCARS)load
   if(VM.heli)new THREE.GLTFLoader().load('assets/models/a_heli.glb',g=>{try{g.scene.updateMatrixWorld(true);let me=null;g.scene.traverse(o=>{if(o.isMesh&&!me)me=o;});const H_=VM.heli,geo=plainGeo(me.geometry,me.matrixWorld),m=new THREE.Mesh(geo,paintMat(me.material.map,PAINT.heli));m.castShadow=true;
     for(const c of H_.children)if(c!==H_.mr&&c!==H_.tr)c.visible=false;H_.add(m);H_.mr.position.set(0,3.91+0.06,1.62);H_.tr.position.set(0.48,2.46,-4.51);H_.tr.scale.setScalar(1.3);H_.tripo=true;
   }catch(e){console.warn('Helikopter modeli kurulamadı:',e);}},undefined,e=>console.warn('Helikopter modeli yüklenemedi:',e));
-  /* kamyon: tekerleri gövdeye yapışık çıktı, tek parça (tekerler dönmez) */
-  if(VM.tir)new THREE.GLTFLoader().load('assets/models/a_kamyon.glb',g=>{try{g.scene.updateMatrixWorld(true);let me=null;g.scene.traverse(o=>{if(o.isMesh&&!me)me=o;});const geo=plainGeo(me.geometry,me.matrixWorld),m=new THREE.Mesh(geo,paintMat(me.material.map,PAINT.tir));
-    m.castShadow=true;geo.computeBoundingBox();m.position.z=1.4;plateAt(m,0,0.7,geo.boundingBox.min.z-0.012,1.3);m.visible=false;VM.tir.add(m);VM.tir.kamyonT=m;VM.tir._hid=[];if(S.veh&&curVeh().cls==='tir')applyVehicle();
-  }catch(e){console.warn('Kamyon modeli kurulamadı:',e);}},undefined,e=>console.warn('Kamyon modeli yüklenemedi:',e));}
+  /* kamyon (tekerlekli, 2. üretim) ve tır çekicisi: VM.tir içinde ayrı gruplar; dorse ve kasa eski koddan */
+  if(VM.tir){const T=VM.tir,kt=new THREE.Group();kt.position.z=1.4;kt.visible=false;T.add(kt);T.kamyonT=kt;T._hid=[];
+    loadTripoCar('a_kamyon.glb',kt,'kamyon',PAINT.tir,()=>{if(S.veh&&curVeh().cls==='tir')applyVehicle();},()=>loadTripoBody('a_kamyon.glb',kt,PAINT.tir,{}));
+    const ct=new THREE.Group();T.add(ct);T.cekiciT=ct;const old=T.children.filter(c=>c!==T.hitch&&c!==T.box&&c!==kt&&c!==ct);
+    loadTripoCar('a_cekici.glb',ct,'tir',PAINT.tir,(sub,bb)=>{ct.position.z=5.6-bb.max.z;for(const c of old)c.visible=false;});}}
 /* trafik: aynı gövdelerin hafif sürümleri (tools/arac_trafik_lod.js: gövde + tekerler tek ağ, yaklaşık 5.700 üçgen).
    Araba başına tek çizim; renk yine yeşil anahtarla verilir. Camlar opak olduğu için bu arabalarda şoför çizilmez. */
 const TT={},TTN={car:['sedan','sedan','hatch','hatch','spor'],suv:['suv'],van:['van']},TTCOL=[0xb8232f,0x1f4f9c,0xe9e9e6,0x2f3238,0x8c9299,0x256e5b,0xc98a1b,0x5c2d91,0x1b1d22,0xe07a1f,0x3fa7d6];
-function loadTripoTraffic(){const names=['sedan','hatch','suv','van','spor','polis','ambulans','otobus','kamyon'],L=new THREE.GLTFLoader();let left=names.length;const done=()=>{if(--left===0)swapTrafficTripo();};
+function loadTripoTraffic(){const names=['sedan','hatch','suv','van','spor','polis','ambulans','otobus','kamyon'],L=new THREE.GLTFLoader();let left=names.length;const done=()=>{if(--left===0){swapTrafficTripo();if(TT.sedan&&TT.hatch)buildParked();else parkedFallback();}};
   for(const n of names)L.load('assets/models/t_'+n+'.glb',g=>{try{g.scene.updateMatrixWorld(true);let me=null;g.scene.traverse(o=>{if(o.isMesh&&!me)me=o;});const geo=plainGeo(me.geometry,me.matrixWorld);geo.computeBoundingBox();TT[n]={geo,map:me.material.map,mats:{},bb:geo.boundingBox};}catch(e){console.warn('Trafik modeli kurulamadı:',n,e);}done();},undefined,done);}
 function ttMat(n,col){const T=TT[n];return T.mats[col]||(T.mats[col]=paintMat(T.map,{color:lin(col)}));}
+function buildParked(){const names=['sedan','hatch','suv','van','sedan','hatch','spor'],cols=[0xb8232f,0x1f4f9c,0xe9e9e6,0x2f3238,0x8c9299,0x256e5b,0xc98a1b],o=new THREE.Object3D(),by={};
+  for(const[x,z,ry,r]of PARKED){const n=names[Math.floor(r*names.length)];if(!TT[n])continue;o.position.set(x,0,z);o.rotation.set(0,ry,0);o.updateMatrix();(by[n]=by[n]||[]).push([x,z,o.matrix.clone(),lin(cols[Math.floor(r*9973)%cols.length])]);}
+  /* model başına tek malzeme, renk örnek başına: parça başına model sayısı kadar çizim */
+  for(const n in by)chunkInst(TT[n].geo,ttMat(n,0xffffff),by[n],{cast:true,recv:true});}
 function swapTrafficTripo(){for(const t of traffic){if(t.emp||t.sp)continue;let n=null,col=0xffffff;
     if(t.type==='car'){if(t.taxi){n='sedan';col=0xf2c318;}else if(Math.random()<0.05&&t.kind==='car')n='polis';else{n=pick(TTN[t.kind]||TTN.car);col=pick(TTCOL);}}
     else if(t.type==='truck'){if(Math.random()<0.12)n='ambulans';else{n='kamyon';col=pick(TTCOL);}}
@@ -720,7 +742,9 @@ function swapTraffic(){for(const t of traffic){if(t.emp||t.sp||(t.model&&/^tt_/.
     if(t.type==='car')n=t.taxi?'car_taxi':t.kind==='van'?'k_van':t.kind==='suv'?pick(['k_suv','car_stationwagon']):pick(['car_sedan','car_hatchback','car_stationwagon','car_sedan','k_spor','car_police'].slice(0,Math.random()<0.06?6:5));
     else if(t.type==='truck')n=Math.random()<0.15?'k_ambulans':'k_kamyon';
     if(!n||!MODEL[n])continue;for(const c of [...t.g.children])if(c!==t.tag)t.g.remove(c);t.g.add(carModelMesh(n,CARLEN[n]));t.model=n;t.g.userData.seatsC=null;}}
-function parkedCar(x,z,ry){const n=PARKM[Math.floor(R()*PARKM.length)];place(n,x,0,z,ry,CARLEN[n],{cs:0.95});}
+/* park etmiş arabalar: yer ve çarpışma kutusu şimdi, görüntü Tripo trafik gövdeleri yüklenince (buildParked); yüklenemezse eski modeller */
+const PARKED=[];function parkedCar(x,z,ry){PARKED.push([x,z,ry,R()]);const sw=Math.abs(Math.sin(ry))>0.5;addCol(x,z,sw?4.3:2.1,sw?2.1:4.3,1.7);}
+function parkedFallback(){for(const[x,z,ry,r]of PARKED){const n=PARKM[Math.floor(r*PARKM.length)];place(n,x,0,z,ry,CARLEN[n],{col:false});}}
 function parkedCarProc(x,z,ry){const q=R(),k=LOK.get(q<0.4?SEDAN:q<0.7?HATCH:q<0.88?SUV:VAN);put(rp(CARCOL),k.body,x,0,z,1,1,1,ry);put(GLASSM,k.glass,x,0,z,1,1,1,ry);put(TRIM,k.trim,x,0,z,1,1,1,ry);put(TIRE,k.wheels[0],x,0,z,1,1,1,ry);put(RIMM,k.wheels[1],x,0,z,1,1,1,ry);put(TAILM,k.tail,x,0,z,1,1,1,ry);
   const along=Math.abs(Math.sin(ry))>0.5;addCol(x,z,along?k.len:k.wid,along?k.wid:k.len,1.6);}
 
@@ -1534,7 +1558,7 @@ function liveWheels(par,pos,r,w,key){const tg=WG.clone().scale(w,r,r),rg=WG.clon
     arr.push({pv,sp,front:!!front,r});}}
 function swapWheels(par,kd,key){for(const c of par.children)if(c.geometry===kd.wheels[0]||c.geometry===kd.wheels[1])c.visible=false;const c=kd._c,wx=c.W/2-0.075;
   liveWheels(par,[[-wx,c.wz[0],1],[wx,c.wz[0],1],[-wx,c.wz[1],0],[wx,c.wz[1],0]],c.wr,0.24,key);}
-function wheelsUpd(v,dt){const a=LW[v.cls==='araba'?'araba:'+(v.kind||'sedan'):v.cls];if(!a)return;const sa=clamp(P.sa||0,-0.5,0.5);for(const w of a){w.sp.rotation.x+=P.speed*dt/w.r;if(w.front)w.pv.rotation.y=sa;}}
+function wheelsUpd(v,dt){const a=LW[v.kind==='kamyon'?'kamyon':v.cls==='araba'?'araba:'+(v.kind||'sedan'):v.cls];if(!a)return;const sa=clamp(P.sa||0,-0.5,0.5);for(const w of a){w.sp.rotation.x+=P.speed*dt/w.r;if(w.front)w.pv.rotation.y=sa;}}
 function trailerUpd(v,dt){if(v.cls!=='tir'||v.kind==='kamyon')return;const Lt=v.kind==='pro'?8.2:6.8;if(P.th===undefined)P.th=P.h;
   let d=P.h-P.th;d=Math.atan2(Math.sin(d),Math.cos(d));d-=Math.abs(P.speed)/Lt*Math.sin(d)*dt;d=clamp(d,-1.2,1.2);P.th=P.h-d;VM.tir.hitch.rotation.y=-d;}
 /* plaka */
@@ -1595,7 +1619,7 @@ function applyVehicle(){
   if(id==='ucak'){if(VM.ucak.kinds){const kk=vv.kind==='cift'?'cift':vv.kind==='jet'?'jet':'pervane';for(const k in VM.ucak.kinds)VM.ucak.kinds[k].visible=k===kk;}VM.ucak.scale.setScalar(vv.kind==='kargo'?1.35:1);}
   if(VM.tir._hid){for(const c of VM.tir._hid)c.visible=true;VM.tir._hid.length=0;}
   if(id==='tir'){VM.tir.trailer.visible=vv.kind!=='kamyon';VM.tir.box.visible=vv.kind==='kamyon';VM.tir.trailer.scale.z=vv.kind==='pro'?1.24:1;VM.tir.trailer.position.z=(vv.kind==='pro'?-0.6:0)-1.6;}
-  if(VM.tir.kamyonT){const kk=id==='tir'&&vv.kind==='kamyon',T=VM.tir;T.kamyonT.visible=kk;if(kk)for(const c of T.children)if(c!==T.kamyonT&&c.visible){c.visible=false;T._hid.push(c);}}
+  if(VM.tir.kamyonT){const kk=id==='tir'&&vv.kind==='kamyon',T=VM.tir;T.kamyonT.visible=kk;if(T.cekiciT)T.cekiciT.visible=!kk;if(kk)for(const c of T.children)if(c!==T.kamyonT&&c.visible){c.visible=false;T._hid.push(c);}}
   if(typeof showCockpit==='function')showCockpit();P.fall=null;P.th=P.h;P.sa=0;P.beta=0;VM.tir.hitch.rotation.y=0;applyDesign();
   if(h.glb){const closed=id==='araba'||id==='minivan'||id==='tir'||!!AIRC[id],two=id==='bisiklet'||id==='motor';h.g.visible=!closed;h.cap.visible=!two;h.helmet.visible=two;h.hair.visible=!two;h.bag.visible=id==='yaya'||id==='scooter';h.g.rotation.set(0,0,0);
     h.bones.Hips.updateMatrixWorld(true);const hipY=h.rest.find(r=>r[0]===h.bones.Hips)[0].position.y*(h.kind==='f'?0.01:h.kind[0]==='k'?GL[h.kind].sc:1);
@@ -4109,13 +4133,13 @@ function start(){if(started)return;if(!PROF.cur||!$('wiz').hidden){if(!PROF.cur&
   audioStart();specialStart();fixVehPos();if(!S.mode)setTimeout(()=>openMode(true),400);if(S.pawF.length>=HPAW.length)buildStatue();
   if(S.deliv===0)toast('Sarı halkaya yürü ve E’ye bas');}
 $('go').addEventListener('click',start);
-loadGLB();loadEnv();loadCity();loadHouses();loadTripoCars();loadTripoTraffic();loadAnimals();
+loadGLB();loadEnv();loadCity();loadHouses();loadTripoCars();loadTripoTraffic();loadTripoSeaAir();loadAnimals();
 
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
 window.__home={HM,HOMEB,HDOOR,HSHOP,FUR,homeEnter,homeExit,homePlace,placeOk,placeCancel,homeRot,homePaint,homeSell,ghostTo,setView,shopAcc,openHomeM,openShopM,openCatM,openDecoM,buildRoom,saveCode,loadCode,openBackupM,homeTry,fits};
 window.__w3={LANDS,BRIDGES,MOLAS,AIRPORTS,AIRT,routeD,seaD,landAt,spanAt,groundY,walkable,zoneAt,streetAt,addrOf,hoodAt,renderer,RUNWAYS};
-window.__dp={peds,JOY,TB,TT,loadTripoCar,VEH,PAINT,EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
+window.__dp={PARKED,peds,JOY,TB,TT,loadTripoCar,VEH,PAINT,EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
 })();
 </script>
 
