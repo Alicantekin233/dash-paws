@@ -464,3 +464,4 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 
 **Yoğunluk**
 - Trafik 124 → 160 araç, yaya 84 → 120. Grafik ayarı Düşük/Orta'da trafik de %60/%80'e iner (`TRF`, yayalar zaten `PEDF` ile). Görüş dışına çıkan araçlar oyuncuya daha yakın yeniden doğar (170-340 m).
+- **Helikopter**: Tripo gövdesi (`a_heli.glb`, gerçek sivil helikopter biçimi, 9,6 m). `tools/heli_hazirla.py` önünü mavi camlardan bulur, tepedeki kısa pervane parçalarını keser, göbek ve kuyruk konumunu yazar. Dönen ana ve kuyruk pervaneleri eski koddan, yeni yerlerine taşınır. Boya yeşil anahtarla (`PAINT.heli`).
