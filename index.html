@@ -202,7 +202,7 @@ button:disabled{background:#4a5673;color:var(--muted);cursor:not-allowed}
 
 <div id="start" class="overlay"><div id="stBg" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="lay far"></div><div class="lay near"></div><div class="road"><i></i></div><div class="run">🛵<b>📦</b></div><div class="run dog">🐕</div></div><div class="win">
   <h1>Dash &amp; Paws</h1>
-  <div class="tag">Lojistik İmparatorluğu · prototip 3.7</div>
+  <div class="tag">Lojistik İmparatorluğu · prototip 3.8</div>
   <div id="stTease" class="tease" aria-live="polite"></div><div id="demoTag" class="tease" hidden style="color:#7cf0b0">🧪 Tanıtım modu: her şey açık, 10 milyon coin. Çocukların kayıtları etkilenmez.</div>
   <div id="stMain"><p id="stMsg" class="stmsg"></p>
     <div id="profs"></div>
@@ -627,6 +627,9 @@ function paintMat(map,pm){const m=new THREE.MeshStandardMaterial({map,roughness:
   /* yeşil anahtar: gövde limon yeşili üretilir, yeşilin baskın olduğu yer boyadır */
   float gd=(texelColor.g-max(texelColor.r,texelColor.b))/max(texelColor.g,0.001),pk=smoothstep(0.12,0.3,gd);
   diffuseColor.rgb=mix(texelColor.rgb,diffuse*clamp(texelColor.g*1.1+0.04,0.0,1.0),pk);
+  /* camlar parlak mavi üretiliyor: koyu füme cama çevir */
+  float bd=(texelColor.b-max(texelColor.r,texelColor.g))/max(texelColor.b,0.001),gl=smoothstep(0.25,0.5,bd);
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.035,0.05,0.075)+texelColor.rgb*0.1,gl);
 #endif`);};return m;}
 function loadTripoCar(file,sub,key,pm){new THREE.GLTFLoader().load('assets/models/'+file,g=>{try{g.scene.updateMatrixWorld(true);let body=null;const ws=[];
     g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.name||(o.parent&&o.parent.name)||'',geo=plainGeo(o.geometry,o.matrixWorld);if(/^w_/.test(n))ws.push([n,geo]);else body=[geo,o.material];});
@@ -638,9 +641,18 @@ function loadTripoCar(file,sub,key,pm){new THREE.GLTFLoader().load('assets/model
       const pv=new THREE.Group();pv.position.copy(c);sub.add(pv);const sp=new THREE.Group();pv.add(sp);const w=new THREE.Mesh(geo,wm);w.castShadow=true;sp.add(w);arr.push({pv,sp,front:n.charAt(2)==='f',r});}
     body[0].computeBoundingBox();const bb=body[0].boundingBox;plateAt(sub,0,bb.max.y*0.36,bb.min.z-0.012);
   }catch(e){console.warn('Araç modeli kurulamadı:',file,e);}},undefined,e=>console.warn('Araç modeli yüklenemedi:',file,e));}
-const TCARS=[['a_hatch.glb','hatch'],['a_sedan.glb','sedan']];
+const TCARS=[['a_hatch.glb','hatch'],['a_sedan.glb','sedan'],['a_suv.glb','suv']];
 function loadTripoCars(){if(VM.araba&&VM.araba.kinds)for(const[f,k]of TCARS)loadTripoCar(f,VM.araba.kinds[k],'araba:'+k,PAINT.araba);
   if(VM.minivan)loadTripoCar('a_van.glb',VM.minivan,'minivan',PAINT.minivan);}
+/* trafik: aynı gövdelerin hafif sürümleri (tools/arac_trafik_lod.js: gövde + tekerler tek ağ, yaklaşık 5.700 üçgen).
+   Araba başına tek çizim; renk yine yeşil anahtarla verilir. Camlar opak olduğu için bu arabalarda şoför çizilmez. */
+const TT={},TTN={car:['sedan','sedan','hatch','hatch','spor'],suv:['suv'],van:['van']},TTCOL=[0xb8232f,0x1f4f9c,0xe9e9e6,0x2f3238,0x8c9299,0x256e5b,0xc98a1b,0x5c2d91,0x1b1d22,0xe07a1f,0x3fa7d6];
+function loadTripoTraffic(){const names=['sedan','hatch','suv','van','spor'],L=new THREE.GLTFLoader();let left=names.length;const done=()=>{if(--left===0)swapTrafficTripo();};
+  for(const n of names)L.load('assets/models/t_'+n+'.glb',g=>{try{g.scene.updateMatrixWorld(true);let me=null;g.scene.traverse(o=>{if(o.isMesh&&!me)me=o;});const geo=plainGeo(me.geometry,me.matrixWorld);geo.computeBoundingBox();TT[n]={geo,map:me.material.map,mats:{},bb:geo.boundingBox};}catch(e){console.warn('Trafik modeli kurulamadı:',n,e);}done();},undefined,done);}
+function ttMat(n,col){const T=TT[n];return T.mats[col]||(T.mats[col]=paintMat(T.map,{color:lin(col)}));}
+function swapTrafficTripo(){for(const t of traffic){if(t.emp||t.sp||t.type!=='car')continue;const n=t.taxi?'sedan':pick(TTN[t.kind]||TTN.car);if(!TT[n])continue;
+    for(const c of[...t.g.children])if(c!==t.tag)t.g.remove(c);const me=new THREE.Mesh(TT[n].geo,ttMat(n,t.taxi?0xf2c318:pick(TTCOL)));me.castShadow=true;t.g.add(me);
+    if(t.taxi)part(UB,HEADM,0.5,0.16,0.22,0,TT[n].bb.max.y+0.06,0,t.g);t.model='tt_'+n;t.g.userData.seatsC=[];}}
 function loadHouses(){if(!EVP.length)return;
   const fb=()=>{const o=new THREE.Object3D(),it=[];for(const h of EVP){const d=EVD[h.l];o.position.set(h.x,Y0+d[1]*EVK/2,h.z);o.rotation.set(0,h.ry,0);o.scale.set(d[0]*EVK,d[1]*EVK,d[2]*EVK);o.updateMatrix();it.push([h.x,h.z,o.matrix.clone()]);}chunkInst(UB,M(0xe9e1d2,0.8),it,{cast:true,recv:true});};
   new THREE.GLTFLoader().load('assets/models/evler.glb',g=>{try{g.scene.updateMatrixWorld(true);const EV={};let mat=null;
@@ -676,7 +688,7 @@ function fallbackPlaced(){const o=new THREE.Object3D(),by={};for(const p of PLAC
 /* trafikteki arabaları gerçek modellerle değiştir: her araba tek çizim çağrısı */
 function carModelMesh(n,len){const m=MODEL[n];const mesh=new THREE.Mesh(m.body||m.geo,m.body?m.matD:m.mat);mesh.scale.setScalar(len*m.unit);mesh.rotation.y=MFWD[n]||0;mesh.castShadow=true;
   if(m.body&&len===CARLEN[n]){mesh.add(new THREE.Mesh(m.glass,CARGL));addSeats(mesh,[m.seat]);}return mesh;}
-function swapTraffic(){for(const t of traffic){if(t.emp||t.sp)continue;let n=null;
+function swapTraffic(){for(const t of traffic){if(t.emp||t.sp||(t.model&&/^tt_/.test(t.model)))continue;let n=null;
     if(t.type==='car')n=t.taxi?'car_taxi':t.kind==='van'?'k_van':t.kind==='suv'?pick(['k_suv','car_stationwagon']):pick(['car_sedan','car_hatchback','car_stationwagon','car_sedan','k_spor','car_police'].slice(0,Math.random()<0.06?6:5));
     else if(t.type==='truck')n=Math.random()<0.15?'k_ambulans':'k_kamyon';
     if(!n||!MODEL[n])continue;for(const c of [...t.g.children])if(c!==t.tag)t.g.remove(c);t.g.add(carModelMesh(n,CARLEN[n]));t.model=n;t.g.userData.seatsC=null;}}
@@ -4033,13 +4045,13 @@ function start(){if(started)return;if(!PROF.cur||!$('wiz').hidden){if(!PROF.cur&
   audioStart();specialStart();fixVehPos();if(!S.mode)setTimeout(()=>openMode(true),400);if(S.pawF.length>=HPAW.length)buildStatue();
   if(S.deliv===0)toast('Sarı halkaya yürü ve E’ye bas');}
 $('go').addEventListener('click',start);
-loadGLB();loadEnv();loadCity();loadHouses();loadTripoCars();loadAnimals();
+loadGLB();loadEnv();loadCity();loadHouses();loadTripoCars();loadTripoTraffic();loadAnimals();
 
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
 window.__home={HM,HOMEB,HDOOR,HSHOP,FUR,homeEnter,homeExit,homePlace,placeOk,placeCancel,homeRot,homePaint,homeSell,ghostTo,setView,shopAcc,openHomeM,openShopM,openCatM,openDecoM,buildRoom,saveCode,loadCode,openBackupM,homeTry,fits};
 window.__w3={LANDS,BRIDGES,MOLAS,AIRPORTS,AIRT,routeD,seaD,landAt,spanAt,groundY,walkable,zoneAt,streetAt,addrOf,hoodAt,renderer,RUNWAYS};
-window.__dp={VEH,PAINT,EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
+window.__dp={TT,loadTripoCar,VEH,PAINT,EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
 })();
 </script>
 
