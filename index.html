@@ -621,12 +621,12 @@ function buildHouses(EV,mat){const by=new Map(),cache={},m4=new THREE.Matrix4(),
    Dosyada 'body' ve dört 'w_*' teker ayrı düğümdür (arac/proc.py hazırlar: ön +Z, zemin y=0, gerçek boy).
    Gövde limon yeşili üretilir (yeşil anahtar); boya gölgelendiricide yalnızca yeşil bölgelere uygulanır (cam, lastik, far boyanmaz).
    Malzemenin rengi PAINT[cls] ile aynı nesnedir, bu yüzden Garaj'daki boya seçimi aynen çalışır. */
-function paintMat(map,pm){const m=new THREE.MeshStandardMaterial({map,roughness:0.45,metalness:0.1});m.color=pm.color;
+function paintMat(map,pm){const m=new THREE.MeshStandardMaterial({map,roughness:0.5,metalness:0.1,envMapIntensity:0.6});m.color=pm.color;
   m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
   vec4 texelColor=texture2D(map,vUv);texelColor=mapTexelToLinear(texelColor);
   /* yeşil anahtar: gövde limon yeşili üretilir, yeşilin baskın olduğu yer boyadır */
   float gd=(texelColor.g-max(texelColor.r,texelColor.b))/max(texelColor.g,0.001),pk=smoothstep(0.12,0.3,gd);
-  diffuseColor.rgb=mix(texelColor.rgb,diffuse*clamp(texelColor.g*1.2+0.12,0.0,1.1),pk);
+  diffuseColor.rgb=mix(texelColor.rgb,diffuse*clamp(texelColor.g*1.1+0.04,0.0,1.0),pk);
 #endif`);};return m;}
 function loadTripoCar(file,sub,key,pm){new THREE.GLTFLoader().load('assets/models/'+file,g=>{try{g.scene.updateMatrixWorld(true);let body=null;const ws=[];
     g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.name||(o.parent&&o.parent.name)||'',geo=plainGeo(o.geometry,o.matrixWorld);if(/^w_/.test(n))ws.push([n,geo]);else body=[geo,o.material];});
@@ -638,7 +638,8 @@ function loadTripoCar(file,sub,key,pm){new THREE.GLTFLoader().load('assets/model
       const pv=new THREE.Group();pv.position.copy(c);sub.add(pv);const sp=new THREE.Group();pv.add(sp);const w=new THREE.Mesh(geo,wm);w.castShadow=true;sp.add(w);arr.push({pv,sp,front:n.charAt(2)==='f',r});}
     body[0].computeBoundingBox();const bb=body[0].boundingBox;plateAt(sub,0,bb.max.y*0.36,bb.min.z-0.012);
   }catch(e){console.warn('Araç modeli kurulamadı:',file,e);}},undefined,e=>console.warn('Araç modeli yüklenemedi:',file,e));}
-function loadTripoCars(){if(VM.araba&&VM.araba.kinds)loadTripoCar('a_sedan.glb',VM.araba.kinds.sedan,'araba:sedan',PAINT.araba);}
+const TCARS=[['a_hatch.glb','hatch']];
+function loadTripoCars(){if(VM.araba&&VM.araba.kinds)for(const[f,k]of TCARS)loadTripoCar(f,VM.araba.kinds[k],'araba:'+k,PAINT.araba);}
 function loadHouses(){if(!EVP.length)return;
   const fb=()=>{const o=new THREE.Object3D(),it=[];for(const h of EVP){const d=EVD[h.l];o.position.set(h.x,Y0+d[1]*EVK/2,h.z);o.rotation.set(0,h.ry,0);o.scale.set(d[0]*EVK,d[1]*EVK,d[2]*EVK);o.updateMatrix();it.push([h.x,h.z,o.matrix.clone()]);}chunkInst(UB,M(0xe9e1d2,0.8),it,{cast:true,recv:true});};
   new THREE.GLTFLoader().load('assets/models/evler.glb',g=>{try{g.scene.updateMatrixWorld(true);const EV={};let mat=null;
