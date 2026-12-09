@@ -617,6 +617,28 @@ function buildHouses(EV,mat){const by=new Map(),cache={},m4=new THREE.Matrix4(),
   for(const[,l]of by){const parts=[];let cx=0,cz=0;
     for(const h of l){const key=h.l+h.v,base=cache[key]||(cache[key]=EV[h.l]?evVariant(EV[h.l],h.v):null);if(!base)continue;const g=base.clone();g.applyMatrix4(m4.compose(p.set(h.x,Y0,h.z),q.setFromAxisAngle(UP,h.ry),s));parts.push(g);cx+=h.x;cz+=h.z;}
     if(!parts.length)continue;const geo=mergeGeos(parts);for(const g of parts)g.dispose();geo.computeBoundingSphere();const me=new THREE.Mesh(geo,mat);me.castShadow=true;me.receiveShadow=true;me.matrixAutoUpdate=false;scene.add(me);addChunk(me,cx/l.length,cz/l.length,geo.boundingSphere.radius);}}
+/* ═════════ 3.8 DENEME: TRIPO ARAÇ GÖVDELERİ ═════════
+   Dosyada 'body' ve dört 'w_*' teker ayrı düğümdür (arac/proc.py hazırlar: ön +Z, zemin y=0, gerçek boy).
+   Gövde limon yeşili üretilir (yeşil anahtar); boya gölgelendiricide yalnızca yeşil bölgelere uygulanır (cam, lastik, far boyanmaz).
+   Malzemenin rengi PAINT[cls] ile aynı nesnedir, bu yüzden Garaj'daki boya seçimi aynen çalışır. */
+function paintMat(map,pm){const m=new THREE.MeshStandardMaterial({map,roughness:0.45,metalness:0.1});m.color=pm.color;
+  m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
+  vec4 texelColor=texture2D(map,vUv);texelColor=mapTexelToLinear(texelColor);
+  /* yeşil anahtar: gövde limon yeşili üretilir, yeşilin baskın olduğu yer boyadır */
+  float gd=(texelColor.g-max(texelColor.r,texelColor.b))/max(texelColor.g,0.001),pk=smoothstep(0.12,0.3,gd);
+  diffuseColor.rgb=mix(texelColor.rgb,diffuse*clamp(texelColor.g*1.2+0.12,0.0,1.1),pk);
+#endif`);};return m;}
+function loadTripoCar(file,sub,key,pm){new THREE.GLTFLoader().load('assets/models/'+file,g=>{try{g.scene.updateMatrixWorld(true);let body=null;const ws=[];
+    g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.name||(o.parent&&o.parent.name)||'',geo=plainGeo(o.geometry,o.matrixWorld);if(/^w_/.test(n))ws.push([n,geo]);else body=[geo,o.material];});
+    if(!body||ws.length!==4)throw new Error('gövde ya da teker eksik');
+    for(const c of sub.children)c.visible=false;sub.tripo=true;
+    const map=body[1].map,bm=new THREE.Mesh(body[0],paintMat(map,pm));bm.castShadow=true;sub.add(bm);
+    const wm=new THREE.MeshStandardMaterial({map,roughness:0.75,metalness:0}),arr=LW[key]=LW[key]||[];arr.length=0;
+    for(const[n,geo]of ws){geo.computeBoundingBox();const c=geo.boundingBox.getCenter(new THREE.Vector3()),r=(geo.boundingBox.max.y-geo.boundingBox.min.y)/2;geo.translate(-c.x,-c.y,-c.z);
+      const pv=new THREE.Group();pv.position.copy(c);sub.add(pv);const sp=new THREE.Group();pv.add(sp);const w=new THREE.Mesh(geo,wm);w.castShadow=true;sp.add(w);arr.push({pv,sp,front:n.charAt(2)==='f',r});}
+    body[0].computeBoundingBox();const bb=body[0].boundingBox;plateAt(sub,0,bb.max.y*0.36,bb.min.z-0.012);
+  }catch(e){console.warn('Araç modeli kurulamadı:',file,e);}},undefined,e=>console.warn('Araç modeli yüklenemedi:',file,e));}
+function loadTripoCars(){if(VM.araba&&VM.araba.kinds)loadTripoCar('a_sedan.glb',VM.araba.kinds.sedan,'araba:sedan',PAINT.araba);}
 function loadHouses(){if(!EVP.length)return;
   const fb=()=>{const o=new THREE.Object3D(),it=[];for(const h of EVP){const d=EVD[h.l];o.position.set(h.x,Y0+d[1]*EVK/2,h.z);o.rotation.set(0,h.ry,0);o.scale.set(d[0]*EVK,d[1]*EVK,d[2]*EVK);o.updateMatrix();it.push([h.x,h.z,o.matrix.clone()]);}chunkInst(UB,M(0xe9e1d2,0.8),it,{cast:true,recv:true});};
   new THREE.GLTFLoader().load('assets/models/evler.glb',g=>{try{g.scene.updateMatrixWorld(true);const EV={};let mat=null;
@@ -4009,13 +4031,13 @@ function start(){if(started)return;if(!PROF.cur||!$('wiz').hidden){if(!PROF.cur&
   audioStart();specialStart();fixVehPos();if(!S.mode)setTimeout(()=>openMode(true),400);if(S.pawF.length>=HPAW.length)buildStatue();
   if(S.deliv===0)toast('Sarı halkaya yürü ve E’ye bas');}
 $('go').addEventListener('click',start);
-loadGLB();loadEnv();loadCity();loadHouses();loadAnimals();
+loadGLB();loadEnv();loadCity();loadHouses();loadTripoCars();loadAnimals();
 
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
 window.__home={HM,HOMEB,HDOOR,HSHOP,FUR,homeEnter,homeExit,homePlace,placeOk,placeCancel,homeRot,homePaint,homeSell,ghostTo,setView,shopAcc,openHomeM,openShopM,openCatM,openDecoM,buildRoom,saveCode,loadCode,openBackupM,homeTry,fits};
 window.__w3={LANDS,BRIDGES,MOLAS,AIRPORTS,AIRT,routeD,seaD,landAt,spanAt,groundY,walkable,zoneAt,streetAt,addrOf,hoodAt,renderer,RUNWAYS};
-window.__dp={EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
+window.__dp={PAINT,EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
 })();
 </script>
 
