@@ -446,3 +446,21 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 - **Tekerlekler:** Tripo çoğu modelde tekerleri ayrı bağlantılı parça olarak verir. `tools/arac_hazirla.py` (ardından `tools/arac_sikistir.js`) modeli gövde + dört teker düğümüne ayırır, önü +Z'ye çevirir, zemine oturtur, boya ve yükseklik sınırına göre ölçekler. Oyunda tekerler `LW` listesine girer: döner ve ön tekerler kırılır.
 - Bazı modellerde bir ya da iki teker gövdeye yapışık çıkar. Betik bunu yere değen köşe kümelerinden bulur, yapışık tekerin yüzlerini keser ve yerine ayrı tekerin kopyasını (gerekirse aynalayarak) koyar. Hiç ayrı tekeri olmayan model kullanılamaz, yeniden üretilir.
 - Kayıp: camlar opak olduğu için şoför görünmez; jant rengi seçimi bu gövdelerde etkisiz.
+
+## 28. Kontroller, gösterge, sürüş hissi, yoğunluk (3.9)
+
+**Kontroller**
+- Dokunmatikte sol alttaki ◀ ▶ düğmeleri yerine **sanal kol** (`JOY`): sol alt bölgede parmağın değdiği yerde açılır. Yukarı gaz, aşağı fren/geri, sağ-sol direksiyon; analog (yarım itiş yarım gaz). Sağdaki ⚡ ▼ ▲ düğmeleri duruyor. Araştırma: GTA ve PUBG gibi mobil oyunlarda sürüş için sol başparmak joystick + sağ başparmak düğmeleri yaygın; ekranın ortası araca ayrıldığı için kol ortada değil sol altta.
+- **Turbo kilidi** (`TB`): Shift'e (ya da ⚡'ye) kısa dokunmak turboyu açar/kapatır; basılı tutmak eskisi gibi çalışır. Turbo bitince ya da 3 sn kullanılmayınca kilit kalkar. Böylece W + Shift + A gibi üç tuşa aynı anda basmak gerekmez (bazı klavyeler üç tuşu birlikte okumuyor).
+- **Yüksek hızda dönüş**: `YMIN` sınıf başına en düşük dönüş hızı (rad/sn). Turbo ile 150 km/sa'te araba saniyede 27° yerine 63° döner. Direksiyon bırakılınca daha hızlı ortalanır.
+
+**Gösterge**
+- Sol üst yalnızca para, seviye ve deneyim çubuğu (176 px). Hız, turbo ve yakıt `#gauge` panelinde: masaüstünde sol alt, dokunmatikte alt orta (dikey telefonda düğmelerin üstü). Sürerken (3 m/sn üstü) hedef kartı (`#goalW`) gizlenir.
+
+**Sürüş hissi**
+- Gaz eğrisi: son hıza yaklaştıkça ivme azalır. Gaz bırakılınca yavaşlama hıza bağlı (2,4 + 0,09·hız m/sn²); turbo bitince hız birden kesilmez, yavaşça düşer.
+- Gövde yalpası ve baş-kıç hareketi yay-sönümleyici (`P.lv`, `P.pv`): frenle burun dalar, kalkışta kalkar, virajda dışa yatıp geri sallanır; ağır araçlarda daha yumuşak. Zıplayıp inince burun bir kez çöker; hızda hafif yol titreşimi.
+- Trafik kavşakta ileriye bakan hedef noktasını izleyerek yay çizer (eskiden konuma kayarak dönüyordu), virajda yavaşlar, gövdesi yatar (iki tekerliler içe).
+
+**Yoğunluk**
+- Trafik 124 → 160 araç, yaya 84 → 120. Grafik ayarı Düşük/Orta'da trafik de %60/%80'e iner (`TRF`, yayalar zaten `PEDF` ile). Görüş dışına çıkan araçlar oyuncuya daha yakın yeniden doğar (170-340 m).
