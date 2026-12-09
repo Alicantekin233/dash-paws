@@ -643,15 +643,23 @@ function loadTripoCar(file,sub,key,pm){new THREE.GLTFLoader().load('assets/model
   }catch(e){console.warn('Araç modeli kurulamadı:',file,e);}},undefined,e=>console.warn('Araç modeli yüklenemedi:',file,e));}
 const TCARS=[['a_hatch.glb','hatch'],['a_sedan.glb','sedan'],['a_suv.glb','suv']];
 function loadTripoCars(){if(VM.araba&&VM.araba.kinds)for(const[f,k]of TCARS)loadTripoCar(f,VM.araba.kinds[k],'araba:'+k,PAINT.araba);
-  if(VM.minivan)loadTripoCar('a_van.glb',VM.minivan,'minivan',PAINT.minivan);}
+  if(VM.minivan)loadTripoCar('a_van.glb',VM.minivan,'minivan',PAINT.minivan);
+  /* kamyon: tekerleri gövdeye yapışık çıktı, tek parça (tekerler dönmez) */
+  if(VM.tir)new THREE.GLTFLoader().load('assets/models/a_kamyon.glb',g=>{try{g.scene.updateMatrixWorld(true);let me=null;g.scene.traverse(o=>{if(o.isMesh&&!me)me=o;});const geo=plainGeo(me.geometry,me.matrixWorld),m=new THREE.Mesh(geo,paintMat(me.material.map,PAINT.tir));
+    m.castShadow=true;geo.computeBoundingBox();m.position.z=1.4;plateAt(m,0,0.7,geo.boundingBox.min.z-0.012,1.3);m.visible=false;VM.tir.add(m);VM.tir.kamyonT=m;VM.tir._hid=[];if(S.veh&&curVeh().cls==='tir')applyVehicle();
+  }catch(e){console.warn('Kamyon modeli kurulamadı:',e);}},undefined,e=>console.warn('Kamyon modeli yüklenemedi:',e));}
 /* trafik: aynı gövdelerin hafif sürümleri (tools/arac_trafik_lod.js: gövde + tekerler tek ağ, yaklaşık 5.700 üçgen).
    Araba başına tek çizim; renk yine yeşil anahtarla verilir. Camlar opak olduğu için bu arabalarda şoför çizilmez. */
 const TT={},TTN={car:['sedan','sedan','hatch','hatch','spor'],suv:['suv'],van:['van']},TTCOL=[0xb8232f,0x1f4f9c,0xe9e9e6,0x2f3238,0x8c9299,0x256e5b,0xc98a1b,0x5c2d91,0x1b1d22,0xe07a1f,0x3fa7d6];
-function loadTripoTraffic(){const names=['sedan','hatch','suv','van','spor'],L=new THREE.GLTFLoader();let left=names.length;const done=()=>{if(--left===0)swapTrafficTripo();};
+function loadTripoTraffic(){const names=['sedan','hatch','suv','van','spor','polis','ambulans','otobus','kamyon'],L=new THREE.GLTFLoader();let left=names.length;const done=()=>{if(--left===0)swapTrafficTripo();};
   for(const n of names)L.load('assets/models/t_'+n+'.glb',g=>{try{g.scene.updateMatrixWorld(true);let me=null;g.scene.traverse(o=>{if(o.isMesh&&!me)me=o;});const geo=plainGeo(me.geometry,me.matrixWorld);geo.computeBoundingBox();TT[n]={geo,map:me.material.map,mats:{},bb:geo.boundingBox};}catch(e){console.warn('Trafik modeli kurulamadı:',n,e);}done();},undefined,done);}
 function ttMat(n,col){const T=TT[n];return T.mats[col]||(T.mats[col]=paintMat(T.map,{color:lin(col)}));}
-function swapTrafficTripo(){for(const t of traffic){if(t.emp||t.sp||t.type!=='car')continue;const n=t.taxi?'sedan':pick(TTN[t.kind]||TTN.car);if(!TT[n])continue;
-    for(const c of[...t.g.children])if(c!==t.tag)t.g.remove(c);const me=new THREE.Mesh(TT[n].geo,ttMat(n,t.taxi?0xf2c318:pick(TTCOL)));me.castShadow=true;t.g.add(me);
+function swapTrafficTripo(){for(const t of traffic){if(t.emp||t.sp)continue;let n=null,col=0xffffff;
+    if(t.type==='car'){if(t.taxi){n='sedan';col=0xf2c318;}else if(Math.random()<0.05&&t.kind==='car')n='polis';else{n=pick(TTN[t.kind]||TTN.car);col=pick(TTCOL);}}
+    else if(t.type==='truck'){if(Math.random()<0.12)n='ambulans';else{n='kamyon';col=pick(TTCOL);}}
+    else if(t.type==='bus')n='otobus';
+    if(!n||!TT[n])continue;
+    for(const c of[...t.g.children])if(c!==t.tag)t.g.remove(c);const me=new THREE.Mesh(TT[n].geo,ttMat(n,col));me.castShadow=true;t.g.add(me);
     if(t.taxi)part(UB,HEADM,0.5,0.16,0.22,0,TT[n].bb.max.y+0.06,0,t.g);t.model='tt_'+n;t.g.userData.seatsC=[];}}
 function loadHouses(){if(!EVP.length)return;
   const fb=()=>{const o=new THREE.Object3D(),it=[];for(const h of EVP){const d=EVD[h.l];o.position.set(h.x,Y0+d[1]*EVK/2,h.z);o.rotation.set(0,h.ry,0);o.scale.set(d[0]*EVK,d[1]*EVK,d[2]*EVK);o.updateMatrix();it.push([h.x,h.z,o.matrix.clone()]);}chunkInst(UB,M(0xe9e1d2,0.8),it,{cast:true,recv:true});};
@@ -1563,7 +1571,9 @@ function applyVehicle(){
   VM.minivan.scale.setScalar(vv.sc||1);
   if(id==='tekne')for(const k in VM.tekne.kinds)VM.tekne.kinds[k].visible=k===(vv.kind||'kayik');
   if(id==='ucak'){if(VM.ucak.kinds){const kk=vv.kind==='cift'?'cift':vv.kind==='jet'?'jet':'pervane';for(const k in VM.ucak.kinds)VM.ucak.kinds[k].visible=k===kk;}VM.ucak.scale.setScalar(vv.kind==='kargo'?1.35:1);}
+  if(VM.tir._hid){for(const c of VM.tir._hid)c.visible=true;VM.tir._hid.length=0;}
   if(id==='tir'){VM.tir.trailer.visible=vv.kind!=='kamyon';VM.tir.box.visible=vv.kind==='kamyon';VM.tir.trailer.scale.z=vv.kind==='pro'?1.24:1;VM.tir.trailer.position.z=(vv.kind==='pro'?-0.6:0)-1.6;}
+  if(VM.tir.kamyonT){const kk=id==='tir'&&vv.kind==='kamyon',T=VM.tir;T.kamyonT.visible=kk;if(kk)for(const c of T.children)if(c!==T.kamyonT&&c.visible){c.visible=false;T._hid.push(c);}}
   if(typeof showCockpit==='function')showCockpit();P.fall=null;P.th=P.h;P.sa=0;P.beta=0;VM.tir.hitch.rotation.y=0;applyDesign();
   if(h.glb){const closed=id==='araba'||id==='minivan'||id==='tir'||!!AIRC[id],two=id==='bisiklet'||id==='motor';h.g.visible=!closed;h.cap.visible=!two;h.helmet.visible=two;h.hair.visible=!two;h.bag.visible=id==='yaya'||id==='scooter';h.g.rotation.set(0,0,0);
     h.bones.Hips.updateMatrixWorld(true);const hipY=h.rest.find(r=>r[0]===h.bones.Hips)[0].position.y*(h.kind==='f'?0.01:h.kind[0]==='k'?GL[h.kind].sc:1);

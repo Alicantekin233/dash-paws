@@ -1,9 +1,9 @@
 # Tripo aracını oyuna hazırlar: gövde + ayrı tekerlekler, ön +Z, zemin y=0, gerçek boy.
-# Kullanım: proc.py giriş.glb çıkış.glb UZUNLUK [EN_FAZLA_YÜKSEKLİK] [flip]
+# Kullanım: arac_hazirla.py giriş.glb çıkış.glb UZUNLUK EN_FAZLA_YÜKSEKLİK [flip] [whole]
 # Gövdeye yapışık çıkan tekerler, karşı taraftaki (ya da aynı taraftaki) ayrı tekerin kopyasıyla değiştirilir;
 # yapışık tekerin yüzleri gövdeden kesilir.
 import trimesh,numpy as np,sys,json
-src,dst,L=sys.argv[1],sys.argv[2],float(sys.argv[3]);HM=float(sys.argv[4]) if len(sys.argv)>4 else 9;flip=len(sys.argv)>5 and sys.argv[5]=='flip'
+src,dst,L=sys.argv[1],sys.argv[2],float(sys.argv[3]);HM=float(sys.argv[4]) if len(sys.argv)>4 else 9;flip='flip' in sys.argv[5:];whole='whole' in sys.argv[5:]  # whole: tekerleri ayırma (trafik için)
 m=trimesh.load(src,force='mesh',process=False)
 V=m.vertices.copy();F=m.faces;uv=m.visual.uv
 w=trimesh.Trimesh(V,F,process=False);w.merge_vertices(merge_tex=True,merge_norm=True)
@@ -19,6 +19,7 @@ for l,fm,b,n in comps[1:]:
     e=b[1]-b[0]
     round_=abs(e[long_ax]-e[1])<0.25*max(e[long_ax],e[1]);low=b[0][1]<0.03*H+m.bounds[0][1];side=abs((b[0][lat_ax]+b[1][lat_ax])/2)>0.2*ext[lat_ax]
     if round_ and low and side and e[1]>0.2*H and n>150:wheels.append(fm)
+if whole:wheels=[]
 print('components',len(comps),'separate wheels',len(wheels))
 tex=np.asarray(m.visual.material.baseColorTexture.convert('RGB'))/255.0
 u_=np.clip((uv[:,0]%1)*tex.shape[1],0,tex.shape[1]-1).astype(int);v_=np.clip((1-uv[:,1]%1)*tex.shape[0],0,tex.shape[0]-1).astype(int);c=tex[v_,u_]
