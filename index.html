@@ -224,7 +224,7 @@ body.inhome #gauge{display:none!important}
 
 <div id="start" class="overlay"><div id="stBg" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="lay far"></div><div class="lay near"></div><div class="road"><i></i></div><div class="run">🛵<b>📦</b></div><div class="run dog">🐕</div></div><div class="win">
   <h1>Dash &amp; Paws</h1>
-  <div class="tag">Lojistik İmparatorluğu · prototip 3.12</div>
+  <div class="tag">Lojistik İmparatorluğu · prototip 3.13</div>
   <div id="stTease" class="tease" aria-live="polite"></div><div id="demoTag" class="tease" hidden style="color:#7cf0b0">🧪 Tanıtım modu: her şey açık, 10 milyon coin. Çocukların kayıtları etkilenmez.</div>
   <div id="stMain"><p id="stMsg" class="stmsg"></p>
     <div id="profs"></div>
@@ -1840,7 +1840,8 @@ function bikeHelmet(h){if(!h.glb||!h.headC||h.bhelm)return;restPose(h);const r=h
 const KUR=[null,null,'mini','deniz','aras','elif','can'],KURH=[0,0,1.2,1.32,1.34,1.28,1.22];
 let GLprep=null;
 function kurKind(b){const k=GL['k'+b];return KUR[b]&&k&&k.scene?'k'+b:null;}
-function loadKur(b){if(!KUR[b]||!GLprep||GL['k'+b])return;GL['k'+b]={loading:true};
+function kurFail(b,e){const m=String((e&&(e.message||e.type))||e||'bilinmeyen hata').slice(0,90);console.warn('Kurye yüklenemedi:',KUR[b],e);GL['k'+b]={failed:true,err:m};const ad=(typeof KUR_AD!=='undefined'&&KUR_AD[b])||KUR[b];try{toast('⚠️ '+ad+' yüklenemedi: '+m);}catch(_){}if(typeof VT!=='undefined'&&VT.on){VT.msg='⚠️ '+ad+' yüklenemedi ('+m+'). Tekrar dokunarak dene.';try{vitUI();}catch(_){}}}
+function loadKur(b){if(!KUR[b]||!GLprep||(GL['k'+b]&&!GL['k'+b].failed))return;GL['k'+b]={loading:true};
   new THREE.GLTFLoader().load('assets/models/k_'+KUR[b]+'.glb',g=>{try{const inner=g.scene,wrap=new THREE.Group();wrap.add(inner);wrap.updateMatrixWorld(true);
     let sk=null,La=null,Ra=null;inner.traverse(o=>{if(o.isSkinnedMesh&&!sk)sk=o;if(o.isBone){if(/LeftArm$/.test(o.name))La=o;if(/RightArm$/.test(o.name))Ra=o;}});
     /* yüzü +Z'ye çevir: sol kol +X'te olmalı */
@@ -1850,8 +1851,8 @@ function loadKur(b){if(!KUR[b]||!GLprep||GL['k'+b])return;GL['k'+b]={loading:tru
     inner.traverse(o=>{if(o.isMesh&&o.material){const m=o.material;m.metalness=0;m.roughness=0.92;m.envMapIntensity=0.2;m.color.setScalar(0.8);}});/* soluk görünmesin */
     inner.scale.setScalar(sc);inner.position.y=-bb.min.y*sc;wrap.updateMatrixWorld(true);sk.frustumCulled=false;
     GL['k'+b]=Object.assign(GLprep({scene:wrap},n=>n),{sc});
-    if(S.look.body===b){buildHero();if(VT.on)vitShow(VT.id);}
-  }catch(e){console.warn('Kurye kurulamadı:',KUR[b],e);GL['k'+b]={failed:true};}},undefined,e=>{console.warn('Kurye yüklenemedi:',KUR[b],e);GL['k'+b]={failed:true};});}
+    if(S.look.body===b){buildHero();if(VT.on){if(/yükleniyor/.test(VT.msg||''))VT.msg='';vitShow(VT.id);}}
+  }catch(e){kurFail(b,e);}},undefined,e=>kurFail(b,e));}
 async function loadGLB(){
   const L=new THREE.GLTFLoader(),ld=u=>new Promise((a,b)=>L.load(u,a,undefined,b));
   try{const[an,ku,ka]=await Promise.all([ld('assets/models/anim.glb'),ld('assets/models/kurye.glb'),ld('assets/models/kadin.glb')]);
@@ -3943,7 +3944,7 @@ $('vit').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(!
     if((o[2]||0)>lv){VT.msg='🔒 '+o[1]+': Seviye '+o[2]+' olunca açılır (şimdi '+lv+')';vitUI();return;}
     if(!S.design)S.design={};const d=S.design[VT.id]=S.design[VT.id]||{};d[key]=val;save();vitShow(VT.id);if(typeof sfx!=='undefined'&&AC)try{sfx.pick();}catch(e_){}}
   else if(a.startsWith('cos:')){const key=a.slice(4),[k,i]=key.split(':'),o=COS[k].o[+i],ow=!(o[1]||o[2]||o[3])||S.cos.includes(key);
-    if(!ow){if(o[3])return;if(o[2]){if(S.jeton<o[2])return;S.jeton-=o[2];}else{if(S.coins<o[1])return;S.coins-=o[1];}S.cos.push(key);}S.look[k]=+i;buildHero();save();vitShow('yaya');}
+    if(!ow){if(o[3])return;if(o[2]){if(S.jeton<o[2])return;S.jeton-=o[2];}else{if(S.coins<o[1])return;S.coins-=o[1];}S.cos.push(key);}S.look[k]=+i;buildHero();save();vitShow('yaya');if(k==='body'&&KUR[+i]&&!kurKind(+i)&&GL['k'+i]&&GL['k'+i].loading)VT.msg='⏳ '+KUR_AD[+i]+' yükleniyor…';}
   vitUI();});
 {const cv=renderer.domElement;
  cv.addEventListener('pointerdown',e=>{if(!VT.on)return;VT.ptr.set(e.pointerId,[e.clientX,e.clientY]);VT.drag=1;VT.pd=0;});
