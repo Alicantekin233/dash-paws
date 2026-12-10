@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dash &amp; Paws: Lojistik İmparatorluğu</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dash &amp; Paws">
+<meta name="theme-color" content="#0b1224">
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#0b1224}[hidden]{display:none!important}</style>
 <style>
 /* Layout: tam ekran 3D sahne; HUD köşelere tutunan küçük paneller, ortada tek seferde tek pencere. */
@@ -217,7 +224,7 @@ body.inhome #gauge{display:none!important}
 
 <div id="start" class="overlay"><div id="stBg" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="lay far"></div><div class="lay near"></div><div class="road"><i></i></div><div class="run">🛵<b>📦</b></div><div class="run dog">🐕</div></div><div class="win">
   <h1>Dash &amp; Paws</h1>
-  <div class="tag">Lojistik İmparatorluğu · prototip 3.10</div>
+  <div class="tag">Lojistik İmparatorluğu · prototip 3.11</div>
   <div id="stTease" class="tease" aria-live="polite"></div><div id="demoTag" class="tease" hidden style="color:#7cf0b0">🧪 Tanıtım modu: her şey açık, 10 milyon coin. Çocukların kayıtları etkilenmez.</div>
   <div id="stMain"><p id="stMsg" class="stmsg"></p>
     <div id="profs"></div>
@@ -4143,5 +4150,8 @@ window.__dp={PARKED,peds,JOY,TB,TT,loadTripoCar,VEH,PAINT,EVP,buildHero,glbHuman
 })();
 </script>
 
+<script>
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Çevrimdışı mod kurulamadı:',e)));
+</script>
 </body>
 </html>

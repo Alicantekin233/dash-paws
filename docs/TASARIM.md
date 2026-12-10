@@ -473,3 +473,10 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 - **Uçaklar**: pervaneli 13 m, çift motorlu 22 m, jet 40 m (`a_ucak/a_ucak_cift/a_jet.glb`). Eski dönen pervaneler burna ve motorlara taşınır (`noseAt`).
 - **Park etmiş arabalar**: 2.666 kaldırım yeri, trafik gövdeleriyle (`t_*.glb`), model başına tek çizim, renk örnek başına (`paintMat` artık örnek rengini de okur).
 - `tools/arac_hazirla.py` yeni seçenekler: `rot=açı` (y ekseninde ön döndürme), `ax=0|2` (uzun ekseni zorla, kanat açıklığı gövdeden uzun uçaklar için), `fs=1|-1` (ön yönü zorla).
+
+## 30. Telefona uygulama gibi kurulum, internetsiz oynama (3.11)
+- Oyun bir PWA: `manifest.webmanifest`, `assets/icons/ikon-*.png` (kutu + pati), Apple meta etiketleri (tam ekran, `apple-touch-icon`).
+- `sw.js` ilk açılışta oyunun tüm dosyalarını (yaklaşık 24 MB) telefona kaydeder; sonra internet olmadan açılır. Sorgu dizeleri (`?hepsi`) yok sayılır.
+- Yazı tipleri artık depoda (`assets/fonts/`, Fredoka ve Lilita One, Türkçe karakterli `latin-ext` dahil); Google Fonts'a bağlı değil.
+- **Her yayından önce `python3 tools/sw_uret.py` çalıştır.** Dosya listesini ve sürüm özetini yeniler; telefon internete bağlanınca yeni sürümü indirir, bir sonraki açılışta onu kullanır.
+- iPhone'da ana ekrandaki uygulamanın kayıtları Safari'dekinden ayrıdır; uzun süre açılmazsa iOS önbelleği silebilir (internetle bir kez açınca geri gelir).
