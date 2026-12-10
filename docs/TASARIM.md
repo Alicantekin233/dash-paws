@@ -468,7 +468,7 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 
 ## 29. Tır çekicisi, tekneler, uçaklar, park etmiş arabalar (3.10)
 - **Tır**: Tripo çekicisi (`a_cekici.glb`, 5,8 m, dört ayrı dönen teker). Eski kutu çekici gizlenir; dorse ve bağlantı aynı.
-- **Kamyon**: yeni Tripo kamyonu gelene kadar eski tek parça `a_kamyon.glb` kullanılır (`loadTripoCar` başarısız olursa `loadTripoBody` yedeği).
+- **Kamyon**: yeni Tripo kutu kamyonu (`a_kamyon.glb`, 5,1 m, dört ayrı teker). Tekerler gövdeye kaynaşık geldi; `tools/teker_kes.py` siyah lastik renginden teker merkezini ve yarıçapını bulup diski gövdeden keser. Model kurulamazsa tek parça yedek (`loadTripoBody`) devreye girer.
 - **Tekneler**: kayık 5,2 m, sürat teknesi 7,8 m, kargo gemisi 13,5 m (`a_kayik/a_surat/a_gemi.glb`), boylarının %20/%20/%14'ü suya batık.
 - **Uçaklar**: pervaneli 13 m, çift motorlu 22 m, jet 40 m (`a_ucak/a_ucak_cift/a_jet.glb`). Eski dönen pervaneler burna ve motorlara taşınır (`noseAt`).
 - **Park etmiş arabalar**: 2.666 kaldırım yeri, trafik gövdeleriyle (`t_*.glb`), model başına tek çizim, renk örnek başına (`paintMat` artık örnek rengini de okur).
