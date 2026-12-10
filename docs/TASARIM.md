@@ -480,3 +480,7 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 - Yazı tipleri artık depoda (`assets/fonts/`, Fredoka ve Lilita One, Türkçe karakterli `latin-ext` dahil); Google Fonts'a bağlı değil.
 - **Her yayından önce `python3 tools/sw_uret.py` çalıştır.** Dosya listesini ve sürüm özetini yeniler; telefon internete bağlanınca yeni sürümü indirir, bir sonraki açılışta onu kullanır.
 - iPhone'da ana ekrandaki uygulamanın kayıtları Safari'dekinden ayrıdır; uzun süre açılmazsa iOS önbelleği silebilir (internetle bir kez açınca geri gelir).
+
+## 31. Yeni kurye sihirbazında ekip kuryeleri (3.12)
+- İlk adımda Deniz, Aras, Elif, Can ve Mini öne çıkar (rastgele biri seçili gelir). Eski çizim gövdeler "Kendin yap: Erkek / Kız" altında; ten ve saç rengi yalnız onlarda görünür.
+- Neden: ana ekrandan açılan uygulamanın kayıtları Safari'den ayrı olduğundan yeni kurye açılıyor ve sihirbaz eskiden yalnız eski gövdeleri sunuyordu.

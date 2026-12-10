@@ -224,7 +224,7 @@ body.inhome #gauge{display:none!important}
 
 <div id="start" class="overlay"><div id="stBg" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="lay far"></div><div class="lay near"></div><div class="road"><i></i></div><div class="run">🛵<b>📦</b></div><div class="run dog">🐕</div></div><div class="win">
   <h1>Dash &amp; Paws</h1>
-  <div class="tag">Lojistik İmparatorluğu · prototip 3.11</div>
+  <div class="tag">Lojistik İmparatorluğu · prototip 3.12</div>
   <div id="stTease" class="tease" aria-live="polite"></div><div id="demoTag" class="tease" hidden style="color:#7cf0b0">🧪 Tanıtım modu: her şey açık, 10 milyon coin. Çocukların kayıtları etkilenmez.</div>
   <div id="stMain"><p id="stMsg" class="stmsg"></p>
     <div id="profs"></div>
@@ -2491,7 +2491,8 @@ const NICK_A=['Hızlı','Neşeli','Cesur','Akıllı','Şimşek','Minik','Usta','
   NICK_B=['Panda','Martı','Kedi','Tilki','Yunus','Kartal','Kaplan','Sincap','Penguen','Baykuş','Ayıcık','Tavşan','Kirpi','Ahtapot','Zürafa','Kaplumbağa'];
 function randNick(){return pick(NICK_A)+' '+pick(NICK_B)+' '+(1+Math.floor(Math.random()*99));}
 const AV_SKIN=['🏼','🏽','🏻','🏾'];
-function avatarOf(lk){return(lk&&lk.body===1?'👧':'👦')+(AV_SKIN[(lk&&lk.skin)||0]||'');}
+const KUR_AV={2:'🟡',3:'👧',4:'👦',5:'👧',6:'👦'},KUR_AD={2:'Mini',3:'Deniz',4:'Aras',5:'Elif',6:'Can'};
+function avatarOf(lk){const b=lk&&lk.body;if(KUR_AV[b])return KUR_AV[b]+(b===2?'':'🏽');return(b===1?'👧':'👦')+(AV_SKIN[(lk&&lk.skin)||0]||'');}
 function profSave(){try{localStorage.setItem(PROF_KEY,JSON.stringify(PROF));}catch(e){}}
 function profSync(){if(!PROF.cur)return;const e=PROF.list.find(p=>p.id===PROF.cur);if(!e)return;e.nick=S.nick;e.av=avatarOf(S.look);e.lvl=levelInfo(S.xp).l;e.coins=S.coins;e.nv=S.owned.length-1;profSave();}
 const AGE_MODE={1:'cirak',2:'kurye',3:'usta'};
@@ -2508,13 +2509,15 @@ $('howBack').addEventListener('click',()=>{$('how').hidden=true;$('stMain').hidd
 $('veliBtn').addEventListener('click',()=>parentGate(openVeli));
 /* yeni kurye sihirbazı: 3 adım, yazı yok */
 const WZ={step:0,body:0,skin:0,hairc:0,nick:'',age:0};
-function wizOpen(){Object.assign(WZ,{step:0,body:Math.random()<0.5?0:1,skin:Math.floor(Math.random()*4),hairc:Math.floor(Math.random()*3),nick:randNick(),age:0});$('stMain').hidden=true;$('how').hidden=true;$('wiz').hidden=false;wizRender();}
+function wizOpen(){Object.assign(WZ,{step:0,body:3+Math.floor(Math.random()*4),skin:Math.floor(Math.random()*4),hairc:Math.floor(Math.random()*3),nick:randNick(),age:0});$('stMain').hidden=true;$('how').hidden=true;$('wiz').hidden=false;wizRender();}
 function wizClose(){$('wiz').hidden=true;$('stMain').hidden=false;stRender();}
 function wizRender(){let h='<div class="wzdots">'+[0,1,2].map(i=>'<i class="'+(i===WZ.step?'on':'')+'"></i>').join('')+'</div>';
   if(WZ.step===0){h+='<h2>Kuryeni seç</h2><div class="wzav">'+avatarOf(WZ)+'</div>'+
-    '<div class="wzrow">'+[['👦 Erkek kurye',0],['👧 Kız kurye',1]].map(([n,v])=>'<button class="'+(WZ.body===v?'':'ghost')+'" data-wb="'+v+'">'+n+'</button>').join('')+'</div>'+
-    '<div class="wzrow">'+AV_SKIN.map((s,i)=>'<button class="sw'+(WZ.skin===i?' on':'')+'" data-ws="'+i+'" aria-label="'+COS.skin.o[i][0]+'">'+(WZ.body===1?'👧':'👦')+s+'</button>').join('')+'</div>'+
-    '<div class="wzrow"><span class="wzl">Saç</span>'+[0,1,2].map(i=>'<button class="hc'+(WZ.hairc===i?' on':'')+'" data-wh="'+i+'" style="background:#'+COS.hairc.c[i].toString(16).padStart(6,'0')+'" aria-label="'+COS.hairc.o[i][0]+'"></button>').join('')+'</div>';}
+    (KUR_AD[WZ.body]?'<div class="wznick">'+KUR_AD[WZ.body]+'</div>':'')+
+    '<div class="wzrow">'+[3,4,5,6,2].map(v=>'<button class="'+(WZ.body===v?'':'ghost')+'" data-wb="'+v+'">'+KUR_AV[v]+' '+KUR_AD[v]+'</button>').join('')+'</div>'+
+    '<div class="wzrow"><span class="wzl">Kendin yap</span>'+[['👦 Erkek',0],['👧 Kız',1]].map(([n,v])=>'<button class="'+(WZ.body===v?'':'ghost')+'" data-wb="'+v+'">'+n+'</button>').join('')+'</div>'+
+    (KUR_AD[WZ.body]?'':'<div class="wzrow">'+AV_SKIN.map((s,i)=>'<button class="sw'+(WZ.skin===i?' on':'')+'" data-ws="'+i+'" aria-label="'+COS.skin.o[i][0]+'">'+(WZ.body===1?'👧':'👦')+s+'</button>').join('')+'</div>'+
+    '<div class="wzrow"><span class="wzl">Saç</span>'+[0,1,2].map(i=>'<button class="hc'+(WZ.hairc===i?' on':'')+'" data-wh="'+i+'" style="background:#'+COS.hairc.c[i].toString(16).padStart(6,'0')+'" aria-label="'+COS.hairc.o[i][0]+'"></button>').join('')+'</div>');}
   else if(WZ.step===1){h+='<h2>Kurye adın</h2><p>Beğenene kadar zarı at.</p><div class="wznick">'+esc(WZ.nick)+'</div><button class="ghost" data-wn="1">🎲 Başka ad</button>';}
   else h+='<h2>Kaç yaşındasın?</h2><p>Oyunu sana göre ayarlarız.</p><div class="wzrow">'+[[1,'6-8'],[2,'9-11'],[3,'12-14']].map(([v,n])=>'<button class="age'+(WZ.age===v?'':' ghost')+'" data-wa="'+v+'">'+n+'<small>'+MODES[AGE_MODE[v]].n+'</small></button>').join('')+'</div>'+(WZ.age?'<p class="wzd">'+MODES[AGE_MODE[WZ.age]].d+'</p>':'');
   const back=WZ.step?'← Geri':PROF.list.length?'Vazgeç':'';
