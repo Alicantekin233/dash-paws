@@ -484,3 +484,14 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 ## 31. Yeni kurye sihirbazında ekip kuryeleri (3.12)
 - İlk adımda Deniz, Aras, Elif, Can ve Mini öne çıkar (rastgele biri seçili gelir). Eski çizim gövdeler "Kendin yap: Erkek / Kız" altında; ten ve saç rengi yalnız onlarda görünür.
 - Neden: ana ekrandan açılan uygulamanın kayıtları Safari'den ayrı olduğundan yeni kurye açılıyor ve sihirbaz eskiden yalnız eski gövdeleri sunuyordu.
+
+## 32. Tuzaklar (3.14)
+- **14 şakacı tuzak** (`TZK`): 🍌 muz kabuğu, 💦 su balonu, 🎉 konfeti bombası, 🍯 bal gölü, 🫧 köpük, 🪀 zıplama yayı, 🛢️ kaygan yağ, 🦆 ördek geçidi, 🍿 patlamış mısır, 🎈 balon demeti, 🧲 mıknatıs, 🧊 buz pisti, 🐈 kedi sürüsü, 🔔 zil yağmuru.
+- **5 etki:** döndürür (spin), durdurur (stop), yavaşlatır (slow), zıplatır (bounce), ekranı kapatır (blind). Hepsi 1–3,5 saniye; kimse kargo, para ya da seriyi kaybetmez.
+- **Kurma:** `X` ya da mor 🪤 düğmesi (dokunmatikte sağda, gaz düğmelerinin üstünde); `Z` / ▸ sıradaki tuzak. Hasan 45 m'den yakınsa tuzak ona fırlatılır (kesin isabet). Değilse arkana kurulur; Hasan'ın yolu 28 m içindeyse onun şeridine kaydırılır.
+- **Hasan'a etki:** tuzak süresinin 2,2 katı kadar durur ya da yavaşlar. Her isabet +10 coin; 10, 50 ve 100. isabette +1 💎.
+- **Hasan da kurar:** yarışta oyuncunun 34–56 m önüne, kırmızı halkalı ve "Hasan'ın tuzağı" yazılı. Usta modunda 8–14 sn'de bir, kurye modunda 14–22 sn'de bir. Etki usta %100, kurye %70. Çırak modunda Hasan yarışmaz.
+- **🛡️ Kalkan:** Hasan'ın bir tuzağını boşa çıkarır. Kendi tuzağın sana işlemez.
+- **Trafik:** her tuzak üstünden geçen arabayı 3 sn'ye kadar durdurur ya da döndürür (tuzak bitmez, araba başına bir kez).
+- **Nereden gelir:** başlangıçta 9 tuzak + 1 kalkan; çevrede hep ~12 mor 🎁 tuzak kutusu (her biri 2 tuzak, %18 kalkan); teslimatta %60 ihtimalle 1 tuzak; Hasan'ı yenince 3 tuzak + 1 kalkan.
+- Tuzaklar yolda kurulur: teknede, uçakta, helikopterde ve dronda düğme gizlenir. Yerde en çok 40 tuzak; oyuncununki 120 sn, Hasan'ınki 60 sn kalır.
