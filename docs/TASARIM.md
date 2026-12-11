@@ -495,3 +495,13 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 - **Trafik:** her tuzak üstünden geçen arabayı 3 sn'ye kadar durdurur ya da döndürür (tuzak bitmez, araba başına bir kez).
 - **Nereden gelir:** başlangıçta 9 tuzak + 1 kalkan; çevrede hep ~12 mor 🎁 tuzak kutusu (her biri 2 tuzak, %18 kalkan); teslimatta %60 ihtimalle 1 tuzak; Hasan'ı yenince 3 tuzak + 1 kalkan.
 - Tuzaklar yolda kurulur: teknede, uçakta, helikopterde ve dronda düğme gizlenir. Yerde en çok 40 tuzak; oyuncununki 120 sn, Hasan'ınki 60 sn kalır.
+
+## 33. Arkadaş odası (3.15)
+- **En çok 6 kişi**, 4 harfli kodla (`ODA_HARF`: karışmayan 20 harf). 7. kişi "Oda dolu (6/6)" görür. Harita (yaklaşık 2 × 2 km, 25 × 25 blok) 6 kişiye fazlasıyla yetiyor, büyütmeye gerek yok.
+- **Sunucu yok:** odayı kuranın cihazı oda sahibidir (yıldız bağlantı). Kütüphane `lib/peerjs.min.js` (PeerJS 1.5.5). Tanışma için PeerJS'in ücretsiz aracısı (`0.peerjs.com`) ve TURN sunucuları kullanılır; yerelde testte `127.0.0.1:9000/oda`. Hesap yok, kişisel veri saklanmaz, sohbet yok.
+- **İlerleme korunur:** herkes kendi kaydıyla girer. Odada kazanılan coin ve XP kendi kaydına yazılır; odadan çıkınca kaldığı yerden devam eder.
+- **Senkron:** saniyede 10 kez konum, yön, hız, araç ve selam (T). Oda sahibi herkesinkini toplayıp dağıtır. 12 saniye ses gelmeyen ayrılmış sayılır.
+- **Görünüm:** arkadaşlar oda rengindeki araçlarıyla (tır, minivan, araba, motor, scooter, bisiklet) ya da yürüyerek görünür. Ekip kuryeleri kendi modelleriyle çizilir. Tekne, dron, helikopter ve uçakta büyük bir araç simgesi çıkar. Üstte "ad · Sv seviye" etiketi, haritada renkli nokta.
+- **Tuzaklar odada:** kurulan tuzak herkese görünür (kuranın renginde, adıyla). Basan etkilenir; kurana "😂 … senin tuzağına bastı!" gelir. 45 m içindeki arkadaşa tuzak fırlatılır. Kalkan arkadaş tuzaklarına da işler. Arkadaşa tuzak coin kazandırmaz.
+- **Oda yarışı:** yalnız oda sahibi başlatır (en az 2 kişi). Hedef, herkesin ortasına 420–760 m uzaklıkta seçilir; 3-2-1 sayımı. **Eşit:** herkes geçici olarak aynı motora biner (karada olanlar); yarış bitince kendi aracına döner (sayfa kapansa bile `S.odaVeh` ile geri alınır). **Serbest:** herkes kendi aracıyla; lidere göre geride kalanın azami hızı %35'e kadar artar. Ödül: 300 / 200 / 150 / 120 / 100 / 100 coin ve 60 XP; çekilen ya da yetişemeyen 50 coin ve 20 XP alır. İlk varıştan 75 sn sonra yarış kapanır.
+- Tuşlar: `O` oda penceresi. Üst soldaki 👥 düğmesi; dar ekranda yalnız simge.
