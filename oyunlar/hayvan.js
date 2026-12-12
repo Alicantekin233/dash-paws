@@ -132,6 +132,7 @@ const M={
  geyik:{ad:'Boynuz Bey',tur:'geyik',renk:'#c68e5b',renk2:'#f0dcc0',giy:'takim:#2e7d32:#f2c230',ek:['atki:#c0392b']},
  gece:{ad:'Gece',tur:'kedi',renk:'#3d3d46',renk2:'#6b6b78',goz:'#f2c230',giy:'tisort:#7e57c2',ek:['ay']},
  kutup:{ad:'Kutup',tur:'ayi',renk:'#f4f7fa',renk2:'#ffffff',giy:'kazak:#4fc3f7:#ffffff',aks:['bere:#e53935'],ek:['atki:#27356b']},
+ sef:{ad:'Şef Biber',tur:'ayi',renk:'#c68e5b',renk2:'#f0dcc0',giy:'yaka:#ffffff',aks:['sef'],ek:['atki:#e53935'],yanak:'pembe'},
  havuc:{ad:'Havuç',tur:'tavsan',renk:'#b9834f',giy:'tisort:#f08a2b',aks:['gozluk_y']}};
 const KOSU=['koyun','penguen','kopek','domuz','kurbaga','ayi','panda','fare','ordek','maymun','koala','tilki','benekli','inek','civciv','kirpi','fil','zurafa','kaplan','rakun','tavuk','geyik','aslan','gece','kutup','havuc'];
 function musteri(id,ruh){const o=M[id]||M.koyun,k=o.olcek;return'<svg class="hv r'+ruh+'" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg"><g'+(k?' transform="translate('+(50*(1-k))+' '+(112*(1-k))+') scale('+k+')"':'')+'>'+govde(o)+g('kf',kafa(o,ruh))+

@@ -7,6 +7,7 @@
 body,#menu{background:linear-gradient(#5b2333,#8a3b3b 55%,#b0563f)}
 #salon{flex:1;min-height:0;position:relative;margin:0 10px;border-radius:18px;background:repeating-conic-gradient(#f3e3c8 0 25%,#ead4b0 0 50%) 0 0/56px 56px;box-shadow:inset 0 0 0 5px #6d3b2a,inset 0 0 40px rgba(0,0,0,.25);overflow:hidden}
 #mutfakK{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:62%;height:54px;border-radius:14px;background:linear-gradient(#cfd8dc,#90a4ae);border:3px solid #455a64;color:#1c2a30;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;cursor:pointer;z-index:2}
+#sefR{width:54px;display:block;margin-top:-14px}#sefR svg{overflow:hidden}
 #mutfakK.cagir{animation:bob .7s infinite;border-color:#ffc533;box-shadow:0 0 18px #ffc533}
 .masa{position:absolute;width:26%;max-width:128px;aspect-ratio:1;transform:translate(-50%,-50%);cursor:pointer}
 .masa .m{position:absolute;left:12%;right:12%;top:42%;bottom:4%;z-index:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#e9e2d8);border:4px solid #8d5a3b;box-shadow:0 5px 0 rgba(0,0,0,.2);display:grid;place-items:center;font-size:26px}
@@ -52,11 +53,11 @@ body,#menu{background:linear-gradient(#5b2333,#8a3b3b 55%,#b0563f)}
 </style></head><body>
 <div id="app">
   <div class="top"><button class="gh" id="geri">←</button><div class="t"><b id="baslik"></b><span id="alt"></span></div><span class="pill" id="rp"></span><span class="pill" id="puan"></span></div>
-  <div id="salon"><div id="mutfakK">🧑‍🍳 Mutfak</div><div id="masalar"></div><div id="garson"><b></b></div></div>
+  <div id="salon"><div id="mutfakK"><span id="sefR"></span> Mutfak</div><div id="masalar"></div><div id="garson"><b></b></div></div>
   <div id="tepsi"></div>
   <div class="bot"><button class="gh" id="kos">🏃 Koş<u id="enb" style="width:100%"></u></button><button class="gh" id="defter">📒 Defter</button><button class="gh" id="tekrar">❓ Tekrar sor</button><button class="gh" id="ses">🔊</button></div>
 </div>
-<div id="panel" hidden><div class="pc"><h2>🧑‍🍳 Mutfak</h2><p>Aklındaki siparişlere dokun. Tepsideki yemeğe dokunursan geri çıkar.</p><div class="mg" id="mg"></div><div id="ptepsi"></div>
+<div id="panel" hidden><div class="pc"><h2>Şef Biber’in mutfağı</h2><p>Aklındaki siparişlere dokun. Tepsideki yemeğe dokunursan geri çıkar.</p><div class="mg" id="mg"></div><div id="ptepsi"></div>
   <div class="pb"><button class="gh" id="sef">😉 Şef (20 🪙)</button><button id="hazir">Hazır ▶</button></div></div></div>
 <div id="menu"><div class="mh"><a href="./" style="color:#fff;opacity:.7;text-decoration:none">← Oyunlar</a><h1>🍽️ Sipariş Var!</h1><p>Masalardan siparişi al, aklında tut, mutfağa söyle ve doğru masaya götür. Yanlış tabak müşteriyi kaçırır, geç kalırsan sinirlenirler!</p>
   <div class="pill" style="display:inline-block">🪙 <span id="para">0</span> jeton</div> <button id="dolapB" style="margin-left:8px">👔 Garsonum</button><div class="lv" id="lv"></div></div></div>
@@ -205,6 +206,7 @@ $('dSec').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.
 $('dZar').onclick=()=>{const a=S.gar,R=Math.random,pick=x=>x[Math.floor(R()*x.length)];for(const d of DOLAP){const cur=garAyar();if(d.kos&&!d.kos(cur))continue;
     if(d.renk)a[d.k]=pick(d.renk(cur));else{const ok=d.sec.filter(([v,ad,f])=>!f||S.sahip[d.k+':'+v]);a[d.k]=pick(ok)[0];if(d.k==='tur')a.renk=TURREN[a.tur];}}OY.save('garson',S);OY.sfx.hop();dolapCiz();};
 $('dolapB').onclick=()=>{OY.audio();$('dolap').hidden=false;dolapCiz();};$('dGeri').onclick=()=>{$('dolap').hidden=true;$('para').textContent=S.para;};
+$('sefR').innerHTML=HV.musteri('sef',0);
 window.__t={get G(){return G;},S,dolapCiz,basla,sor,servis,panelAc,mutfagaGit,menu,ayar,tik,evre};
 menu();
 </script></body></html>
