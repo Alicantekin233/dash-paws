@@ -505,3 +505,15 @@ Diğer oyuncular yalnızca takma adla görünür; sohbet yok, yalnızca hazır s
 - **Tuzaklar odada:** kurulan tuzak herkese görünür (kuranın renginde, adıyla). Basan etkilenir; kurana "😂 … senin tuzağına bastı!" gelir. 45 m içindeki arkadaşa tuzak fırlatılır. Kalkan arkadaş tuzaklarına da işler. Arkadaşa tuzak coin kazandırmaz.
 - **Oda yarışı:** yalnız oda sahibi başlatır (en az 2 kişi). Hedef, herkesin ortasına 420–760 m uzaklıkta seçilir; 3-2-1 sayımı. **Eşit:** herkes geçici olarak aynı motora biner (karada olanlar); yarış bitince kendi aracına döner (sayfa kapansa bile `S.odaVeh` ile geri alınır). **Serbest:** herkes kendi aracıyla; lidere göre geride kalanın azami hızı %35'e kadar artar. Ödül: 300 / 200 / 150 / 120 / 100 / 100 coin ve 60 XP; çekilen ya da yetişemeyen 50 coin ve 20 XP alır. İlk varıştan 75 sn sonra yarış kapanır.
 - Tuşlar: `O` oda penceresi. Üst soldaki 👥 düğmesi; dar ekranda yalnız simge.
+
+## 34. Bulmacalar, haftalık turnuva, aile takımı (3.16)
+ABD App Store'un en çok indirilen 10 ücretsiz oyununun 7'si "dağınıklığı düzene sokma" bulmacası; 9'u tek kişilik (sosyal katman takım, turnuva ve sıralama listesi). Buna göre:
+- **🧩 Bulmacalar** (üst soldaki 🧩, `P` tuşu ya da şube penceresi): her biri sonsuz bölümlü, tohumlu (aynı bölüm herkese aynı), tek parmakla oynanır. Bulmaca açıkken şehir tamamen durur (teslimat süresi, Hasan, trafik, çizim). Odadaysan konum göndermeye devam eder.
+  - **📦 Kamyonu Yükle** (renk ayırma): 3–8 renk, 4'lük raflar, 2 boş raf. Her bölüm üretilirken çözücüyle denenir (60 bölümde çözülemeyen 0). Yardım: bir boş raf daha (1 yıldız gider). İlk kez bitirince sonraki teslimata **+%25** (en çok 3 birikir).
+  - **🏬 Depoyu Toparla** (Tidy Room tarzı): 2–6 sepet (oyuncak, meyve, kırtasiye, kıyafet, mutfak, alet), sepet başına 3–7 eşya. Dokun-dokun ya da sürükle-bırak. İpucu parlayan eşya. İlk kez bitirince 1 tuzak.
+  - **🚌 Otoparktan Çık** (araç sıkışması): 5×5'ten 8×9'a, 5–24 araç; her araç okunun yönünde gider, önü kapalıysa çarpıp geri döner. Bölüm, araçlar ters sırayla çıkabilecek şekilde üretilir (80 bölümde çözülemeyen 0). İlk kez bitirince 45 sn hız desteği.
+  - Yıldız: yardım ve hata sayısına göre 1–3. Ödül: ilk bitirişte 50 + 8×bölüm coin + yıldız×10; tekrar oynamada az.
+  - Çırak modunda bulmacalar daha yavaş zorlaşır ve tavanı düşüktür.
+- **🏆 Haftalık turnuva** (pazartesi başlar): bulmaca 10 + yıldız×5 (tekrarda 3 + yıldız), teslimat 5 (geç 2), Hasan'ı yenmek +15, kardeşe hediye 3 puan. Rakipler 6 bilgisayar kuryesi (puanları hafta boyunca tohumlu ve yaş moduna göre artar) ve aynı cihazdaki kardeş profilleri. Hafta bitince ilk açılışta ödül: 1. 1000 coin + 2 💎, 2. 600 + 1 💎, 3. 400 + 1 💎, diğerleri 150.
+- **👨‍👩‍👧 Aile takımı**: aynı cihazdaki profiller kendiliğinden takım. Ortak haftalık hedef (kişi başı 200 puan); tamamlanınca herkes kendi sandığını açar (300 coin, 1 💎, 2 tuzak). Her kardeşe günde bir hediye (2 tuzak / kalkan / 100 coin; gönderenden eksilmez). Hediyeler `dashpaws_gift_<id>` anahtarında bekler, kardeş oyuna girince alır. Tanıtım modunda yok. Sunucu, hesap, sohbet yok.
+- Dar ekranda üst sol düğmeler yalnız simge (🏪 ⚙️ 👥 🧩).
