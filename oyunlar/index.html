@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Üç Oyun</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="ortak.css">
+<style>html,body{overflow:auto;height:auto}body{min-height:100vh;background:linear-gradient(#1a2148,#33265a) fixed}.w{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 30px}
+h1{font-size:36px}.k{display:flex;gap:14px;align-items:center;text-decoration:none;color:#fff;border-radius:20px;padding:16px;margin-top:14px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.k .e{font-size:54px;line-height:1}.k b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;display:block}.k span{font-size:14px;opacity:.9}.k small{display:block;margin-top:4px;font-size:13px;opacity:.85}
+label{display:flex;gap:10px;align-items:center;margin-top:20px;background:rgba(255,255,255,.1);padding:12px 14px;border-radius:14px;font-size:15px}input{width:22px;height:22px}</style></head><body>
+<div class="w"><h1>Üç Oyun</h1><p style="opacity:.8;margin:4px 0 0">Deneme sürümü · her oyunda 100 bölüm</p>
+<a class="k" href="asansor.html" style="background:linear-gradient(135deg,#3b2f7a,#6a4bb0)"><div class="e">🛗</div><div><b>Asansör Partisi</b><span>Komşuları asansörle taşı, her katta parti başlat</span><small id="p1"></small></div></a>
+<a class="k" href="garson.html" style="background:linear-gradient(135deg,#8a2f3b,#c0563f)"><div class="e">🍽️</div><div><b>Sipariş Var!</b><span>Siparişleri aklında tut, doğru masaya götür</span><small id="p2"></small></div></a>
+<a class="k" href="nehir.html" style="background:linear-gradient(135deg,#1f6f4a,#3f9a5c)"><div class="e">⛵</div><div><b>Nehir Postası</b><span>Bent kapaklarını çevir, kayıkları iskelesine yolla</span><small id="p3"></small></div></a>
+<label><input type="checkbox" id="kc"> Küçük yaş ayarı (6-8 yaş): süre baskısı yok, daha çok yardım</label></div>
+<script src="ortak.js"></script><script>
+[['asansor','p1'],['garson','p2'],['nehir','p3']].forEach(([k,id])=>{const s=OY.load(k,{open:1,stars:{}}),y=Object.values(s.stars).reduce((a,b)=>a+b,0);OY.$(id).textContent='Bölüm '+s.open+' · ⭐ '+y;});
+const kc=OY.$('kc');kc.checked=OY.kucuk;kc.onchange=()=>OY.kucuk=kc.checked;
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{});
+</script></body></html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Asansör Partisi</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="ortak.css">
+<style>
+body{background:linear-gradient(#141b3c,#2a2550 60%,#3b2f5c)}
+#menu{background:linear-gradient(#141b3c,#2a2550 60%,#3b2f5c)}
+#sokak{display:flex;gap:2px;overflow-x:auto;padding:8px 2px;font-size:30px;min-height:54px;align-items:flex-end;border-bottom:4px solid #4a4370}
+#sokak span{filter:drop-shadow(0 0 6px #ffd54a)}
+#sahne{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 10px}
+#bina{width:100%;max-width:440px;border-radius:14px 14px 6px 6px;background:#3d3566;border:4px solid #1c1836;border-bottom-width:10px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#cati{height:18px;background:repeating-linear-gradient(90deg,#7b3f4b 0 16px,#6b3441 16px 32px)}
+.kat{display:flex;position:relative;border-top:3px solid #1c1836;background:#2b2748;transition:background .5s}
+.kat.tam{background:linear-gradient(#ffe9a8,#ffc86b)}
+.kat.tam .oda{animation:none}
+.saft{background:#15122a;border-right:3px solid #1c1836;flex:none;position:relative}
+.oda{flex:1;display:flex;align-items:flex-end;padding:0 6px 4px;gap:2px;position:relative;min-width:0}
+.oda::before{content:'';position:absolute;left:0;top:14%;bottom:0;width:5px;background:#8d6e63;border-radius:0 3px 0 0}
+.no{position:absolute;right:6px;top:3px;font-size:11px;font-weight:700;opacity:.45}
+.kat.tam .no{color:#5a3b00;opacity:.8}
+.yer{flex:1;max-width:64px;display:flex;align-items:flex-end;justify-content:center;aspect-ratio:1/1.05;min-width:0}
+.ks{display:grid;place-items:center;width:92%;aspect-ratio:1;border-radius:32% 32% 26% 26%;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);animation:pop .22s}
+.ks.gz{background:#555a70!important;color:#fff;font-family:'Lilita One',sans-serif}
+.kat.tam .ks{animation:bob .5s infinite}.kat.tam .yer:nth-child(odd) .ks{animation-delay:.25s}
+#kabin{position:absolute;left:3px;border:3px solid #ffd54a;border-radius:8px;background:rgba(255,213,74,.14);display:flex;align-items:flex-end;justify-content:flex-end;gap:1px;padding:0 2px 3px;transition:top .28s cubic-bezier(.4,0,.2,1);z-index:3;box-sizing:border-box}
+#kabin .ks{width:auto;flex:1;max-width:46px}
+#kabin.dolu{border-color:#ff8a65}
+.ipucu{outline:4px solid #7CFFB2;outline-offset:-4px;animation:bob .6s infinite}
+#pil{height:8px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 12px}#pil i{display:block;height:100%;background:#7CFFB2;transition:width .3s}
+#pil[hidden]{display:none}
+</style></head><body>
+<div id="app">
+  <div class="top"><button class="gh" id="geri">←</button><div class="t"><b id="baslik"></b><span id="alt"></span></div><span class="pill" id="sefer"></span><button class="gh" id="ses">🔊</button></div>
+  <div id="pil" hidden><i></i></div>
+  <div id="sahne"><div id="bina"></div></div>
+  <div class="bot"><button class="gh" id="gerial">↶ Geri al</button><button class="gh" id="ipucu">💡 İpucu</button><button class="gh" id="koltuk">➕ Ek koltuk</button><button class="gh" id="bastan">↻</button></div>
+</div>
+<div id="menu"><div class="mh"><a href="./" style="color:#fff;opacity:.7;text-decoration:none">← Oyunlar</a><h1>🛗 Asansör Partisi</h1><p>Komşuları asansörle taşı. Her katta aynı türden dört komşu buluşunca ışıklar yanar, parti başlar!</p>
+  <div class="pill" style="display:inline-block">💡 <span id="para">0</span> ampul · <span id="binaN">0</span> bina</div><div id="sokak"></div><div class="lv" id="lv"></div></div></div>
+<div id="dlg" hidden></div><div id="toast"></div>
+<script src="ortak.js"></script><script src="asansor_kural.js"></script><script src="asansor_bolum.js"></script>
+<script>
+const $=OY.$,TUR=[['🐱','#ffb74d'],['🐧','#4fc3f7'],['🤖','#b0bec5'],['👵','#f48fb1'],['🧑‍🚀','#9575cd'],['👻','#aed581']],BINA=['🏠','🏡','🏢','🏬','🏣','🏤','🏨','🏰'];
+const S=OY.load('asansor',{open:1,stars:{},para:0}),N=ASANSOR_BOLUM.length;if(OY.hepsi)S.open=N;
+let G=null; // {n,lv,s,E,hist,ipN,koltuk,hint}
+function menu(){$('menu').hidden=false;muzik.dur();$('para').textContent=S.para;const done=Object.keys(S.stars).length;$('binaN').textContent=done;
+  $('sokak').innerHTML=Object.keys(S.stars).map(n=>'<span>'+BINA[(n*7)%BINA.length]+'</span>').join('')||'<small style="font-size:14px;opacity:.6">Bitirdiğin binalar sokağına dizilir</small>';
+  OY.grid($('lv'),{count:N,stars:S.stars,open:S.open,pick:basla});}
+function basla(n){const lv=ASANSOR_BOLUM[n-1],s=AK.coz(lv),gizli=n>50;
+  s.fl=s.fl.map(f=>f.map((t,i)=>({t,g:gizli&&i<f.length-1})));
+  G={n,lv,s,E:lv.e,hist:[],ipN:0,koltuk:false,hint:null,z:OY.zor(n)};$('menu').hidden=true;
+  $('baslik').textContent='Bölüm '+n+(G.z===2?' · ÇOK ZOR':G.z===1?' · ZOR':'');$('alt').textContent=n<=2?'Kata dokun: asansör gider. Odaya dokun: komşu biner.':n<=4?'Asansöre dokun: komşu iner.':'Her katta aynı türden 4 komşu topla';
+  $('pil').hidden=!G.z;ciz();muzik.basla();}
+function boy(){const F=G.s.fl.length,h=$('sahne').clientHeight-40;return Math.max(46,Math.min(92,Math.floor(h/F)));}
+function kisi(x,gz){return'<div class="ks'+(gz?' gz':'')+'" style="background:'+TUR[x.t][1]+';font-size:'+G.fs+'px">'+(gz?'?':TUR[x.t][0])+'</div>';}
+function ciz(){const s=G.s,F=s.fl.length,rh=boy(),sw=Math.round(Math.min(46,rh*0.62)*G.E+14);G.fs=Math.round(Math.min(rh*0.5,34));
+  for(const f of s.fl)if(f.length)f[f.length-1].g=false;
+  let h='<div id="cati"></div>',tam=0;
+  for(let f=F-1;f>=0;f--){const fl=s.fl[f],ok=AK.katTamam(fl);if(ok)tam++;
+    h+='<div class="kat'+(ok?' tam':'')+'" data-f="'+f+'" style="height:'+rh+'px"><div class="saft" style="width:'+sw+'px"></div><div class="oda">';
+    for(let i=0;i<s.kap;i++){const x=fl[fl.length-1-i];h+='<div class="yer">'+(x?kisi(x,x.g):'')+'</div>';}
+    h+='<span class="no">'+(f+1)+'</span></div></div>';}
+  h+='<div id="kabin" class="'+(s.el.length>=G.E?'dolu':'')+'" style="width:'+(sw-6)+'px;height:'+(rh-8)+'px;top:'+(18+(F-1-s.pos)*(rh+3)+7)+'px">'+s.el.map(x=>kisi(x)).join('')+'</div>';
+  const B=$('bina'),old=$('kabin'),oldTop=old?old.style.top:null;B.innerHTML=h;
+  if(oldTop){const k=$('kabin'),t=k.style.top;k.style.transition='none';k.style.top=oldTop;k.offsetHeight;k.style.transition='';k.style.top=t;}
+  $('sefer').textContent='🛗 '+s.trips+' / '+G.lv.p;$('gerial').disabled=!G.hist.length;$('koltuk').disabled=G.koltuk;
+  if(G.z){const lim=G.lv.p*2;$('pil').firstChild.style.width=Math.max(0,100*(1-s.trips/lim))+'%';$('pil').firstChild.style.background=s.trips>lim*0.75?'#ff7043':'#7CFFB2';}
+  if(G.hint){const e=G.hint.a==='git'?B.querySelector('[data-f="'+G.hint.f+'"]'):G.hint.a==='in'?$('kabin'):B.querySelector('[data-f="'+s.pos+'"] .oda');if(e)e.classList.add('ipucu');}
+  muzik.kat=tam;return tam;}
+function kayit(){G.hist.push(JSON.stringify(G.s));if(G.hist.length>300)G.hist.shift();G.hint=null;}
+function hamle(a,f){const s=G.s;
+  if(a==='git'){kayit();AK.git(s,f);OY.sfx.tik();}
+  else if(a==='bin'){if(AK.katTamam(s.fl[s.pos])){OY.toast('Bu katta parti var, kimse ayrılmak istemiyor 🎉');return;}if(!AK.binebilir(s,G.E)){salla();return;}kayit();AK.bin(s);OY.sfx.hop();}
+  else{if(!AK.inebilir(s)){salla();return;}kayit();const once=AK.katTamam(s.fl[s.pos]);AK.in(s);if(!once&&AK.katTamam(s.fl[s.pos]))OY.sfx.ding();else OY.sfx.hop();}
+  ciz();
+  if(AK.bitti(s)){const g=G;return setTimeout(()=>{if(G===g&&$('dlg').hidden)kazan();},700);}
+  if(G.z&&s.trips>G.lv.p*2)setTimeout(()=>OY.dlg({title:'🔋 Pil bitti',lines:['Asansörün pili bu bölümde '+G.lv.p*2+' sefere yetiyor.','Daha az seferle dene!'],btns:[['Tekrar dene',()=>basla(G.n)],['Bölümler',menu]]}),300);}
+function salla(){OY.sfx.yok();const k=$('kabin');k.classList.remove('shake');void k.offsetWidth;k.classList.add('shake');}
+$('bina').addEventListener('pointerdown',e=>{if(!G)return;OY.audio();const k=e.target.closest('.kat'),kb=e.target.closest('#kabin');
+  if(kb){hamle('in');return;}if(!k)return;const f=+k.dataset.f;
+  if(f!==G.s.pos)hamle('git',f);else if(e.target.closest('.saft'))hamle('in');else hamle('bin');});
+function kazan(){const s=G.s,p=G.lv.p;let st=s.trips<=p?3:s.trips<=p*1.5?2:1;if(G.koltuk)st=Math.min(st,2);
+  const ilk=!S.stars[G.n],amp=st*10*(G.z?2:1);S.para+=amp;OY.bitir('asansor',S,G.n,st,N);OY.sfx.kazan();muzik.final();
+  OY.dlg({stars:st,title:st===3?'Harika parti!':st===2?'Güzel parti!':'Parti başladı!',lines:[s.trips+' sefer · hedef '+p,'💡 +'+amp+' ampul'+(ilk?' · sokağına yeni bina eklendi':'')],
+    btns:(G.n<N?[['Sonraki bölüm ▶',()=>basla(G.n+1)]]:[]).concat([['Tekrar oyna',()=>basla(G.n)],['Bölümler',menu]])});}
+/* ipucu: küçük bir demet aramasıyla iyi bir ilk hamle bulur */
+function ipucuBul(){const E=G.E,t0=AK.kopya({fl:G.s.fl.map(f=>f.map(x=>x.t)),el:G.s.el.map(x=>x.t),pos:G.s.pos,trips:0,kap:G.s.kap});
+  const key=s=>s.fl.map(f=>f.join('')).join('|')+'/'+s.el.join('')+'/'+s.pos,
+    hh=s=>{let v=s.el.length*0.6;const own={};for(const f of s.fl){if(!f.length)continue;let r=1;while(r<f.length&&f[r]===f[0])r++;v+=f.length-r;const t=f[0];if(own[t]!==undefined){v+=Math.min(own[t],r);own[t]=Math.max(own[t],r);}else own[t]=r;}return v;};
+  const seen=new Map();let beam=[],best=null;const add=(s,arr,fa)=>{const k=key(s),o=seen.get(k);if(o!==undefined&&o<=s.trips)return;seen.set(k,s.trips);s.fa=fa;arr.push(s);};
+  add(t0,beam,null);let u=AK.kopya(t0);while(AK.inebilir(u)){AK.in(u);add(AK.kopya(u),beam,{a:'in'});}
+  u=AK.kopya(t0);if(!AK.katTamam(u.fl[u.pos]))while(AK.binebilir(u,E)){AK.bin(u);add(AK.kopya(u),beam,{a:'bin'});}
+  for(let d=0;d<70&&beam.length;d++){const next=[];
+    for(const s of beam){if(AK.bitti(s)){if(!best||s.trips<best.trips)best=s;continue;}if(best&&s.trips+1>=best.trips)continue;
+      for(let f=0;f<s.fl.length;f++){if(f===s.pos)continue;const g=AK.kopya(s);AK.git(g,f);const fa=s.fa||{a:'git',f};
+        if(AK.bitti(g)){add(g,next,fa);continue;}
+        let v=AK.kopya(g);while(AK.inebilir(v)){AK.in(v);add(AK.kopya(v),next,fa);}
+        v=AK.kopya(g);if(!AK.katTamam(v.fl[f]))while(AK.binebilir(v,E)){AK.bin(v);add(AK.kopya(v),next,fa);}}}
+    next.sort((a,b)=>(a.trips+1.6*hh(a))-(b.trips+1.6*hh(b)));beam=next.slice(0,120);for(const s of beam)if(AK.bitti(s)&&(!best||s.trips<best.trips))best=s;}
+  return best&&best.fa;}
+$('ipucu').onclick=()=>{if(!G)return;if(G.ipN>=1&&S.para<20){OY.toast('İpucu için 20 ampul gerekiyor');return;}const h=ipucuBul();if(!h){OY.toast('Şu an ipucu bulamadım. Geri almayı dene.');return;}
+  if(G.ipN>=1){S.para-=20;OY.save('asansor',S);}G.ipN++;G.hint=h;ciz();OY.toast(h.a==='git'?'Parlayan kata git':h.a==='in'?'Asansöre dokun: komşu insin':'Odaya dokun: komşu binsin');};
+$('gerial').onclick=()=>{if(!G||!G.hist.length)return;G.s=JSON.parse(G.hist.pop());G.hint=null;OY.sfx.tik();ciz();};
+$('koltuk').onclick=()=>{if(!G||G.koltuk)return;G.koltuk=true;G.E++;OY.toast('Asansöre bir koltuk eklendi (bu bölümde en fazla 2 yıldız)');ciz();};
+$('bastan').onclick=()=>G&&basla(G.n);$('geri').onclick=menu;
+$('ses').onclick=()=>{OY.ses=!OY.ses;$('ses').textContent=OY.ses?'🔊':'🔇';};
+addEventListener('resize',()=>{if(G&&$('menu').hidden)ciz();});
+/* müzik: her tamamlanan kat bir çalgı ekler */
+const muzik={kat:0,on:false,step:0,next:0,tm:null,fin:0,
+  AK:[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]],MEL:[[4,-1,2,-1,4,-1,5,4],[2,-1,4,-1,2,1,0,-1],[0,-1,2,-1,4,-1,2,0],[1,-1,2,-1,4,5,4,-1]],SK:[261.6,293.7,329.6,392,440,523.3,587.3],
+  basla(){this.kat=0;this.fin=0;if(this.on)return;const ac=OY.audio();if(!ac)return;this.on=true;this.step=0;this.next=ac.currentTime+0.1;this.tm=setInterval(()=>this.tik(),90);},
+  dur(){this.on=false;clearInterval(this.tm);},final(){this.fin=32;},
+  tik(){const ac=OY.ac;if(!ac||!this.on)return;const dt=60/108/4;while(this.next<ac.currentTime+0.25){const st=this.step%16,bar=Math.floor(this.step/16)%4,t=this.next,L=this.fin>0?6:this.kat,ch=this.AK[bar];
+      if(OY.ses){
+        if(L>=1){if(st%4===0)this.kick(t);if(st%2===0)OY.tone(7000,0.03,'square',0.012,t);}
+        if(L>=2&&[0,6,8,14].includes(st))OY.tone(ch[0]/2,0.22,'triangle',0.13,t);
+        if(L>=3&&st===0)ch.forEach(f=>OY.tone(f,dt*14,'sine',0.045,t));
+        if(L>=4&&st%2===0){const m=this.MEL[bar][st/2];if(m>=0)OY.tone(this.SK[m]*2,0.2,'triangle',0.07,t);}
+        if(L>=5&&st%2===1)OY.tone(ch[(st>>1)%3]*2,0.1,'sine',0.05,t);
+        if(L>=6&&(st===4||st===12)){OY.tone(1800,0.05,'square',0.03,t);OY.tone(900,0.08,'square',0.03,t);}}
+      if(this.fin>0&&--this.fin===0&&!$('menu').hidden)this.dur();
+      this.step++;this.next+=dt;}},
+  kick(t){const ac=OY.ac,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+0.13);g.gain.setValueAtTime(0.22,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.18);}};
+window.__t={get G(){return G;},S,hamle,basla,ipucuBul,menu,muzik};
+menu();
+</script></body></html>
