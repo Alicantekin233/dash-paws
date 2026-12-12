@@ -20,7 +20,15 @@ body,#menu{background:linear-gradient(#5b2333,#8a3b3b 55%,#b0563f)}
 .ye{position:relative;display:inline-block;line-height:1}.ye.x::after{content:'🚫';position:absolute;right:-6px;bottom:-4px;font-size:.5em}
 #toast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom))}
 .masa.sg .bal{left:auto;right:0;transform:none}.masa.sg .bal::after{left:auto;right:28px}.masa.sl .bal{left:0;transform:none}.masa.sl .bal::after{left:34px}
-#garson{position:absolute;font-size:clamp(34px,10vw,48px);line-height:1;transform:translate(-50%,-50%);transition:left .32s ease,top .32s ease;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+#garson{position:absolute;font-size:clamp(34px,10vw,48px);line-height:1;transform:translate(-50%,-50%);z-index:5;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+#garson b{display:inline-block;font-weight:400}#garson.yur b{animation:adim .32s infinite}#garson.kos b{animation-duration:.18s}#garson.sol b{transform:scaleX(-1)}#garson.sol.yur b{animation-name:adimS}
+#garson i{position:absolute;right:-38%;top:28%;font-size:.55em;font-style:normal}#garson.sol i{right:auto;left:-38%}
+@keyframes adim{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(5deg)}}@keyframes adimS{0%,100%{transform:scaleX(-1) translateY(0) rotate(-5deg)}50%{transform:scaleX(-1) translateY(-5px) rotate(5deg)}}
+.masa .md{position:absolute;left:50%;top:-6%;margin-left:14%;font-size:20px;line-height:1}.masa.k1 .yuz{animation:bob 1s infinite}.masa.k2 .yuz{animation:shake .35s infinite}
+.masa .cz{position:absolute;left:2%;top:58%;font-size:13px;font-weight:700;color:#fff;background:#e53935;border-radius:9px;padding:0 5px}
+.kizb{position:absolute;left:50%;bottom:92%;transform:translateX(-50%);background:#e53935;color:#fff;border-radius:12px;padding:4px 9px;font-size:13px;font-weight:700;white-space:nowrap;z-index:7;animation:pop .2s}
+.masa.sg .kizb{left:auto;right:0;transform:none}.masa.sl .kizb{left:0;transform:none}
+#kos{position:relative;overflow:hidden}#kos.ac{background:#ffc533;color:#1b1500}#kos u{position:absolute;left:0;bottom:0;height:5px;background:#7CFFB2;text-decoration:none}
 #tepsi{min-height:64px;margin:8px 10px 0;border-radius:16px;background:rgba(0,0,0,.3);display:flex;align-items:center;gap:6px;padding:6px 10px;overflow-x:auto}
 #tepsi .bos{opacity:.7;font-size:14px}
 #tepsi button,.mg button{font-size:30px;padding:0;width:54px;height:54px;flex:none;background:#fff;border-radius:14px;position:relative}
@@ -38,11 +46,11 @@ body,#menu{background:linear-gradient(#5b2333,#8a3b3b 55%,#b0563f)}
   <div class="top"><button class="gh" id="geri">←</button><div class="t"><b id="baslik"></b><span id="alt"></span></div><span class="pill" id="rp"></span><span class="pill" id="puan"></span></div>
   <div id="salon"><div id="mutfakK">🧑‍🍳 Mutfak</div><div id="garson">🤵</div></div>
   <div id="tepsi"></div>
-  <div class="bot"><button class="gh" id="defter">📒 Not defteri</button><button class="gh" id="tekrar">❓ Tekrar sor</button><button class="gh" id="ses">🔊</button></div>
+  <div class="bot"><button class="gh" id="kos">🏃 Koş<u id="enb" style="width:100%"></u></button><button class="gh" id="defter">📒 Defter</button><button class="gh" id="tekrar">❓ Tekrar sor</button><button class="gh" id="ses">🔊</button></div>
 </div>
 <div id="panel" hidden><div class="pc"><h2>🧑‍🍳 Mutfak</h2><p>Aklındaki siparişlere dokun. Tepsideki yemeğe dokunursan geri çıkar.</p><div class="mg" id="mg"></div><div id="ptepsi"></div>
   <div class="pb"><button class="gh" id="sef">😉 Şef (20 🪙)</button><button id="hazir">Hazır ▶</button></div></div></div>
-<div id="menu"><div class="mh"><a href="./" style="color:#fff;opacity:.7;text-decoration:none">← Oyunlar</a><h1>🍽️ Sipariş Var!</h1><p>Masalardan siparişi al, aklında tut, mutfağa söyle ve doğru masaya götür. Yanlış tabak müşteriyi kaçırır!</p>
+<div id="menu"><div class="mh"><a href="./" style="color:#fff;opacity:.7;text-decoration:none">← Oyunlar</a><h1>🍽️ Sipariş Var!</h1><p>Masalardan siparişi al, aklında tut, mutfağa söyle ve doğru masaya götür. Yanlış tabak müşteriyi kaçırır, geç kalırsan sinirlenirler!</p>
   <div class="pill" style="display:inline-block">🪙 <span id="para">0</span> jeton</div><div class="lv" id="lv"></div></div></div>
 <div id="dlg" hidden></div><div id="toast"></div>
 <script src="ortak.js"></script>
@@ -57,7 +65,7 @@ function ayar(n){const k=OY.kucuk,z=OY.zor(n);let masa=n<=5?3:n<=15?3+(n>10?1:0)
 let G=null;
 function menu(){$('menu').hidden=false;$('panel').hidden=true;if(G){clearInterval(G.tm);G=null;}$('para').textContent=S.para;OY.grid($('lv'),{count:N,stars:S.stars,open:S.open,z:'YOĞUN',zz:'BÜYÜK GECE',pick:basla});}
 function basla(n){if(G)clearInterval(G.tm);const a=ayar(n),r=OY.rng(n*31+7),ye=OY.shuf(YEMEK.slice(),r),d=a.ikili?2+(n>60?1:0):0;
-  G={n,a,menu:ye.slice(0,a.menu-d).concat(ICECEK.slice(0,d)),tur:0,rp:3,puan:0,jeton:0,defter:true,pardon:true,pardonK:false,faz:'al',sel:-1,tepsi:[],masa:[],gx:50,gy:22,kusur:false,turP:0,bekle:false};
+  G={n,a,menu:ye.slice(0,a.menu-d).concat(ICECEK.slice(0,d)),tur:0,rp:3,puan:0,jeton:0,defter:true,pardon:true,pardonK:false,faz:'al',sel:-1,tepsi:[],masa:[],gx:50,gy:22,hx:50,hy:22,is:null,vardi:false,en:1,kos:false,kusur:false,turP:0,bekle:false};
   G.ozelY=a.ozel?G.menu.slice(0,2).map(x=>x+'x'):[];$('menu').hidden=true;$('baslik').textContent=REST[Math.floor((n-1)/20)%REST.length]+' · Vardiya '+n;
   G.tm=setInterval(tik,250);yeniTur();}
 function yeniTur(){const a=G.a,yz=OY.shuf(YUZ.slice(),Math.random).slice(0,a.masa),foods=G.menu.filter(x=>YEMEK.includes(x)),drinks=G.menu.filter(x=>ICECEK.includes(x)),R=Math.random;
@@ -67,29 +75,30 @@ function yeniTur(){const a=G.a,yz=OY.shuf(YUZ.slice(),Math.random).slice(0,a.mas
   if(a.kararsiz){const m=G.masa[Math.floor(R()*a.masa)];let o;do{o=foods[Math.floor(R()*foods.length)];}while(o===m.ord[0]&&foods.length>1);m.ilk=[o].concat(m.ord.slice(1));}
   if(a.ozel&&R()<0.7){const c=G.masa.filter(m=>G.ozelY.includes(m.ord[0]+'x'));if(c.length)c[0].ord[0]+='x';else{const m=G.masa[Math.floor(R()*a.masa)];m.ord[0]=G.ozelY[0];}}
   if(a.acele)G.masa[Math.floor(R()*a.masa)].acele=true;if(a.elestirmen)G.masa[Math.floor(R()*a.masa)].el=true;
-  const sb=45+16*a.masa;for(const m of G.masa){m.need=m.ord.slice();m.sbM=m.acele?sb*0.55:sb;m.sb=m.sbM;}
-  G.gx=50;G.gy=22;ciz();OY.toast('Tur '+G.tur+' / '+a.tur+': masalara dokun, siparişleri al',2400);}
+  const sb=45+16*a.masa;for(const m of G.masa){m.need=m.ord.slice();m.sbM=m.acele?sb*0.55:sb;m.sb=m.sbM;m.ceza=0;m.ev=0;}
+  G.hx=50;G.hy=22;G.is=null;G.vardi=false;ciz();OY.toast('Tur '+G.tur+' / '+a.tur+': masalara dokun, siparişleri al',2400);}
 function ye(id){const x=id.endsWith('x');return'<span class="ye'+(x?' x':'')+'">'+(x?id.slice(0,-1):id)+'</span>';}
 function ciz(){const a=G.a,P=YER[a.masa];let h='<div id="mutfakK" class="'+(G.faz==='al'&&G.masa.every(m=>m.sor||m.son)?'cagir':'')+'">🧑‍🍳 Mutfak</div>';
-  G.masa.forEach((m,i)=>{h+='<div class="masa'+(P[i][0]>62?' sg':P[i][0]<38?' sl':'')+(G.sel===i?' sec':'')+(m.son==='git'?' git':'')+'" data-i="'+i+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%"><div class="yuz">'+(m.son==='git'?'💨':m.yuz)+'</div><div class="m">'+(m.son==='ok'?m.ord.map(ye).join(''):'')+'</div>'+
+  G.masa.forEach((m,i)=>{h+='<div class="masa'+(P[i][0]>62?' sg':P[i][0]<38?' sl':'')+(G.sel===i?' sec':'')+(m.son==='git'?' git':'')+(!m.son&&G.a.sabir?' k'+evre(m):'')+'" data-i="'+i+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%"><div class="yuz">'+(m.son==='git'?'💨':m.yuz)+'</div><div class="m">'+(m.son==='ok'?m.ord.map(ye).join(''):'')+'</div>'+
     (m.son==='ok'?'<span class="rz">😊</span>':m.son==='git'?'':m.sor?'<span class="rz">✓'+(m.need.length<m.ord.length?' ½':'')+'</span>':'<span class="rz">🖐️</span>')+(m.acele&&!m.son?'<span class="rz" style="right:auto;left:2%">⏰</span>':'')+
-    (G.a.sabir&&!m.son?'<div class="sb"><i style="width:'+Math.max(0,100*m.sb/m.sbM)+'%;background:'+(m.sb/m.sbM<0.3?'#e53935':'#66bb6a')+'"></i></div>':'')+(m.bal?'<div class="bal">'+m.bal.map(ye).join('')+'</div>':'')+'</div>';});
-  h+='<div id="garson" style="left:'+G.gx+'%;top:'+G.gy+'%">🤵</div>';const old=$('garson'),ox=old&&old.style.left,oy=old&&old.style.top;$('salon').innerHTML=h;
-  if(ox){const g=$('garson');g.style.transition='none';g.style.left=ox;g.style.top=oy;g.offsetHeight;g.style.transition='';g.style.left=G.gx+'%';g.style.top=G.gy+'%';}
+    (G.a.sabir&&!m.son?'<div class="sb"><i style="width:'+Math.max(0,100*m.sb/m.sbM)+'%;background:'+(m.sb/m.sbM<0.3?'#e53935':'#66bb6a')+'"></i></div>':'')+(G.a.sabir&&!m.son?'<span class="md">'+['🙂','😐','😠'][evre(m)]+'</span>':'')+(m.ceza>=1&&!m.son?'<span class="cz">-'+Math.floor(m.ceza)+'</span>':'')+
+    (m.bal?'<div class="bal">'+m.bal.map(ye).join('')+'</div>':m.kiz?'<div class="kizb">Siparişim nerede?</div>':'')+'</div>';});
+  h+='<div id="garson" style="left:'+G.gx+'%;top:'+G.gy+'%"><b>🤵</b>'+(G.faz==='servis'&&G.tepsi.length?'<i>🍽️</i>':'')+'</div>';$('salon').innerHTML=h;
   $('tepsi').innerHTML=G.faz==='servis'?(G.tepsi.length?G.tepsi.map((d,k)=>'<button data-k="'+k+'">'+ye(d)+'</button>').join(''):'<span class="bos">Tepsi boş. Eksik varsa mutfağa dön.</span>'):'<span class="bos">'+(G.faz==='al'?'Siparişleri aklında tut, sonra mutfağa git':'')+'</span>';
   $('rp').textContent='⭐ '+G.rp.toFixed(1);$('puan').textContent=G.puan+' p';$('alt').textContent='Tur '+G.tur+' / '+a.tur+(G.faz==='servis'?' · masaya dokun, sonra tabağa':' · sipariş al');
-  $('defter').disabled=!G.defter;$('tekrar').disabled=G.sel<0||!!G.masa[G.sel].son;}
-function yuru(i){const p=YER[G.a.masa][i];G.gx=p[0]+(p[0]<50?13:-13);G.gy=p[1]+4;}
+  $('kos').classList.toggle('ac',G.kos);$('defter').disabled=!G.defter;$('tekrar').disabled=G.sel<0||!!G.masa[G.sel].son;}
+function evre(m){const f=m.sb/m.sbM;return f>0.55?0:f>0.3?1:2;}
+function yuru(i,sonra){const p=i<0?[50,22]:YER[G.a.masa][i];G.hx=i<0?50:p[0]+(p[0]<50?13:-13);G.hy=i<0?22:p[1]+4;G.is=sonra||null;G.vardi=false;if(window.__isin){G.gx=G.hx;G.gy=G.hy;vardi();}}
+function vardi(){G.vardi=true;const f=G.is;G.is=null;if(f)f();}
 function goster(m,items,ms){m.bal=items;ciz();clearTimeout(m.bt);m.bt=setTimeout(()=>{m.bal=null;if(G)ciz();},ms);}
-function sor(i){const m=G.masa[i];if(m.son)return;yuru(i);G.sel=i;OY.sfx.tik();
-  if(!m.sor){m.sor=true;if(m.ilk){goster(m,m.ilk,G.a.ms*0.45);clearTimeout(m.bt2);m.bt2=setTimeout(()=>{if(G&&!m.son)goster(m,m.ord,G.a.ms*0.8);},G.a.ms*0.45);}else goster(m,m.ord,G.a.ms);}
-  else ciz();}
-function tekrarSor(){const m=G.masa[G.sel];if(!m||m.son)return;m.yari=true;G.kusur=true;goster(m,m.need,1000);OY.toast('Tekrar sordun: bu masanın puanı yarıya indi');}
+function sor(i){const m=G.masa[i];if(m.son)return;G.sel=i;OY.sfx.tik();ciz();
+  yuru(i,()=>{if(m.son)return;if(!m.sor){m.sor=true;if(m.ilk){goster(m,m.ilk,G.a.ms*0.45);clearTimeout(m.bt2);m.bt2=setTimeout(()=>{if(G&&!m.son)goster(m,m.ord,G.a.ms*0.8);},G.a.ms*0.45);}else goster(m,m.ord,G.a.ms);}else ciz();});}
+function tekrarSor(){const m=G.masa[G.sel];if(!m||m.son)return;if(!G.vardi){OY.toast('Garson henüz masaya varmadı');return;}m.yari=true;G.kusur=true;goster(m,m.need,1000);OY.toast('Tekrar sordun: bu masanın puanı yarıya indi');}
 function rpDeg(m,d){G.rp=Math.max(0,Math.min(5,G.rp+d*(m&&m.el?3:1)));}
-function servis(k){const i=G.sel,m=G.masa[i],d=G.tepsi[k];if(i<0||!m||m.son){OY.toast('Önce bir masaya dokun');return;}
+function servis(k){const i=G.sel,m=G.masa[i],d=G.tepsi[k];if(i<0||!m||m.son){OY.toast('Önce bir masaya dokun');return;}if(!G.vardi){OY.toast('Garson henüz masaya varmadı');return;}
   const j=m.need.indexOf(d);
   if(j>=0){m.need.splice(j,1);G.tepsi.splice(k,1);
-    if(!m.need.length){m.son='ok';const hz=Math.max(0,1-(performance.now()-G.t0)/1000/(40+20*G.a.masa)),p=Math.round((100+50*hz)*(m.yari?0.5:1));G.puan+=p;G.turP+=p;G.jeton+=5+Math.round(10*hz);rpDeg(m,0.1);OY.sfx.iyi();if(m.el)OY.toast('🕵️ Bu müşteri eleştirmendi: puanın 3 kat arttı!');}
+    if(!m.need.length){m.son='ok';const hz=Math.max(0,1-(performance.now()-G.t0)/1000/(40+20*G.a.masa)),p=Math.max(0,Math.round((100+50*hz)*(m.yari?0.5:1)-m.ceza));if(m.ceza>=1)G.kusur=true;G.puan+=p;G.turP+=p;G.jeton+=5+Math.round(10*hz);rpDeg(m,0.1);OY.sfx.iyi();if(m.el)OY.toast('🕵️ Bu müşteri eleştirmendi: puanın 3 kat arttı!');}
     else OY.sfx.hop();}
   else if(G.a.affet&&!m.af){m.af=true;OY.sfx.yok();OY.toast(m.yuz+' “Bu benim değil!” (ilk yanlış affedildi)');}
   else if(G.pardon){G.pardon=false;G.pardonK=true;OY.sfx.yok();OY.toast('Pardon! hakkını kullandın (bu vardiyada en fazla 2 yıldız)');}
@@ -103,11 +112,25 @@ function turSonu(){const art=G.tepsi.length;if(art){G.puan=Math.max(0,G.puan-20*
 function bitir(){clearInterval(G.tm);let st=G.rp>=4.5?3:G.rp>=3.5?2:1;if(G.pardonK)st=Math.min(st,2);S.para+=G.jeton;OY.bitir('garson',S,G.n,st,N);OY.sfx.kazan();
   OY.dlg({stars:st,title:st===3?'Usta garson!':st===2?'İyi vardiya!':'Vardiya bitti',lines:['Restoran puanı ⭐ '+G.rp.toFixed(1)+' · '+G.puan+' puan','🪙 +'+G.jeton+' jeton bahşiş'],
     btns:(G.n<N?[['Sonraki vardiya ▶',()=>basla(G.n+1)]]:[]).concat([['Tekrar oyna',()=>basla(G.n)],['Vardiyalar',menu]])});}
-function tik(){if(!G||!G.a.sabir||G.bekle||!$('panel').hidden||!$('dlg').hidden)return;let deg=false;
-  for(const m of G.masa){if(m.son)continue;m.sb-=0.25;if(m.sb<=0){m.son='git';G.kusur=true;rpDeg(m,-0.2);OY.toast(m.yuz+' beklemekten sıkılıp gitti');OY.sfx.yok();deg=true;}}
-  if(deg)bak();else document.querySelectorAll('.masa').forEach(e=>{const m=G.masa[+e.dataset.i],b=e.querySelector('.sb i');if(b&&m){b.style.width=Math.max(0,100*m.sb/m.sbM)+'%';if(m.sb/m.sbM<0.3)b.style.background='#e53935';}});}
+function tik(){if(!G||!G.a.sabir||G.bekle||!$('panel').hidden||!$('dlg').hidden)return;let deg=false,ciz2=false;
+  for(const m of G.masa){if(m.son)continue;const e0=m.ev;m.sb-=0.25;const e1=evre(m);m.ev=e1;
+    if(m.sb<=0){m.son='git';G.kusur=true;rpDeg(m,-0.2);OY.toast(m.yuz+' 😡 beklemekten sıkılıp gitti');OY.sfx.yok();deg=true;continue;}
+    if(e1!==e0){ciz2=true;if(e1===2){m.kiz=true;m.kizT=3;OY.sfx.yok();}else m.kiz=false;}
+    if(e1===2){m.ceza+=0.75;m.kizT-=0.25;if(m.kizT<=0){m.kiz=!m.kiz;m.kizT=m.kiz?2.5:6;}ciz2=true;}}
+  if(deg)bak();else if(ciz2)ciz();else document.querySelectorAll('.masa').forEach(e=>{const m=G.masa[+e.dataset.i],b=e.querySelector('.sb i');if(b&&m){b.style.width=Math.max(0,100*m.sb/m.sbM)+'%';if(m.sb/m.sbM<0.3)b.style.background='#e53935';}});}
+/* garsonun yürümesi: saniyede yürürken 170, koşarken 330 piksel */
+let sonT=0;function dongu(t){const dt=Math.min(0.05,(t-sonT)/1000||0);sonT=t;requestAnimationFrame(dongu);if(!G)return;const g=$('garson');if(!g)return;
+  const W=$('salon').clientWidth,H=$('salon').clientHeight,dx=(G.hx-G.gx)*W/100,dy=(G.hy-G.gy)*H/100,d=Math.hypot(dx,dy),yur=d>1;
+  if(yur){const kos=G.kos&&G.en>0,v=(kos?330:170)*dt;if(kos){G.en=Math.max(0,G.en-dt*0.3);if(G.en<=0){G.kos=false;$('kos').classList.remove('ac');OY.toast('Garson yoruldu, biraz yürüsün');}}
+    if(v>=d){G.gx=G.hx;G.gy=G.hy;}else{G.gx+=dx/d*v*100/W;G.gy+=dy/d*v*100/H;}g.style.left=G.gx+'%';g.style.top=G.gy+'%';g.classList.toggle('sol',dx<0);
+    if(v>=d)vardi();}
+  else if(!G.vardi)vardi();
+  if(!(yur&&G.kos))G.en=Math.min(1,G.en+dt*0.12);
+  g.classList.toggle('yur',yur);g.classList.toggle('kos',yur&&G.kos);$('enb').style.width=(G.en*100)+'%';$('enb').style.background=G.en<0.3?'#ff7043':'#7CFFB2';}
+requestAnimationFrame(dongu);
 /* mutfak */
-function panelAc(){if(G.faz==='al'&&G.masa.some(m=>!m.sor&&!m.son))OY.toast('Bazı masaların siparişini almadın!');G.gx=50;G.gy=22;ciz();G.ptepsi=G.tepsi.slice();G.pr=null;panelCiz();$('panel').hidden=false;
+function mutfagaGit(){G.sel=-1;ciz();yuru(-1,panelAc);}
+function panelAc(){if(G.faz==='al'&&G.masa.some(m=>!m.sor&&!m.son))OY.toast('Bazı masaların siparişini almadın!');G.ptepsi=G.tepsi.slice();G.pr=null;panelCiz();$('panel').hidden=false;
   if(G.yerdeg&&G.faz==='al'){G.yerdeg=false;const c=G.masa.map((m,i)=>i).filter(i=>!G.masa[i].son);if(c.length>=2){OY.shuf(c,Math.random);[G.masa[c[0]],G.masa[c[1]]]=[G.masa[c[1]],G.masa[c[0]]];G.yerDegisti=true;}}}
 function panelCiz(){const list=G.menu.concat(G.ozelY);$('mg').innerHTML=list.map(d=>{const c=G.ptepsi.filter(x=>x===d).length;return'<button data-d="'+d+'" class="'+(G.pr===d?'pr':'')+'">'+ye(d)+(c?'<b>'+c+'</b>':'')+'</button>';}).join('');
   $('ptepsi').innerHTML=G.ptepsi.length?G.ptepsi.map((d,k)=>'<span data-k="'+k+'">'+ye(d)+'</span>').join(''):'<small style="font-size:14px;opacity:.6">Tepsi boş</small>';}
@@ -116,12 +139,13 @@ $('ptepsi').onclick=e=>{const s=e.target.closest('[data-k]');if(!s)return;G.ptep
 $('hazir').onclick=()=>{G.tepsi=G.ptepsi;G.faz='servis';G.sel=-1;$('panel').hidden=true;OY.sfx.ding();ciz();if(G.yerDegisti){G.yerDegisti=false;OY.toast('👀 İki müşteri yer değiştirmiş! Yüzlerine dikkat et');}};
 $('sef').onclick=()=>{if(S.para<20){OY.toast('Şefin yardımı için 20 jeton gerekiyor');return;}const need=[].concat(...G.masa.filter(m=>!m.son).map(m=>m.need)),tp=G.ptepsi.slice();const eksik=need.find(d=>{const i=tp.indexOf(d);if(i>=0){tp.splice(i,1);return false;}return true;});
   if(!eksik){OY.toast('Şef: “Tepsin tamam görünüyor!”');return;}S.para-=20;OY.save('garson',S);G.pr=eksik;panelCiz();};
-$('salon').addEventListener('pointerdown',e=>{if(!G||G.bekle)return;OY.audio();if(e.target.closest('#mutfakK'))return panelAc();const t=e.target.closest('.masa');if(!t)return;const i=+t.dataset.i;
+$('salon').addEventListener('pointerdown',e=>{if(!G||G.bekle)return;OY.audio();if(e.target.closest('#mutfakK'))return mutfagaGit();const t=e.target.closest('.masa');if(!t)return;const i=+t.dataset.i;
   if(G.faz==='al')sor(i);else{if(G.masa[i].son)return;G.sel=i;yuru(i);OY.sfx.tik();ciz();}});
+$('kos').onclick=()=>{if(!G)return;if(!G.kos&&G.en<0.3){OY.toast('Garson dinleniyor, enerji dolsun');return;}G.kos=!G.kos;$('kos').classList.toggle('ac',G.kos);};
 $('tepsi').onclick=e=>{const b=e.target.closest('button');if(b&&G&&!G.bekle)servis(+b.dataset.k);};
 $('defter').onclick=()=>{if(!G||!G.defter)return;G.defter=false;G.kusur=true;for(const m of G.masa)if(!m.son)goster(m,m.need,2000);};
 $('tekrar').onclick=()=>G&&G.sel>=0&&tekrarSor();
 $('geri').onclick=menu;$('ses').onclick=()=>{OY.ses=!OY.ses;$('ses').textContent=OY.ses?'🔊':'🔇';};
-window.__t={get G(){return G;},S,basla,sor,servis,panelAc,menu,ayar};
+window.__t={get G(){return G;},S,basla,sor,servis,panelAc,mutfagaGit,menu,ayar,tik,evre};
 menu();
 </script></body></html>
