@@ -90,6 +90,47 @@ body,#menu{background:linear-gradient(#5b2333,#8a3b3b 55%,#b0563f)}
 .mg button b{position:absolute;right:-6px;top:-6px;background:#e53935;color:#fff;border-radius:10px;font-size:12px;min-width:20px;padding:1px 4px;font-family:'Fredoka',sans-serif}
 #ptepsi{min-height:54px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:10px 0;padding:6px;border-radius:12px;background:#cfd8dc;font-size:28px}
 .pb{display:flex;gap:8px;position:sticky;bottom:-16px;background:#eceff1;padding:8px 0 16px;margin-bottom:-16px}.pb button{flex:1}.pb .gh{color:#1c2a30;border-color:#90a4ae;background:#fff}
+
+#mutO{color:#4a2a10;position:fixed;inset:0;z-index:60;background:linear-gradient(#fff6e6,#ffe2c2);display:flex;flex-direction:column;align-items:center;padding:10px 12px 16px;gap:8px;overflow:auto}
+#mutO[hidden]{display:none}
+.mtop{width:100%;display:flex;align-items:center;gap:8px}.mtop b{font-size:18px}.mtop span{flex:1;color:#a0522d;font-weight:700}
+.msef{display:flex;align-items:center;gap:8px;width:100%;max-width:420px}.msef .ms{width:66px;flex:none}
+.msef .mb{flex:1;background:#fff;border-radius:14px;padding:8px 10px;font-size:15px;box-shadow:0 2px 6px #0002;position:relative;min-height:44px}
+.mtez{width:260px;height:240px;background:#fff;border-radius:50%/40%;box-shadow:inset 0 -8px 0 #eee,0 4px 10px #0002;display:flex;align-items:center;justify-content:center;position:relative}
+.murun{position:relative;width:230px;height:220px}
+.murun.sayac::after{content:"";position:absolute;left:10%;right:10%;bottom:-14px;height:6px;border-radius:3px;background:#ff7043;transform-origin:left;animation:mSay var(--sure) linear forwards}
+@keyframes mSay{to{transform:scaleX(0)}}
+.murun.hazir{animation:mHaz .6s ease 2}@keyframes mHaz{50%{transform:scale(1.08)}}
+.murun i{position:absolute;font-style:normal;transition:all .25s}
+.mkat i{animation:mDus .3s ease}@keyframes mDus{from{transform:translate(-50%,-30px);opacity:0}}
+.myg-p{left:50%;transform:translateX(-50%);font-size:46px;line-height:1}.myg-p.ust{transform:translateX(-50%) scaleY(-1)}
+.mkulah{left:50%;bottom:0;transform:translateX(-50%);font-size:0}.mkulah2{left:50%;bottom:0;transform:translateX(-50%);width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:80px solid #e0a35b}
+.mtop-p{left:50%;width:64px;height:52px;border-radius:50%;transform:translateX(-50%);box-shadow:inset -6px -6px 0 #0001,0 2px 0 #0002}
+.mbd{left:50%;bottom:20px;width:110px;height:170px;transform:translateX(-50%);border:5px solid #9ad;border-top:none;border-radius:0 0 26px 26px;background:#eef8ff}
+.mkat{position:absolute;inset:0}
+.st-bardak .mkat{left:50%;bottom:25px;top:auto;width:100px;height:160px;transform:translateX(-50%);border-radius:0 0 22px 22px;overflow:hidden}
+.mbd-p{left:0;right:0;opacity:.92}
+.mps-t{left:50%;bottom:6px;width:200px;height:16px;transform:translateX(-50%);background:#ddd;border-radius:50%}
+.mps-p{left:50%;width:150px;transform:translateX(-50%);border-radius:10px;box-shadow:inset 0 -5px 0 #0002}
+.mps-s{left:50%;transform:translateX(-50%);font-size:40px}
+.mpz{left:50%;top:50%;width:190px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#ffcf6b 62%,#d99a3c 64%)}
+.mpz-c{left:50%;top:50%;width:2px;height:95px;background:#c98a33;transform-origin:top center;margin-left:-1px}
+.mpz-p{font-size:32px;transform:translate(-50%,-50%)}
+.mpz-ok{transform:translate(-50%,-50%);font-size:24px;color:#fff;background:#ff7043;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;animation:mNab 1s infinite}
+@keyframes mNab{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.msr-t{left:0;right:0;top:50%;height:60px;margin-top:-30px;background:#2b2b2b;border-radius:14px}
+.msr{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;gap:2px;flex-wrap:wrap}
+.msr .msr-p{position:static;font-size:30px;animation:mDus2 .3s}@keyframes mDus2{from{transform:translateY(-20px);opacity:0}}
+.mcan{font-size:22px;display:flex;gap:4px;align-items:center}.mcan .bos{opacity:.2}.msay{margin-left:10px;font-size:16px;font-weight:700;color:#a0522d}
+.msec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:380px}
+.msb{background:#fff;border:3px solid #f3c58f;border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
+.msb span{font-size:32px;line-height:1}.msb small{font-size:12px;color:#7a4a20}.msb .mrn{width:34px;height:34px;border-radius:50%;display:block;border:2px solid #0002}
+.msb:active{transform:scale(.94)}.msb.kil{opacity:.45;pointer-events:none}
+.msb.sal{animation:mSal .4s;border-color:#e53935}@keyframes mSal{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.malt{margin-top:2px}
+.mtez:has(.st-yigin),.mtez:has(.st-top){height:300px;border-radius:40%/30%}.st-yigin,.st-top{height:290px!important}.st-yigin .myg-p{font-size:34px}
+.msr.kucuk .msr-p{font-size:24px}
+#mutO .gh{background:#fff;color:#a0522d;border:2px solid #f3c58f;border-radius:12px;padding:6px 12px;font:inherit;font-weight:700}
 </style></head><body>
 <div id="app">
   <div class="top"><button class="gh" id="geri">←</button><div class="t"><b id="baslik"></b><span id="alt"></span></div><span class="pill" id="rp"></span><span class="pill" id="puan"></span><span id="seriB"></span></div>
@@ -108,7 +149,7 @@ body,#menu{background:linear-gradient(#5b2333,#8a3b3b 55%,#b0563f)}
   <div id="rOn"><div class="om" style="left:28%;top:56%"><div class="m"></div></div><div class="om" style="left:72%;top:56%"><div class="m"></div></div></div>
   <div id="rSecK"><div class="dr"><b>Restoranın adı (tabelada yazar)</b><div><input id="rAd" maxlength="14" placeholder="Adını yaz" autocomplete="off"></div></div><div id="rSec"></div></div></div>
 <div id="dlg" hidden></div><div id="toast"></div>
-<script src="ortak.js"></script><script src="hayvan.js"></script><script src="garson_ek.js"></script>
+<script src="ortak.js"></script><script src="hayvan.js"></script><script src="garson_ek.js"></script><script src="garson_mutfak.js"></script>
 <script>
 const $=OY.$,N=100,S=OY.load('garson',{open:1,stars:{},para:0,gar:{},sahip:{}});if(OY.hepsi)S.open=N;
 const MENULER=[['🍕','🍝','🥗','🧀','🥖','🍅','🌽','🍄','🥩','🍤','🧄','🍆','🥦','🌶️','🥓','🍗','🥚','🥕'],['🍔','🍟','🌭','🥓','🍗','🌮','🥪','🧅','🥒','🌽','🍳','🥔','🌯','🥙','🍖','🧆','🥨','🥗'],
@@ -190,10 +231,10 @@ function bak(){ciz();if(G.rp<2){G.bekle=true;clearInterval(G.tm);return setTimeo
 function turSonu(){const art=G.tepsi.length;if(art){G.puan=Math.max(0,G.puan-20*art);G.kusur=true;}
   const temiz=!G.kusur&&G.masa.every(m=>m.son==='ok');karneKaydet(G.masa.reduce((t,m)=>t+m.ord.length,0),temiz);if(temiz){G.puan+=G.turP;rpDeg(null,0.2);OY.sfx.kazan();garsonRuh(3,1500);}G.bekle=false;
   if(G.tur>=G.a.tur)return bitir();OY.toast(temiz?'✨ Hatasız tur! Puan 2 katı':art?art+' tabak arttı (-'+20*art+' puan)':'Tur bitti',1800);setTimeout(()=>G&&yeniTur(),1500);ciz();}
-function bitir(){clearInterval(G.tm);$('salon').classList.remove('karanlik');let st=G.rp>=4.5?3:G.rp>=3.5?2:1;if(G.pardonK)st=Math.min(st,2);S.para+=G.jeton;OY.sfx.kazan();
-  if(G.gunluk){const ilk=gunBitir(st);return OY.dlg({stars:st,title:'Günün vardiyası tamam!',lines:['Restoran puanı ⭐ '+G.rp.toFixed(1)+' · 🪙 +'+G.jeton+' bahşiş',ilk?'📅 +30 jeton · '+(S.gunSeri|0)+' gün üst üste':'Yarın yeni bir vardiya gelecek'],btns:[['Vardiyalar',menu]]});}
+function bitir(){clearInterval(G.tm);$('salon').classList.remove('karanlik');if(!G.bonusB){G.bonusB=1;const g0=G;return setTimeout(()=>{if(G!==g0)return;mutfakBonus(G.n,Math.max(0,REST.indexOf(G.rest)),r=>{if(G!==g0)return;G.bonus=r;bitir();});},600);}const BL=G.bonus&&!G.bonus.atla?'👨‍🍳 Mutfak bonusu '+(G.bonus.p?'⭐'.repeat(G.bonus.p):'(denedin)')+' · 🪙 +'+G.bonus.odul:'';let st=G.rp>=4.5?3:G.rp>=3.5?2:1;if(G.pardonK)st=Math.min(st,2);S.para+=G.jeton;OY.sfx.kazan();
+  if(G.gunluk){const ilk=gunBitir(st);return OY.dlg({stars:st,title:'Günün vardiyası tamam!',lines:['Restoran puanı ⭐ '+G.rp.toFixed(1)+' · 🪙 +'+G.jeton+' bahşiş',ilk?'📅 +30 jeton · '+(S.gunSeri|0)+' gün üst üste':'Yarın yeni bir vardiya gelecek',BL].filter(Boolean),btns:[['Vardiyalar',menu]]});}
   OY.bitir('garson',S,G.n,st,N);
-  OY.dlg({stars:st,title:'Vardiya '+G.n+' tamam!',lines:[(G.enSeri>=5?'🔥 En uzun seri: '+G.enSeri+' · ':'')+(st===3?'Usta garson! Hatasız bir vardiya.':st===2?'İyi vardiya!':'Vardiya bitti. Daha yüksek restoran puanı için tekrar deneyebilirsin.'),'Restoran puanı ⭐ '+G.rp.toFixed(1)+' · '+G.puan+' puan','🪙 +'+G.jeton+' jeton bahşiş'],
+  OY.dlg({stars:st,title:'Vardiya '+G.n+' tamam!',lines:[(G.enSeri>=5?'🔥 En uzun seri: '+G.enSeri+' · ':'')+(st===3?'Usta garson! Hatasız bir vardiya.':st===2?'İyi vardiya!':'Vardiya bitti. Daha yüksek restoran puanı için tekrar deneyebilirsin.'),'Restoran puanı ⭐ '+G.rp.toFixed(1)+' · '+G.puan+' puan','🪙 +'+G.jeton+' jeton bahşiş',BL].filter(Boolean),
     btns:(G.n<N?[['Sıradaki: Vardiya '+(G.n+1)+' ▶',()=>basla(G.n+1)]]:[]).concat([['Tekrar oyna',()=>basla(G.n)],['Vardiyalar',menu]])});}
 function tik(){if(!G||!G.a.sabir||G.bekle||!$('panel').hidden||!$('dlg').hidden)return;let deg=false;
   G.masa.forEach((m,i)=>{if(m.son)return;const e0=m.ev;m.sb-=0.25;const e1=evre(m);m.ev=e1;let yeni=false;

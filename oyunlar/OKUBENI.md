@@ -21,3 +21,10 @@ Dash & Paws'tan ayrı üç küçük oyun. Kurgu belgesi: "Üç yeni oyun: kurgu"
 - Büyük gecenin son turunda patron masası: aslan 5-6 yemek ister, bahşiş 3 kat.
 - Restoranım: ad, zemin, masa örtüsü, duvar, süs, tabela. Evcil hayvan Garsonum dolabında.
 - Günün vardiyası (tarihe göre tohumlu, +30 jeton, gün serisi) ve hafıza karnesi (hatasız turda aynı anda akılda tutulan en çok kalem).
+
+## Mutfak bonusu (garson_mutfak.js)
+Her kazanılan vardiyanın sonunda bir kez açılır. Şef Biber restoranın ürününü gösterir, sonra saklar; çocuk malzemeleri aynı sırayla dizer.
+- Pizzacı: dilim dilim, saat yönünde malzeme · Hamburgerci: alttan üste katlar · Dondurmacı: külaha top sırası
+- Suşi: soldan sağa tabak dizisi · Pastane: kat renkleri + üst süs · Uzay Kafesi: bardağa renk katları
+- Uzunluk 3'ten 7'ye çıkar (küçük yaşta hep 3, gösterim süresi daha uzun). 3 kaşık hata hakkı, bir kez "Bir daha göster".
+- Ödül: hatasız 30, 1 hata 18, 2 hata 10, bitiremezse 3 jeton. "Atla" ile geçilebilir.
