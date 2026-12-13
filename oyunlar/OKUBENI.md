@@ -34,3 +34,10 @@ Hazırlanan ürün ekrandaki hayvana gider, hayvan tepki verir. 3 kaşık hata h
 Ödül: hatasız 30, 1 hata 18, 2 hata 10, bitiremezse 3 jeton. 1 hata veya daha iyi sonuç Serbest mutfakta o restorana yeni malzeme açar.
 
 Serbest mutfak (vardiya listesinde düğme): puansız; açılmış restoranlarda istediği malzemelerle ürün yapıp seçtiği hayvana verir. Hayvanlar ürüne göre tepki verir (en sevdiği malzeme, ananaslı pizza, köftesiz burger, dev boy, hep aynı malzeme…).
+
+## Elmas, çanta, büyütme, mağaza (garson_magaza.js)
+- 🪙 jeton oynayarak kazanılır. 💎 elmas: ilk 3 yıldız +1, her 5. vardiyanın ilk bitişi +2, günün vardiyası +1 (İkinci kat ile +2), kusursuz mutfak bonusunda %30 ihtimalle +1. Başlangıçta 3 elmas.
+- 🎒 Çanta (oyun içi): 🔔 Hatırlatma zili, 🍵 Sabır çayı, 🐕 Yardımcı köpek, 👨‍🍳 Şefin ipucu (mutfakta), ❤️ Devam et (restoran kapanınca, vardiya başına bir kez). Başlangıç hediyesi: 2-2-1-2-1.
+- 🏗️ Restoranını büyüt (Restoranım ekranı): Küçük büfe → Yeni tezgâh (+%10 bahşiş) → Bekleme bankı (+%15 sabır) → Büyük mutfak (+%10 hız) → Teras (+%15 bahşiş) → İkinci kat (günün vardiyası 2 elmas) → Altın tabela (ünlü daha sık, +%25 bahşiş). Jetonla ya da elmasla.
+- 🛒 Mağaza: güçlendiriciler jeton ya da elmasla. Elmas paketleri ebeveyn onayının (yazıyla verilen sayıyı rakamla yazma) arkasında; şimdilik TEST modu, ödeme alınmaz.
+- Yok: can/enerji beklemesi, şans kutusu, parayla bölüm atlama.

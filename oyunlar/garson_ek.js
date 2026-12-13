@@ -39,7 +39,7 @@ function albumAc(){toastKapat();$('albumO').hidden=false;const A=alb(),ids=Objec
 const OLAY={dg:{e:'🎂',ad:'Doğum günü!',d:'Bir masada doğum günü var. Pastayı unutma!'},karanlik:{e:'🕯️',ad:'Elektrik kesildi!',d:'Yüzler karanlıkta. Siparişin hangi masada olduğunu aklında tut.'},
   kedi:{e:'🐈',ad:'Yavru kedi!',d:'Bir yavru kedi masaya çıktı. Önce ona dokun, sonra servis yap.'},unlu:{e:'⭐',ad:'Ünlü misafir!',d:'Film yıldızı Pars Abla geldi. Hatasız servis yaparsan imzalı fotoğraf!'}};
 function olaySec(){const n=G.n,R=Math.random;if(G.gunluk&&G.tur===1)return R()<0.5?'dg':'kedi';if(G.olayVar||n<3)return null;if(n===3&&G.tur===2)return'dg';
-  const c=['dg'];if(n>=5)c.push('kedi');if(n>=8&&!OY.kucuk)c.push('karanlik');if(n>=12)c.push('unlu');return R()<(G.tur===1?0.18:0.3)?c[Math.floor(R()*c.length)]:null;}
+  const c=['dg'];if(n>=5)c.push('kedi');if(n>=8&&!OY.kucuk)c.push('karanlik');if(n>=12){c.push('unlu');if(buyuK().unlu)c.push('unlu');}return R()<(G.tur===1?0.18:0.3)?c[Math.floor(R()*c.length)]:null;}
 function olayKur(){const t=olaySec();G.olay=t;$('salon').classList.remove('karanlik');if(!t)return;G.olayVar=true;const R=Math.random,i=Math.floor(R()*G.masa.length),m=G.masa[i];
   if(t==='dg'){m.dg=true;m.ord.push('🎂');m.need.push('🎂');}
   if(t==='kedi'){m.kedi=true;}
@@ -78,7 +78,7 @@ function restUygula(el){const r=rest(),sal=el||$('salon');sal.style.background=R
   if(b)[[4,48],[96,48],[4,96],[96,96]].forEach(([x,y])=>{const e=document.createElement('span');e.className='bitki';e.textContent=b;e.style.left=x+'%';e.style.top=y+'%';sal.appendChild(e);});
   let tb=sal.querySelector('.tabela');const t=RS.tabela[r.tabela][1];if(!t){if(tb)tb.remove();return;}if(!tb){tb=document.createElement('div');sal.appendChild(tb);}tb.className='tabela '+t;tb.textContent=restAd();}
 function restAd(){const r=rest(),tur=(G&&G.rest)||'Pizzacı';return(r.ad?r.ad+'’in ':'Benim ')+tur;}
-function restAc(){toastKapat();$('rDolap').hidden=false;restCiz();}
+function restAc(){toastKapat();$('rDolap').hidden=false;restCiz();buyuCiz();}
 function restCiz(){const r=rest();$('rPara').textContent=S.para;const on=$('rOn');restUygula(on);$('rAd').value=r.ad||'';let h='';
   for(const k of['zemin','masa','duvar','bitki','tabela']){h+='<div class="dr"><b>'+{zemin:'Zemin',masa:'Masa örtüsü',duvar:'Duvar',bitki:'Süs',tabela:'Tabela'}[k]+'</b><div>';
     RS[k].forEach(([ad,v,f],i)=>{const al=!f||S.sahip['r:'+k+':'+i];h+='<button class="'+(r[k]===i?'s':'')+'" data-rk="'+k+'" data-ri="'+i+'">'+(k==='bitki'&&v?v+' ':'')+ad+(al?'':'<small>🪙'+f+'</small>')+'</button>';});h+='</div></div>';}
@@ -99,7 +99,7 @@ function gunKart(){const g=gunDurum(),b=bugun(),bit=g[b];const dun=new Date(Date
   const seri=bit?(S.gunSeri|0):(g[dk]?(S.gunSeri|0):0);
   return'<div class="gunK'+(bit?' bitti':'')+'"><div><b>📅 Günün vardiyası</b><span>'+(bit?'Bugünkü vardiyayı bitirdin '+'⭐'.repeat(bit)+' · yarın yenisi gelir':'Herkese aynı vardiya · +30 jeton ve günün çıkartması')+'</span>'+(seri?'<span>🔥 '+seri+' gün üst üste</span>':'')+'</div><button id="gunB"'+(bit?' class="gh"':'')+'>'+(bit?'Tekrar':'Oyna ▶')+'</button></div>';}
 function gunBasla(){const r=OY.rng(gunNo()*7919);let n=Math.max(6,Math.min(70,(OY.hepsi?20:S.open|0)+Math.floor(r()*6)));if(n%5===0)n--;G=null;basla(n,{gunluk:true,ri:Math.floor(r()*6)});}
-function gunBitir(st){const g=gunDurum(),b=bugun(),ilk=!g[b];g[b]=Math.max(g[b]|0,st);if(ilk){const dun=new Date(Date.now()-864e5),dk=dun.getFullYear()+'-'+(dun.getMonth()+1)+'-'+dun.getDate();S.gunSeri=g[dk]?(S.gunSeri|0)+1:1;S.para+=30;}OY.save('garson',S);return ilk;}
+function gunBitir(st){const g=gunDurum(),b=bugun(),ilk=!g[b];g[b]=Math.max(g[b]|0,st);if(ilk){const dun=new Date(Date.now()-864e5),dk=dun.getFullYear()+'-'+(dun.getMonth()+1)+'-'+dun.getDate();S.gunSeri=g[dk]?(S.gunSeri|0)+1:1;S.para+=30;elmasKazan(buyuK().gun?2:1);}OY.save('garson',S);return ilk;}
 
 /* ── 10. hafıza karnesi (ebeveyn için) ── */
 function karneKaydet(kalem,temiz){if(!Array.isArray(S.karne))S.karne=[];const b=bugun();let k=S.karne.find(x=>x.d===b);if(!k){k={d:b,t:gunNo(),en:0,tur:0,temiz:0};S.karne.push(k);if(S.karne.length>90)S.karne.shift();}
@@ -113,11 +113,11 @@ function karneAc(){toastKapat();$('karneO').hidden=false;const K=Array.isArray(S
 
 /* ── kurulum: düğmeler ve ekranlar ── */
 function ekKur(){const ust=$('lv').parentNode,gk=document.createElement('div');gk.id='gunYer';ust.insertBefore(gk,$('lv'));
-  const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<button id="albumB" class="gh">📖 Albüm</button><button id="restB" class="gh">🏠 Restoranım</button><button id="karneB" class="gh">📊 Karne</button><button id="serB" class="gh">🧑‍🍳 Serbest mutfak</button>';ust.insertBefore(bar,gk);
-  $('albumB').onclick=()=>{OY.audio();albumAc();};$('restB').onclick=()=>{OY.audio();restAc();};$('karneB').onclick=()=>karneAc();$('serB').onclick=()=>{OY.audio();serbestAc(0);};
+  const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<button id="albumB" class="gh">📖 Albüm</button><button id="restB" class="gh">🏠 Restoranım</button><button id="karneB" class="gh">📊 Karne</button><button id="serB" class="gh">🧑‍🍳 Serbest mutfak</button><button id="magB" class="gh">🛒 Mağaza</button>';ust.insertBefore(bar,gk);
+  $('albumB').onclick=()=>{OY.audio();albumAc();};$('restB').onclick=()=>{OY.audio();restAc();};$('karneB').onclick=()=>karneAc();$('serB').onclick=()=>{OY.audio();serbestAc(0);};$('magB').onclick=()=>{OY.audio();magazaAc('guc');};$('cantaB').onclick=()=>{OY.audio();cantaAc();};
   $('albumX').onclick=()=>$('albumO').hidden=true;$('karneX').onclick=()=>$('karneO').hidden=true;$('rGeri').onclick=()=>{$('rDolap').hidden=true;menuGuncel();restUygula();};
   $('rSec').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.rk,i=+b.dataset.ri,f=RS[k][i][2],key='r:'+k+':'+i;
     if(f&&!S.sahip[key]){if(S.para<f){OY.toast('Bunun için '+f+' jeton gerekiyor');OY.sfx.yok();return;}S.para-=f;S.sahip[key]=1;OY.sfx.iyi();}else OY.sfx.tik();rest()[k]=i;OY.save('garson',S);restCiz();};
   $('rAd').addEventListener('input',e=>{rest().ad=e.target.value.replace(/[<>]/g,'').slice(0,14);OY.save('garson',S);restUygula($('rOn'));});
   restUygula();}
-function menuGuncel(){toastKapat();const g=$('gunYer');if(g){g.innerHTML=gunKart();$('gunB').onclick=()=>{OY.audio();gunBasla();};}$('para').textContent=S.para;}
+function menuGuncel(){toastKapat();const g=$('gunYer');if(g){g.innerHTML=gunKart();$('gunB').onclick=()=>{OY.audio();gunBasla();};}$('para').textContent=S.para;elmasGuncel();}

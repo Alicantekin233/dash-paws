@@ -164,7 +164,7 @@ function bitir(){B.durum='bitti';bantDur();const p=B.hata===0&&!B.yardim?3:B.hat
   setTimeout(()=>kapat(p),3000);}
 
 function kapat(p,atla){if(!B)return;clearTimeout(B.tm);bantDur();const odul=atla?0:[3,10,18,30][p],f=B.bitti;
-  if(odul){S.para+=odul;S.mutfak=(S.mutfak|0)+(p===3?1:0);OY.save('garson',S);}
+  if(odul){S.para+=odul;S.mutfak=(S.mutfak|0)+(p===3?1:0);if(p===3&&Math.random()<0.3&&window.elmasKazan)elmasKazan(1);OY.save('garson',S);}
   $('mutO').hidden=true;B=null;f({odul,p,atla});}
 window.__mutfak=()=>B;
 
