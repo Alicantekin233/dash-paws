@@ -22,9 +22,15 @@ Dash & Paws'tan ayrı üç küçük oyun. Kurgu belgesi: "Üç yeni oyun: kurgu"
 - Restoranım: ad, zemin, masa örtüsü, duvar, süs, tabela. Evcil hayvan Garsonum dolabında.
 - Günün vardiyası (tarihe göre tohumlu, +30 jeton, gün serisi) ve hafıza karnesi (hatasız turda aynı anda akılda tutulan en çok kalem).
 
-## Mutfak bonusu (garson_mutfak.js)
-Her kazanılan vardiyanın sonunda bir kez açılır. Şef Biber restoranın ürününü gösterir, sonra saklar; çocuk malzemeleri aynı sırayla dizer.
-- Pizzacı: dilim dilim, saat yönünde malzeme · Hamburgerci: alttan üste katlar · Dondurmacı: külaha top sırası
-- Suşi: soldan sağa tabak dizisi · Pastane: kat renkleri + üst süs · Uzay Kafesi: bardağa renk katları
-- Uzunluk 3'ten 7'ye çıkar (küçük yaşta hep 3, gösterim süresi daha uzun). 3 kaşık hata hakkı, bir kez "Bir daha göster".
-- Ödül: hatasız 30, 1 hata 18, 2 hata 10, bitiremezse 3 jeton. "Atla" ile geçilebilir.
+## Mutfak bonusu ve Serbest mutfak (garson_mutfak.js)
+Her kazanılan vardiyanın sonunda bir kez açılır. Ürün restorana göre değişir (pizza dilimleri, burger katları, dondurma topları, suşi dizisi, pasta katları + süs, renkli içecek).
+Tür vardiyaya göre değişir:
+- 1-10 Ezber: tarifi gör, sakla, aynı sırayla diz.
+- 11-20 Müşteri isteği: tariften sonra bir hayvan "X olmasın / bir de Y / X yerine Y" der; tarif isteğe göre yapılır.
+- 21-35 Farkı bul: tarif gösterilir, sonra bir (28+ iki) şeyi değişmiş hali gelir; değişene dokunulur.
+- 36-50 Bant mutfağı: malzemeler bantta kayar; sıradaki geçerken yakalanır.
+- 51+ Karışık: her bonusta tür rastgele.
+Hazırlanan ürün ekrandaki hayvana gider, hayvan tepki verir. 3 kaşık hata hakkı, bir "Bir daha göster" (küçük yaşta iki).
+Ödül: hatasız 30, 1 hata 18, 2 hata 10, bitiremezse 3 jeton. 1 hata veya daha iyi sonuç Serbest mutfakta o restorana yeni malzeme açar.
+
+Serbest mutfak (vardiya listesinde düğme): puansız; açılmış restoranlarda istediği malzemelerle ürün yapıp seçtiği hayvana verir. Hayvanlar ürüne göre tepki verir (en sevdiği malzeme, ananaslı pizza, köftesiz burger, dev boy, hep aynı malzeme…).

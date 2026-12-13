@@ -113,8 +113,8 @@ function karneAc(){toastKapat();$('karneO').hidden=false;const K=Array.isArray(S
 
 /* ── kurulum: düğmeler ve ekranlar ── */
 function ekKur(){const ust=$('lv').parentNode,gk=document.createElement('div');gk.id='gunYer';ust.insertBefore(gk,$('lv'));
-  const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<button id="albumB" class="gh">📖 Albüm</button><button id="restB" class="gh">🏠 Restoranım</button><button id="karneB" class="gh">📊 Karne</button>';ust.insertBefore(bar,gk);
-  $('albumB').onclick=()=>{OY.audio();albumAc();};$('restB').onclick=()=>{OY.audio();restAc();};$('karneB').onclick=()=>karneAc();
+  const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<button id="albumB" class="gh">📖 Albüm</button><button id="restB" class="gh">🏠 Restoranım</button><button id="karneB" class="gh">📊 Karne</button><button id="serB" class="gh">🧑‍🍳 Serbest mutfak</button>';ust.insertBefore(bar,gk);
+  $('albumB').onclick=()=>{OY.audio();albumAc();};$('restB').onclick=()=>{OY.audio();restAc();};$('karneB').onclick=()=>karneAc();$('serB').onclick=()=>{OY.audio();serbestAc(0);};
   $('albumX').onclick=()=>$('albumO').hidden=true;$('karneX').onclick=()=>$('karneO').hidden=true;$('rGeri').onclick=()=>{$('rDolap').hidden=true;menuGuncel();restUygula();};
   $('rSec').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.rk,i=+b.dataset.ri,f=RS[k][i][2],key='r:'+k+':'+i;
     if(f&&!S.sahip[key]){if(S.para<f){OY.toast('Bunun için '+f+' jeton gerekiyor');OY.sfx.yok();return;}S.para-=f;S.sahip[key]=1;OY.sfx.iyi();}else OY.sfx.tik();rest()[k]=i;OY.save('garson',S);restCiz();};
