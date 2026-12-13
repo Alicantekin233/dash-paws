@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sipariş Var!">
 <title>Sipariş Var!</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="ortak.css">
 <style>
@@ -184,7 +185,7 @@ body,#menu{background:linear-gradient(#5b2333,#8a3b3b 55%,#b0563f)}
 </div>
 <div id="panel" hidden><div class="pc"><h2>Şef Biber’in mutfağı</h2><p>Aklındaki siparişlere dokun. Tepsideki yemeğe dokunursan geri çıkar.</p><div class="mg" id="mg"></div><div id="ptepsi"></div>
   <div class="pb"><button class="gh" id="sef">😉 Şef (20 🪙)</button><button id="hazir">Hazır ▶</button></div></div></div>
-<div id="menu"><div class="mh"><a href="./" style="color:#fff;opacity:.7;text-decoration:none">← Oyunlar</a><h1>🍽️ Sipariş Var!</h1><p>Masalardan siparişi al, aklında tut, mutfağa söyle ve doğru masaya götür. Yanlış tabak müşteriyi kaçırır, geç kalırsan sinirlenirler!</p>
+<div id="menu"><div class="mh"><a href="./" style="color:#fff;opacity:.7;text-decoration:none">← Giriş</a><h1>🍽️ Sipariş Var!</h1><p>Masalardan siparişi al, aklında tut, mutfağa söyle ve doğru masaya götür. Yanlış tabak müşteriyi kaçırır, geç kalırsan sinirlenirler!</p>
   <div class="pill" style="display:inline-block">🪙 <span id="para">0</span> jeton</div> <div class="pill" style="display:inline-block">💎 <span class="elmasS">0</span></div> <button id="dolapB" style="margin-left:8px">👔 Garsonum</button><div class="lv" id="lv"></div></div></div>
 <div id="dolap" hidden><div class="top"><button class="gh" id="dGeri">←</button><div class="t"><b>Garsonum</b><span>Her şeyi değiştirebilirsin</span></div><span class="pill">🪙 <span id="dPara">0</span></span><button class="gh" id="dZar">🎲</button></div><div id="dOn"><div class="gs" id="dG1"></div><div class="gs yur" id="dG2"></div></div><div id="dSec"></div></div>
 <div id="albumO" class="ust" hidden><div class="top"><button class="gh" id="albumX">←</button><div class="t"><b>📖 Müşteri albümü</b><span id="albumBas"></span></div></div><p class="ac">Her yeni müşteriye ilk servisinde çıkartması gelir. Aynı müşteriye 10 kez servis yapınca müdavimin olur: en sevdiği şeyi öğrenirsin, bahşişi iki katına çıkar.</p><div id="albumIc"></div></div>
@@ -321,7 +322,7 @@ $('kos').onclick=()=>{if(!G)return;if(!G.kos&&G.en<0.3){OY.toast('Garson dinleni
 $('tepsi').onclick=e=>{const b=e.target.closest('button');if(b&&G&&!G.bekle)servis(+b.dataset.k);};
 $('defter').onclick=()=>{if(!G||!G.defter)return;G.defter=false;G.kusur=true;for(const m of G.masa)if(!m.son)goster(m,m.need,2000);};
 $('tekrar').onclick=()=>G&&G.sel>=0&&tekrarSor();
-$('geri').onclick=menu;$('ses').onclick=()=>{OY.ses=!OY.ses;$('ses').textContent=OY.ses?'🔊':'🔇';};
+$('geri').onclick=menu;$('ses').onclick=()=>{OY.ses=!OY.ses;$('ses').textContent=OY.ses?'🔊':'🔇';};$('ses').textContent=OY.ses?'🔊':'🔇';
 /* ── dolap: garsonun türü, rengi, yüzü ve kıyafeti ── */
 const KURK=['#a9713f','#d9a066','#f39a3d','#e8742c','#f2c66d','#f1f1f1','#9aa3ad','#3d3d46','#f7a8c0','#9ad0f5','#b79cf0','#8fd694'],TEN=['#f8d9c0','#f0c19a','#d9a066','#b07a4a','#8a5a3c','#5d3b22'],
   BOYA=['#ffffff','#27356b','#e53935','#f08a2b','#f6c61e','#2e7d32','#2aa7a1','#3b7dd8','#7e57c2','#ff5fa2','#3d3d46','#8d6e63'],

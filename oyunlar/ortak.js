@@ -7,7 +7,7 @@ const OY={
   set kucuk(v){try{localStorage.setItem('oyun_kucuk',v?'1':'0');}catch(e){}},
   rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};},
   shuf(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;},
-  ac:null,ses:true,
+  ac:null,get ses(){try{return localStorage.getItem('oyun_ses')!=='0';}catch(e){return true;}},set ses(v){try{localStorage.setItem('oyun_ses',v?'1':'0');}catch(e){}},
   audio(){if(!OY.ac){try{OY.ac=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(OY.ac&&OY.ac.state==='suspended')OY.ac.resume();return OY.ac;},
   tone(f,d,type,vol,when){const ac=OY.audio();if(!ac||!OY.ses)return;const t=(when||ac.currentTime),o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.15,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+0.02);},
   sfx:{tik(){OY.tone(660,0.07,'triangle',0.12);},hop(){OY.tone(440,0.09,'sine',0.14);OY.tone(660,0.09,'sine',0.1,OY.ac&&OY.ac.currentTime+0.06);},

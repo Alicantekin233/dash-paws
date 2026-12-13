@@ -41,3 +41,9 @@ Serbest mutfak (vardiya listesinde düğme): puansız; açılmış restoranlarda
 - 🏗️ Restoranını büyüt (Restoranım ekranı): Küçük büfe → Yeni tezgâh (+%10 bahşiş) → Bekleme bankı (+%15 sabır) → Büyük mutfak (+%10 hız) → Teras (+%15 bahşiş) → İkinci kat (günün vardiyası 2 elmas) → Altın tabela (ünlü daha sık, +%25 bahşiş). Jetonla ya da elmasla.
 - 🛒 Mağaza: güçlendiriciler jeton ya da elmasla. Elmas paketleri ebeveyn onayının (yazıyla verilen sayıyı rakamla yazma) arkasında; şimdilik TEST modu, ödeme alınmaz.
 - Yok: can/enerji beklemesi, şans kutusu, parayla bölüm atlama.
+
+## Giriş ekranı (index.html)
+oyunlar/ artık yalnızca Sipariş Var!'ı açar. Açılış: gece sokağı, restoran yükselir, neon tabela düşer, kapı açılır, Şef Biber el sallar, pencerelerde rastgele hayvanlar, oyuncunun kendi garsonu yürüyerek gelir. "Geç ›" ya da ekrana dokunmak animasyonu atlar. "Oyna" kapıdan içeri yakınlaşıp garson.html'e geçer.
+İlk kez gelene tanıtım, dönen oyuncuya vardiya, yıldız, jeton, elmas ve restoran adı gösterilir. Küçük yaş ve ses ayarı burada; ses ayarı artık kalıcı.
+Ayrı ana ekran uygulaması: oyunlar/manifest.webmanifest + ikon-180/192/512.png ("Sipariş Var!" adıyla).
+Asansör Partisi ve Nehir Postası dosyaları duruyor ama girişte gösterilmiyor (asansor.html, nehir.html doğrudan açılabilir).

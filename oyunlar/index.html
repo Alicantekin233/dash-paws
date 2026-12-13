@@ -1,19 +1,141 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Üç Oyun</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Sipariş Var!</title>
+<meta name="theme-color" content="#2a1640">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sipariş Var!">
 <link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="ortak.css">
-<style>html,body{overflow:auto;height:auto}body{min-height:100vh;background:linear-gradient(#1a2148,#33265a) fixed}.w{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 30px}
-h1{font-size:36px}.k{display:flex;gap:14px;align-items:center;text-decoration:none;color:#fff;border-radius:20px;padding:16px;margin-top:14px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
-.k .e{font-size:54px;line-height:1}.k b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;display:block}.k span{font-size:14px;opacity:.9}.k small{display:block;margin-top:4px;font-size:13px;opacity:.85}
-label{display:flex;gap:10px;align-items:center;margin-top:20px;background:rgba(255,255,255,.1);padding:12px 14px;border-radius:14px;font-size:15px}input{width:22px;height:22px}</style></head><body>
-<div class="w"><h1>Üç Oyun</h1><p style="opacity:.8;margin:4px 0 0">Deneme sürümü · her oyunda 100 bölüm</p>
-<a class="k" href="asansor.html" style="background:linear-gradient(135deg,#3b2f7a,#6a4bb0)"><div class="e">🛗</div><div><b>Asansör Partisi</b><span>Komşuları asansörle taşı, her katta parti başlat</span><small id="p1"></small></div></a>
-<a class="k" href="garson.html" style="background:linear-gradient(135deg,#8a2f3b,#c0563f)"><div class="e">🍽️</div><div><b>Sipariş Var!</b><span>Siparişleri aklında tut, doğru masaya götür</span><small id="p2"></small></div></a>
-<a class="k" href="nehir.html" style="background:linear-gradient(135deg,#1f6f4a,#3f9a5c)"><div class="e">⛵</div><div><b>Nehir Postası</b><span>Bent kapaklarını çevir, kayıkları iskelesine yolla</span><small id="p3"></small></div></a>
-<label><input type="checkbox" id="kc"> Küçük yaş ayarı (6-8 yaş): süre baskısı yok, daha çok yardım</label></div>
-<script src="ortak.js"></script><script>
-[['asansor','p1'],['garson','p2'],['nehir','p3']].forEach(([k,id])=>{const s=OY.load(k,{open:1,stars:{}}),y=Object.values(s.stars).reduce((a,b)=>a+b,0);OY.$(id).textContent='Bölüm '+s.open+' · ⭐ '+y;});
-const kc=OY.$('kc');kc.checked=OY.kucuk;kc.onchange=()=>OY.kucuk=kc.checked;
+<style>
+html,body{height:100%;overflow:hidden;margin:0}
+body{background:linear-gradient(#2a1640 0%,#7a2f55 45%,#f08a4b 78%,#ffc46b 100%);color:#fff;font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#sahne{position:fixed;inset:0;overflow:hidden}
+/* gökyüzü */
+.yildiz{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:pir 2.4s infinite alternate}
+@keyframes pir{to{opacity:.15}}
+.ay{position:absolute;right:9%;top:calc(6% + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;background:#fff3c4;box-shadow:0 0 30px #fff3c488;animation:yuk2 .8s ease-out both}
+.bulut{position:absolute;height:22px;border-radius:20px;background:#ffffff26;animation:kay 40s linear infinite}
+@keyframes kay{from{transform:translateX(-120px)}to{transform:translateX(110vw)}}
+/* sokak */
+.yol{position:absolute;left:0;right:0;bottom:0;height:calc(29% + env(safe-area-inset-bottom));background:linear-gradient(#6b4a3a,#4a3127);box-shadow:inset 0 6px 0 #8a6a52}
+.yol::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,#b08a6a 0 40px,#9a7558 40px 80px)}
+.fener{position:absolute;bottom:calc(28.5% + env(safe-area-inset-bottom));width:8px;height:150px;background:#2b2233;border-radius:4px;animation:yuk2 .7s .2s ease-out both}
+.fener::before{content:"";position:absolute;top:-22px;left:-12px;width:32px;height:28px;border-radius:8px 8px 4px 4px;background:#ffe08a;box-shadow:0 0 40px 16px #ffd36a66}
+/* restoran */
+#rest{position:absolute;left:50%;bottom:calc(29% + env(safe-area-inset-bottom) - 6px);width:min(340px,86vw);transform:translateX(-50%);animation:yuk .9s .15s cubic-bezier(.2,1.3,.4,1) both;transform-origin:50% 75%}
+@keyframes yuk{from{transform:translateX(-50%) translateY(60px);opacity:0}}@keyframes yuk2{from{transform:translateY(40px);opacity:0}}
+.ay,.fener{--x:0}
+.ust{height:38px;background:#7a3b2a;border-radius:10px 10px 0 0;position:relative}
+.tente{height:46px;background:repeating-linear-gradient(90deg,#e53935 0 34px,#fff 34px 68px);border-radius:0 0 18px 18px;position:relative;z-index:3;box-shadow:0 6px 0 #0002;
+  -webkit-mask:radial-gradient(17px at 17px 100%,#0000 98%,#000) 0 0/34px 100%;mask:radial-gradient(17px at 17px 100%,#0000 98%,#000) 0 0/34px 100%}
+.cephe{height:200px;background:linear-gradient(#ffe7c2,#f6cf9a);border:6px solid #7a3b2a;border-top:none;position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px}
+.tabela{position:absolute;left:50%;top:-118px;transform:translateX(-50%);z-index:5;white-space:nowrap;font-family:'Lilita One',sans-serif;font-size:44px;color:#fff;
+  background:#2b1a3a;padding:6px 18px 10px;border-radius:16px;border:4px solid #ffcf5a;box-shadow:0 0 0 4px #2b1a3a,0 0 26px #ffcf5a99;text-shadow:0 0 10px #ff7aa8,0 3px 0 #c2185b;animation:dus 1s .7s cubic-bezier(.3,1.6,.5,1) both}
+.tabela::before,.tabela::after{content:"";position:absolute;top:-30px;width:4px;height:30px;background:#2b1a3a}.tabela::before{left:24px}.tabela::after{right:24px}
+@keyframes dus{from{transform:translateX(-50%) translateY(-260px) rotate(-8deg)}}
+.tabela i{font-style:normal;display:inline-block;animation:neon 3s 2.2s infinite}
+@keyframes neon{0%,92%,100%{opacity:1}94%{opacity:.4}96%{opacity:1}97%{opacity:.5}}
+.pencere{width:86px;height:96px;margin-bottom:58px;background:linear-gradient(#bfe6ff,#8fc9f0);border:6px solid #7a3b2a;border-radius:10px;position:relative;overflow:hidden}
+.pencere::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,#7a3b2a 46% 54%,transparent 54%)}
+.pencere .hv{position:absolute;left:50%;bottom:-70px;width:72px;transform:translateX(-50%);animation:cik .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes cik{to{bottom:-6px}}
+.kapi{width:96px;height:150px;position:relative;margin-bottom:-6px;background:#3a1f15;border-radius:48px 48px 0 0;overflow:hidden;box-shadow:inset 0 0 0 6px #7a3b2a}
+.kapi .ic{position:absolute;inset:6px 6px 0;border-radius:42px 42px 0 0;background:radial-gradient(circle at 50% 70%,#fff2c8,#ffb84d 70%);}
+.kanat{position:absolute;inset:6px 6px 0;border-radius:42px 42px 0 0;background:repeating-linear-gradient(90deg,#a0522d 0 14px,#8b4513 14px 16px);transform-origin:left;animation:ac 1s 1.3s ease-in-out forwards;z-index:2}
+.kanat::after{content:"";position:absolute;right:10px;top:55%;width:10px;height:10px;border-radius:50%;background:#ffcf5a}
+@keyframes ac{to{transform:perspective(300px) rotateY(-75deg)}}
+.sef{position:absolute;left:50%;bottom:-6px;width:96px;transform:translateX(-50%) scale(.6);opacity:0;animation:sefg .6s 1.9s cubic-bezier(.3,1.6,.5,1) forwards;z-index:1}
+@keyframes sefg{to{transform:translateX(-50%) scale(1);opacity:1}}
+.el{position:absolute;right:-6px;top:40%;font-size:28px;transform-origin:20% 90%;opacity:0;animation:goster .1s 2.4s forwards,salla .6s 2.4s 4 ease-in-out}
+@keyframes goster{to{opacity:1}}@keyframes salla{50%{transform:rotate(-25deg)}}
+.saksi{position:absolute;bottom:-8px;font-size:34px}
+/* garson */
+#gar{position:absolute;bottom:calc(25% + env(safe-area-inset-bottom));left:-120px;width:96px;animation:yuru 2.2s 1s ease-out forwards;z-index:6}
+@keyframes yuru{to{left:3%}}
+#gar .tp{position:absolute;top:22%;right:-26px;font-size:30px}
+/* kuşlar/kediler sokakta */
+.sokak{position:absolute;bottom:calc(25% + env(safe-area-inset-bottom));width:66px;z-index:6;opacity:0;animation:gel .7s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes gel{from{opacity:0;transform:translateY(30px)}to{opacity:1}}
+/* alt panel */
+#alt{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10}
+#oyna{font-family:'Lilita One',sans-serif;font-size:30px;color:#fff;background:linear-gradient(#5ccf5c,#2e9e3e);border:0;border-radius:22px;padding:12px 54px;box-shadow:0 6px 0 #1f6e2a,0 10px 24px #0005;opacity:0;transform:scale(.6);transition:transform .2s}
+#oyna.hazir{animation:belir .5s cubic-bezier(.3,1.6,.5,1) forwards,nabiz 1.6s .6s infinite}
+@keyframes belir{to{opacity:1;transform:scale(1)}}@keyframes nabiz{50%{transform:scale(1.06)}}
+#oyna:active{transform:scale(.95)!important}
+.ist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;opacity:0;transition:opacity .5s}.ist.hazir{opacity:1}
+.ist span{background:#0006;border-radius:12px;padding:4px 10px;font-size:14px;font-weight:700}
+.ayar{display:flex;gap:8px;opacity:0;transition:opacity .5s}.ayar.hazir{opacity:1}
+.ayar label,.ayar button{background:#0005;color:#fff;border:0;border-radius:12px;padding:6px 10px;font:inherit;font-size:13px;display:flex;gap:6px;align-items:center}
+.ayar input{width:18px;height:18px}
+#atla{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));background:#0004;color:#fff;border:0;border-radius:12px;padding:6px 12px;font:inherit;font-size:13px;z-index:11}
+.alt-yazi{font-size:15px;font-weight:700;text-shadow:0 2px 4px #0008;opacity:0;transition:opacity .5s;text-align:center}.alt-yazi.hazir{opacity:1}
+/* giriş geçişi */
+#perde{position:fixed;inset:0;background:#fff2c8;opacity:0;pointer-events:none;z-index:50;transition:opacity .45s .35s}
+body.gir #rest{animation:none;transform:translateX(-50%) scale(4.2);transition:transform .8s cubic-bezier(.6,0,.4,1);transform-origin:50% 86%}
+body.gir #perde{opacity:1}
+body.hizli *{animation-delay:0s!important;animation-duration:.01s!important}
+body.hizli .el{animation:goster .01s forwards,salla .6s 4 ease-in-out!important}
+body.hizli #oyna.hazir{animation:belir .01s forwards,nabiz 1.6s infinite!important}
+@media (max-height:700px){.cephe{height:160px}.pencere{width:72px;height:80px;margin-bottom:30px}.kapi{width:84px;height:124px}.sef{width:84px}.tabela{font-size:34px;top:-100px}#oyna{font-size:26px;padding:10px 44px}.ist span{font-size:12px}#gar{width:80px}}
+</style></head><body>
+<div id="sahne">
+  <div class="ay"></div>
+  <div class="bulut" style="top:14%;width:90px;animation-delay:-8s"></div><div class="bulut" style="top:24%;width:60px;animation-delay:-25s;animation-duration:55s"></div>
+  <div class="fener" style="left:5%"></div><div class="fener" style="right:5%"></div>
+  <div id="rest">
+    <div class="ust"><div class="tabela"><i>Sipariş</i> Var!</div></div>
+    <div class="tente"></div>
+    <div class="cephe">
+      <div class="pencere" id="p1"></div>
+      <div class="kapi"><div class="ic"></div><div class="sef" id="sef"></div><div class="kanat"></div></div>
+      <div class="pencere" id="p2"></div>
+      <span class="saksi" style="left:-22px">🪴</span><span class="saksi" style="right:-22px">🪴</span>
+    </div>
+  </div>
+  <div id="gar"></div>
+  <div class="yol"></div>
+</div>
+<button id="atla">Geç ›</button>
+<div id="alt">
+  <div class="alt-yazi" id="yazi"></div>
+  <button id="oyna">▶ Oyna</button>
+  <div class="ist" id="ist"></div>
+  <div class="ayar" id="ayar"><label><input type="checkbox" id="kc"> Küçük yaş (6-8)</label><button id="sesB">🔊 Ses açık</button></div>
+</div>
+<div id="perde"></div>
+<script src="ortak.js"></script><script src="hayvan.js"></script><script>
+const $=id=>document.getElementById(id);
+const S=OY.load('garson',{open:1,stars:{},para:0,gar:{}});
+/* yıldızlar */
+for(let i=0;i<26;i++){const y=document.createElement('i');y.className='yildiz';y.style.left=Math.random()*100+'%';y.style.top=Math.random()*38+'%';y.style.animationDelay=(-Math.random()*2.4)+'s';$('sahne').prepend(y);}
+/* karakterler */
+const kosu=HV.KOSU.filter(k=>HV.M[k]),r=()=>kosu[Math.floor(Math.random()*kosu.length)];
+let a=r(),b=r();while(b===a)b=r();
+$('p1').innerHTML='<div class="hv" style="animation-delay:2.1s">'+HV.musteri(a,3)+'</div>';
+$('p2').innerHTML='<div class="hv" style="animation-delay:2.3s">'+HV.musteri(b,0)+'</div>';
+$('sef').innerHTML=HV.musteri('sef',3)+'<span class="el">👋</span>';
+$('gar').innerHTML=HV.garson(Object.assign({},HV.VARS,S.gar||{}),3,true)+'<span class="tp">🍕</span>';
+let c=r();while(c===a||c===b)c=r();
+const so=document.createElement('div');so.className='sokak';so.style.right='4%';so.style.animationDelay='2.5s';so.innerHTML=HV.musteri(c,0);$('sahne').appendChild(so);
+/* bilgiler */
+const yil=Object.values(S.stars||{}).reduce((x,y)=>x+y,0),ilk=!yil;
+$('yazi').textContent=ilk?'Yeni restoran açılıyor! Müşteriler seni bekliyor.':(S.rest&&S.rest.ad?S.rest.ad+' açık!':'Restoran açık, vardiyan başlıyor!');
+$('ist').innerHTML=ilk?'<span>🐾 30 hayvan müşteri</span><span>🍕 6 restoran</span><span>⭐ 100 vardiya</span>':
+  '<span>Vardiya '+(S.open|0)+'</span><span>⭐ '+yil+'</span><span>🪙 '+(S.para|0)+'</span><span>💎 '+(S.elmas|0)+'</span>';
+const kc=$('kc');kc.checked=OY.kucuk;kc.onchange=()=>OY.kucuk=kc.checked;
+let ses=OY.ses;
+const sesY=()=>$('sesB').textContent=ses?'🔊 Ses açık':'🔇 Ses kapalı';sesY();
+$('sesB').onclick=()=>{ses=!ses;OY.ses=ses;sesY();if(ses){OY.audio();OY.sfx.tik();}};
+/* akış */
+let hazirMi=false;
+function hazir(){if(hazirMi)return;hazirMi=true;$('atla').hidden=true;['oyna','ist','ayar','yazi'].forEach(id=>$(id).classList.add('hazir'));}
+const t=setTimeout(hazir,2600);
+function hizli(){if(hazirMi)return;document.body.classList.add('hizli');clearTimeout(t);hazir();}
+$('atla').onclick=e=>{e.stopPropagation();hizli();};
+$('sahne').addEventListener('pointerdown',hizli);
+$('oyna').onclick=()=>{if(!hazirMi)return;if(ses){OY.audio();OY.sfx.ding();}document.body.classList.add('gir');
+  setTimeout(()=>location.href='garson.html',window.__hizli?50:900);};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script></body></html>
