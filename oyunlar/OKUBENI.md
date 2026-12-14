@@ -52,3 +52,10 @@ Asansör Partisi ve Nehir Postası dosyaları duruyor ama girişte gösterilmiyo
 Her restoranın kendi duvarı: Pizzacı tuğla duvar + kara tahta menü + odun fırını + ampuller; Hamburgerci turkuaz duvar + damalı şerit + neon tabela + müzik kutusu; Dondurmacı pastel çizgiler + dondurma dolabı; Suşi ahşap çıtalar + fenerler + noren perde; Pastane puantiyeli pembe duvar + pasta vitrini + saat; Uzay Kafesi metal paneller + lombozlar.
 Mutfak tezgâhlı bir servis penceresi. Müşteriler sandalyede oturur, önlerinde örtülü masa ve tabak, ellerinde restorana göre çatal-bıçak / kaşık / yemek çubuğu.
 Ruh hâli: bekler → çatalı masaya tıklatır → çatal-bıçakla masaya vurur ("TAK! TAK!", masa sarsılır, ses) → servis sonrası yer.
+
+## "Bir daha!" katmanı (garson_akis.js)
+- ⚡ Hızlı Servis: tek masa, art arda müşteri. Sipariş görünür, saklanır, tabaklar hızlıca masaya konur. Her müşteri biraz daha hızlı ve kalabalık (1→4 tabak, içecek 8'den, tatlı 18'den). 3 can. Rekor kaydı, "Rekora 2 kaldı!", tek dokunuşla "Bir daha". Ödül: servis başına 2 jeton (en çok 80).
+- Yol haritası: vardiya listesi yerine aşağıdan yukarı kıvrılan yol, 6 renkli bölge, her 20 vardiyada restoran binası, garson şu anki vardiyada. Her 10 vardiyada hazine sandığı: 50 jeton + 2 elmas + 1 güçlendirici (belli, şans yok).
+- Vardiya hedefleri (3'ten itibaren): hiç yanlış tabak yok / seri X / 3 yıldız / hiçbir müşteri kızmasın. İlk başarıda +25 jeton, haritada 🎯.
+- Süper güçler (oyunda kazanılır): her 5'li seride 🍽️ Süper tepsi (tepsideki her tabak masasına uçar), her 10'lu seride ⏱️ Zaman saati (10 sn sabır durur).
+- His: seriyle yükselen nota, İYİ / SÜPER / MÜKEMMEL / EFSANE yazıları, yanlışta ekran sarsıntısı, vardiya sonunda yıldızların tek tek dolması, konfeti ve jeton yağmuru.

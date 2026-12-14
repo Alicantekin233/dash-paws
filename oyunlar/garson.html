@@ -237,17 +237,94 @@ body,#menu{background:linear-gradient(#5b2333,#8a3b3b 55%,#b0563f)}
 /* Restoranım önizleme */
 #rOn .om{width:30%;max-width:130px}#rOn .om .m{inset:auto}
 #rOn .duvar{height:34%}
+
+/* ---- his ---- */
+.ovguY{position:fixed;left:50%;top:38%;z-index:90;transform:translate(-50%,-50%);font-family:'Lilita One',sans-serif;font-size:46px;color:#fff;-webkit-text-stroke:3px var(--r);text-shadow:0 5px 0 rgba(0,0,0,.25),0 0 22px var(--r);pointer-events:none;white-space:nowrap;animation:ovgu 1.1s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes ovgu{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}45%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-90%) scale(.9);opacity:0}}
+.konf{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
+.konf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:konf linear forwards}
+.konf b{position:absolute;top:-40px;font-size:26px;animation:konf 1.8s ease-in forwards}
+@keyframes konf{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+.sars2{animation:sars2 .4s}@keyframes sars2{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+#dlg .st .yd{display:inline-block;font-size:44px;filter:grayscale(1) opacity(.35);transform:scale(0);animation:yd .45s cubic-bezier(.3,1.8,.5,1) forwards}
+#dlg .st .yd.dolu{filter:none}
+@keyframes yd{to{transform:scale(1)}}
+#salon.donuk{box-shadow:inset 0 0 0 6px #4fc3f7,inset 0 0 50px #81d4fa!important}
+#salon.donuk::after{content:"⏱️ Zaman durdu!";position:absolute;left:50%;top:21%;transform:translateX(-50%);background:#e1f5fe;color:#01579b;font-weight:800;border-radius:12px;padding:4px 10px;z-index:9;font-size:14px}
+#sgBar{position:fixed;right:10px;bottom:96px;z-index:35;display:flex;flex-direction:column;gap:8px}#sgBar[hidden]{display:none}
+#sgBar button{position:relative;width:70px;border:3px solid #ffd54f;border-radius:16px;background:linear-gradient(#fff8e1,#ffe082);font-size:28px;padding:4px 2px 2px;display:flex;flex-direction:column;align-items:center;box-shadow:0 0 16px #ffd54f;animation:nabz 1s infinite;color:#4a2a10}
+#sgBar button small{font-size:10px;font-weight:800}#sgBar button i{position:absolute;top:-8px;right:-6px;background:#e53935;color:#fff;font-style:normal;font-size:12px;font-weight:800;border-radius:10px;padding:1px 6px}
+@keyframes nabz{50%{transform:scale(1.07)}}
+#hdCip{position:absolute;left:8px;bottom:44px;z-index:6;background:rgba(255,255,255,.92);color:#5b3020;border:2px solid #ffb74d;border-radius:12px;padding:3px 8px;font-size:12px;font-weight:800;max-width:60%}
+#hdCip[hidden]{display:none}
+/* ---- harita ---- */
+#lv.lvH{display:block;margin:14px -14px 0}
+.hrt{position:relative;width:100%;max-width:440px;margin:0 auto;overflow:hidden}
+.bolge{position:absolute;left:0;right:0}
+.bolge.b0{background:linear-gradient(#a5d6a7,#81c784)}.bolge.b1{background:linear-gradient(#ffe082,#ffcc80)}.bolge.b2{background:linear-gradient(#f8bbd0,#e1bee7)}
+.bolge.b3{background:linear-gradient(#b2dfdb,#80cbc4)}.bolge.b4{background:linear-gradient(#ffccbc,#f8bbd0)}.bolge.b5{background:linear-gradient(#283593,#1a237e)}
+.yolS{position:absolute;left:0;top:0;width:100%;height:100%}
+.yolS .y1{fill:none;stroke:#a1785a;stroke-width:30;stroke-linecap:round;stroke-linejoin:round}
+.yolS .y2{fill:none;stroke:#f5e6c8;stroke-width:4;stroke-dasharray:10 12;stroke-linecap:round}
+.sus{position:absolute;font-size:22px;opacity:.9;pointer-events:none}
+.nd{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:4px solid #fff;background:linear-gradient(#ff8a65,#e64a19);color:#fff;font-family:'Lilita One',sans-serif;font-size:20px;box-shadow:0 5px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+.nd.bit{background:linear-gradient(#ffd54f,#ffa000)}
+.nd.z{width:62px;height:62px;margin:-31px 0 0 -31px;background:linear-gradient(#ff7043,#c62828)}.nd.z.bit{background:linear-gradient(#ffb74d,#ef6c00)}
+.nd.zz{width:70px;height:70px;margin:-35px 0 0 -35px;background:linear-gradient(#ab47bc,#6a1b9a);border-color:#ffd54f}
+.nd.kil{background:linear-gradient(#cfd8dc,#90a4ae);color:#eceff1;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.nd.cur{animation:ndN 1.1s infinite;box-shadow:0 0 0 6px rgba(255,255,255,.6),0 5px 0 rgba(0,0,0,.25)}
+@keyframes ndN{50%{transform:scale(1.12)}}
+.nd small{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:13px;color:#ffca28;-webkit-text-stroke:1px #6d4c00;white-space:nowrap;letter-spacing:-1px}.nd small u{text-decoration:none;color:#fff8;-webkit-text-stroke:1px #0004}
+.nd em{position:absolute;top:-18px;font-style:normal;font-size:20px}.nd q{position:absolute;right:-10px;top:-8px;font-size:16px;quotes:none}
+.bina{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.bina span{font-size:46px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2))}.bina b{background:#5b3020;color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.bina.kil{opacity:.7}.bina.kil span{filter:grayscale(1)}
+.snd{position:absolute;z-index:2;width:48px;height:48px;margin-left:-24px;border:0;background:none;font-size:34px;padding:0}
+.snd.hazir{animation:ndN .8s infinite;filter:drop-shadow(0 0 10px #ffd54f)}.snd i{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:800;background:#e53935;color:#fff;border-radius:8px;padding:0 5px}
+.snd.acik{opacity:.6}.snd.patla{animation:patla .5s}@keyframes patla{50%{transform:scale(1.6) rotate(10deg)}}
+.hGar{position:absolute;width:52px;margin-left:-26px;z-index:3;pointer-events:none;animation:ndZ .9s infinite ease-in-out}
+@keyframes ndZ{50%{transform:translateY(-6px)}}
+.hzGir{display:block;width:100%;margin:12px 0 0;border:0;border-radius:18px;padding:12px;font-family:'Lilita One',sans-serif;font-size:24px;color:#fff;background:linear-gradient(135deg,#7c4dff,#e040fb);box-shadow:0 5px 0 #4a148c,0 0 18px #e040fb88;animation:nabz 1.6s infinite}
+.hzGir small{display:block;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;opacity:.9}
+#menu .hzF{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;border:3px solid #fff;border-radius:30px;padding:10px 22px;font-family:'Lilita One',sans-serif;font-size:20px;color:#fff;background:linear-gradient(135deg,#7c4dff,#e040fb);box-shadow:0 6px 16px #0006}
+#menu[hidden] .hzF{display:none}
+/* ---- hızlı servis ---- */
+#hzO{position:fixed;inset:0;z-index:70;background:linear-gradient(#4a1b5c,#7b2d5a 60%,#b0563f);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));gap:8px;overflow:hidden}
+#hzO[hidden]{display:none}
+.hzT{width:100%;max-width:460px;display:flex;align-items:center;gap:8px}.hzT>b{flex:1;font-family:'Lilita One',sans-serif;font-size:20px}
+.hzS{font-family:'Lilita One',sans-serif;font-size:40px;min-width:60px;text-align:center;text-shadow:0 3px 0 #0004}.hzS.zip{animation:zip .3s}@keyframes zip{50%{transform:scale(1.4)}}
+.hzR{font-size:11px;text-align:center;opacity:.85;line-height:1.1}.hzR b{font-size:18px}
+.hzC{font-size:24px;letter-spacing:4px}.hzC span{opacity:.5}
+.hzSah{position:relative;width:100%;max-width:460px;flex:1;min-height:230px;max-height:380px;border-radius:20px;background:repeating-conic-gradient(#f3e3c8 0 25%,#ead4b0 0 50%) 0 0/48px 48px;box-shadow:inset 0 0 0 5px #6d3b2a;overflow:hidden}
+.hzSah .duvar{height:30%}
+.hzMasa{position:absolute;left:50%;top:60%;width:200px;height:200px;transform:translate(-50%,-50%)}
+.hzMasa.gel{animation:hzGel .35s cubic-bezier(.3,1.5,.5,1)}@keyframes hzGel{from{transform:translate(-50%,-50%) scale(.5);opacity:0}}
+.hzMasa .masa{position:absolute;inset:0;width:100%;max-width:none;transform:none;left:0;top:0}
+.hzMasa .masa .m{font-size:30px}
+.hzBal{position:absolute;left:50%;top:6%;transform:translateX(-50%) scale(0);background:#fff;color:#333;border:4px solid #ffb74d;border-radius:20px;padding:6px 14px;font-size:38px;z-index:8;white-space:nowrap;transition:transform .2s cubic-bezier(.3,1.6,.5,1);box-shadow:0 4px 0 #0002}
+.hzBal.ac{transform:translateX(-50%) scale(1)}.hzBal:not(.ac){transform:translateX(-50%) scale(.8);font-size:30px}
+.hzBal.kizgin{border-color:#e53935}.hzBal small{font-size:13px;font-weight:800;color:#e53935;display:block;text-align:center}
+.hzSb{position:absolute;left:20%;right:20%;bottom:10px;height:10px;border-radius:6px;background:rgba(0,0,0,.25);overflow:hidden;z-index:8}.hzSb i{display:block;height:100%;width:100%;background:#66bb6a}
+.hzSec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:460px}
+.hzSec button{background:#fff;border:3px solid #f3c58f;border-radius:16px;height:64px;font-size:36px;padding:0;box-shadow:0 4px 0 #c9956066}
+.hzSec button:active{transform:scale(.93)}.hzSec button.kil{opacity:.4;pointer-events:none}.hzSec button.yanlis{border-color:#e53935;background:#ffebee}
+.hzBas{position:absolute;inset:0;z-index:20;background:rgba(30,10,40,.72);display:flex;align-items:center;justify-content:center;padding:20px}.hzBas[hidden]{display:none}
+.hzK{background:#fff8ee;color:#4a2a10;border-radius:24px;padding:20px;text-align:center;max-width:340px;width:100%;box-shadow:0 10px 30px #0006}
+.hzK h2{font-family:'Lilita One',sans-serif;font-size:32px;margin:4px 0}.hzK p{margin:8px 0}.hzRb{font-size:18px}
+.hzNot{font-weight:800;font-size:17px;color:#c2185b}.hzNot.rek{color:#2e7d32;font-size:20px}
+.hzK button{display:block;width:100%;margin-top:10px;border:0;border-radius:16px;padding:14px;font-family:'Lilita One',sans-serif;font-size:24px;color:#fff;background:linear-gradient(#5ccf5c,#2e9e3e);box-shadow:0 5px 0 #1f6e2a}
+.hzK button.gh{background:#fff;color:#7a3b10;border:2px solid #f3c58f;box-shadow:none;font-size:18px;padding:10px}
 </style></head><body>
 <div id="app">
   <div class="top"><button class="gh" id="geri">←</button><div class="t"><b id="baslik"></b><span id="alt"></span></div><span class="pill" id="rp"></span><span class="pill" id="puan"></span><span id="seriB"></span></div>
-  <div id="salon"><div id="mutfakK"><span id="sefR"></span> Mutfak</div><div id="masalar"></div><div id="pet" hidden></div><div id="garson"><b></b></div></div>
+  <div id="salon"><div id="mutfakK"><span id="sefR"></span> Mutfak</div><div id="masalar"></div><div id="hdCip" hidden></div><div id="pet" hidden></div><div id="garson"><b></b></div></div>
   <div id="tepsi"></div>
   <div class="bot"><button class="gh" id="kos">🏃 Koş<u id="enb" style="width:100%"></u></button><button class="gh" id="defter">📒 Defter</button><button class="gh" id="tekrar">❓ Tekrar sor</button><button class="gh" id="cantaB">🎒</button><button class="gh" id="ses">🔊</button></div>
 </div>
 <div id="panel" hidden><div class="pc"><h2>Şef Biber’in mutfağı</h2><p>Aklındaki siparişlere dokun. Tepsideki yemeğe dokunursan geri çıkar.</p><div class="mg" id="mg"></div><div id="ptepsi"></div>
   <div class="pb"><button class="gh" id="sef">😉 Şef (20 🪙)</button><button id="hazir">Hazır ▶</button></div></div></div>
 <div id="menu"><div class="mh"><a href="./" style="color:#fff;opacity:.7;text-decoration:none">← Giriş</a><h1>🍽️ Sipariş Var!</h1><p>Masalardan siparişi al, aklında tut, mutfağa söyle ve doğru masaya götür. Yanlış tabak müşteriyi kaçırır, geç kalırsan sinirlenirler!</p>
-  <div class="pill" style="display:inline-block">🪙 <span id="para">0</span> jeton</div> <div class="pill" style="display:inline-block">💎 <span class="elmasS">0</span></div> <button id="dolapB" style="margin-left:8px">👔 Garsonum</button><div class="lv" id="lv"></div></div></div>
+  <div class="pill" style="display:inline-block">🪙 <span id="para">0</span> jeton</div> <div class="pill" style="display:inline-block">💎 <span class="elmasS">0</span></div> <button id="dolapB" style="margin-left:8px">👔 Garsonum</button><button id="hzB" class="hzGir">⚡ Hızlı Servis <small>En iyi: <b id="hzRekM">0</b> · 3 can, ne kadar dayanırsın?</small></button><div class="lv" id="lv"></div></div><button id="hzF" class="hzF">⚡ Hızlı Servis</button></div>
 <div id="dolap" hidden><div class="top"><button class="gh" id="dGeri">←</button><div class="t"><b>Garsonum</b><span>Her şeyi değiştirebilirsin</span></div><span class="pill">🪙 <span id="dPara">0</span></span><button class="gh" id="dZar">🎲</button></div><div id="dOn"><div class="gs" id="dG1"></div><div class="gs yur" id="dG2"></div></div><div id="dSec"></div></div>
 <div id="albumO" class="ust" hidden><div class="top"><button class="gh" id="albumX">←</button><div class="t"><b>📖 Müşteri albümü</b><span id="albumBas"></span></div></div><p class="ac">Her yeni müşteriye ilk servisinde çıkartması gelir. Aynı müşteriye 10 kez servis yapınca müdavimin olur: en sevdiği şeyi öğrenirsin, bahşişi iki katına çıkar.</p><div id="albumIc"></div></div>
 <div id="karneO" class="ust" hidden><div class="top"><button class="gh" id="karneX">←</button><div class="t"><b>📊 Hafıza karnesi</b><span>Anne ve babalar için</span></div></div><div id="karneIc"></div></div>
@@ -255,7 +332,7 @@ body,#menu{background:linear-gradient(#5b2333,#8a3b3b 55%,#b0563f)}
   <div id="rOn"><div class="om masa" style="left:28%;top:62%"><i class="sand"></i><i class="ayak"></i><div class="m"><i class="tabak"></i></div></div><div class="om masa" style="left:72%;top:62%"><i class="sand"></i><i class="ayak"></i><div class="m"><i class="tabak"></i></div></div></div>
   <div id="rBuyu"></div><div id="rSecK"><div class="dr"><b>Restoranın adı (tabelada yazar)</b><div><input id="rAd" maxlength="14" placeholder="Adını yaz" autocomplete="off"></div></div><div id="rSec"></div></div></div>
 <div id="dlg" hidden></div><div id="toast"></div>
-<script src="ortak.js"></script><script src="hayvan.js"></script><script src="garson_ek.js"></script><script src="garson_mutfak.js"></script><script src="garson_magaza.js"></script><script src="garson_salon.js"></script>
+<script src="ortak.js"></script><script src="hayvan.js"></script><script src="garson_ek.js"></script><script src="garson_mutfak.js"></script><script src="garson_magaza.js"></script><script src="garson_salon.js"></script><script src="garson_akis.js"></script>
 <script>
 const $=OY.$,N=100,S=OY.load('garson',{open:1,stars:{},para:0,gar:{},sahip:{}});if(OY.hepsi)S.open=N;
 const MENULER=[['🍕','🍝','🥗','🧀','🥖','🍅','🌽','🍄','🥩','🍤','🧄','🍆','🥦','🌶️','🥓','🍗','🥚','🥕'],['🍔','🍟','🌭','🥓','🍗','🌮','🥪','🧅','🥒','🌽','🍳','🥔','🌯','🥙','🍖','🧆','🥨','🥗'],
@@ -271,14 +348,15 @@ function ayar(n){const k=OY.kucuk,z=OY.zor(n);let masa=n<=5?3:n<=15?3+(n>10?1:0)
   return{masa,menu:n<=5?4:n<=15?6:n<=35?9:n<=65?12:15,icN:n<21?0:n<=40?3:n<=60?5:7,taN:n<41?0:n<=70?3:5,ms:(n<=5?3000:n<=15?2500:n<=65?2000:1500)+(k?1000:0),tur:z===2?5:n<=15?3:4,
     ikiz:n>=6,acele:n>=16&&!k,ikili:n>=21,kararsiz:n>=36,ozel:n>=51,yerdeg:n>=66,elestirmen:n>=81,sabir:n>=16&&!k,affet:n<=5||k};}
 let G=null;
-function menu(){$('menu').hidden=false;$('panel').hidden=true;if(G){clearInterval(G.tm);G=null;}menuGuncel();OY.grid($('lv'),{count:N,stars:S.stars,open:S.open,z:'YOĞUN',zz:'BÜYÜK GECE',pick:basla});}
+function menu(){$('menu').hidden=false;$('panel').hidden=true;if(G){clearInterval(G.tm);G=null;}menuGuncel();haritaCiz($('lv'));}
 function basla(n,op){op=op||{};if(G)clearInterval(G.tm);const ri=op.ri!==undefined?op.ri:Math.floor((n-1)/20)%MENULER.length;YEMEK=MENULER[ri];ICECEK=ICLER[ri];TATLI=TATLILAR[ri];const a=ayar(n),r=OY.rng(n*31+7),ye=OY.shuf(YEMEK.slice(),r),d=0;
   G={n,a,menu:ye.slice(0,a.menu).concat(ICECEK.slice(0,a.icN),TATLI.slice(0,a.taN)),gunluk:!!op.gunluk,seri:0,enSeri:0,olayVar:false,tur:0,rp:3,puan:0,jeton:0,defter:true,pardon:true,pardonK:false,faz:'al',sel:-1,tepsi:[],masa:[],gx:50,gy:22,hx:50,hy:22,is:null,vardi:false,en:1,kos:false,kusur:false,turP:0,bekle:false};
   G.ozelY=a.ozel?G.menu.slice(0,2).map(x=>x+'x'):[];$('menu').hidden=true;$('baslik').textContent=G.gunluk?'📅 Günün vardiyası':'Vardiya '+n+(OY.zor(n)===2?' · BÜYÜK GECE':OY.zor(n)===1?' · YOĞUN':'');G.rest=REST[ri];restUygula();buyuSalon();duvarCiz($('salon'),ri);$('seriB').textContent='';$('garson').classList.remove('ates');$('salon').classList.remove('karanlik');
   G.tm=setInterval(tik,250);G.bekle=true;$('masalar').innerHTML='';$('tepsi').innerHTML='';G.gKey='';garsonCiz();
   const yeni={1:'Masaya dokun, siparişi gör ve aklında tut. Sonra mutfağa git.',6:'Yeni: ikiz tavşanlar. İki masa aynı şeyi ister.',11:'Artık 4 masa var.',16:'Yeni: müşteriler beklerken sabırsızlanır. Saatli baykuş en acelecisi!',21:'Yeni: bazı müşteriler yemeğin yanında içecek de ister.',41:'Yeni: tatlılar! Bazı müşteriler yemek, içecek ve tatlı ister.',36:'Yeni: kararsız kedi siparişini söylerken değiştirir. Son söylediği geçerli.',51:'Yeni: 🚫 işaretli özel istekler. Mutfakta doğru olanı seç.',66:'Yeni: sen mutfaktayken iki müşteri yer değiştirebilir.',81:'Yeni: gizli eleştirmen. Masasındaki küçük deftere dikkat et.'}[n];
+  const HDS=hedefSatir();hedefCip();sgCiz();
   if(window.__isin){G.bekle=false;return yeniTur();}
-  OY.dlg({title:G.gunluk?'📅 Günün vardiyası':'Vardiya '+n,lines:[G.rest+' · '+a.masa+' masa · '+a.tur+' tur','Menüde '+a.menu+' yemek'+(a.icN?', '+a.icN+' içecek':'')+(a.taN?', '+a.taN+' tatlı':'')+' · sipariş '+(a.ms/1000).toString().replace('.',',')+' sn görünür'+(a.sabir?' · müşteriler sabırsız':'')].concat(yeni?['<b style="color:#ffc533">'+yeni+'</b>']:OY.zor(n)?['<b style="color:#ff8a65">'+(OY.zor(n)===2?'Büyük gece: en kalabalık vardiya!':'Yoğun saat: bir masa fazla!')+'</b>']:[]),btns:[['Başla ▶',()=>{G.bekle=false;yeniTur();}],['Vardiyalar',menu]]});}
+  OY.dlg({title:G.gunluk?'📅 Günün vardiyası':'Vardiya '+n,lines:[G.rest+' · '+a.masa+' masa · '+a.tur+' tur','Menüde '+a.menu+' yemek'+(a.icN?', '+a.icN+' içecek':'')+(a.taN?', '+a.taN+' tatlı':'')+' · sipariş '+(a.ms/1000).toString().replace('.',',')+' sn görünür'+(a.sabir?' · müşteriler sabırsız':'')].concat(HDS?[HDS]:[]).concat(yeni?['<b style="color:#ffc533">'+yeni+'</b>']:OY.zor(n)?['<b style="color:#ff8a65">'+(OY.zor(n)===2?'Büyük gece: en kalabalık vardiya!':'Yoğun saat: bir masa fazla!')+'</b>']:[]),btns:[['Başla ▶',()=>{G.bekle=false;yeniTur();}],['Vardiyalar',menu]]});}
 function yeniTur(){const a=G.a,yz=Array(a.masa).fill(null),foods=G.menu.slice(0,a.menu),drinks=ICECEK.slice(0,a.icN),tatli=TATLI.slice(0,a.taN),R=Math.random;
   G.tur++;G.faz='al';G.sel=-1;G.tepsi=[];G.kusur=false;G.turP=0;G.yerdeg=a.yerdeg&&R()<0.6;G.t0=performance.now();
   G.masa=yz.map((y,i)=>{const o=[foods[Math.floor(R()*foods.length)]];if(drinks.length&&R()<0.55)o.push(drinks[Math.floor(R()*drinks.length)]);if(tatli.length&&R()<0.3)o.push(tatli[Math.floor(R()*tatli.length)]);return{yuz:y,ord:o,ilk:null,sor:false,son:null,yari:false,af:false,acele:false,el:false};});
@@ -338,15 +416,15 @@ function turSonu(){const art=G.tepsi.length;if(art){G.puan=Math.max(0,G.puan-20*
   const temiz=!G.kusur&&G.masa.every(m=>m.son==='ok');karneKaydet(G.masa.reduce((t,m)=>t+m.ord.length,0),temiz);if(temiz){G.puan+=G.turP;rpDeg(null,0.2);OY.sfx.kazan();garsonRuh(3,1500);}G.bekle=false;
   if(G.tur>=G.a.tur)return bitir();OY.toast(temiz?'✨ Hatasız tur! Puan 2 katı':art?art+' tabak arttı (-'+20*art+' puan)':'Tur bitti',1800);setTimeout(()=>G&&yeniTur(),1500);ciz();}
 function bitir(){clearInterval(G.tm);$('salon').classList.remove('karanlik');if(!G.bonusB){G.bonusB=1;const g0=G;return setTimeout(()=>{if(G!==g0)return;mutfakBonus(G.n,Math.max(0,REST.indexOf(G.rest)),r=>{if(G!==g0)return;G.bonus=r;bitir();});},600);}const BL=G.bonus&&!G.bonus.atla?'👨‍🍳 Mutfak bonusu '+(G.bonus.p?'⭐'.repeat(G.bonus.p):'(denedin)')+' · 🪙 +'+G.bonus.odul:'';let st=G.rp>=4.5?3:G.rp>=3.5?2:1;if(G.pardonK)st=Math.min(st,2);S.para+=G.jeton;OY.sfx.kazan();
-  if(G.gunluk){const ilk=gunBitir(st);return OY.dlg({stars:st,title:'Günün vardiyası tamam!',lines:['Restoran puanı ⭐ '+G.rp.toFixed(1)+' · 🪙 +'+G.jeton+' bahşiş',ilk?'📅 +30 jeton · 💎 +'+(buyuK().gun?2:1)+' · '+(S.gunSeri|0)+' gün üst üste':'Yarın yeni bir vardiya gelecek',BL].filter(Boolean),btns:[['Vardiyalar',menu]]});}
+  if(G.gunluk){const ilk=gunBitir(st);setTimeout(()=>bitisEfekt(st),0);return OY.dlg({stars:st,title:'Günün vardiyası tamam!',lines:['Restoran puanı ⭐ '+G.rp.toFixed(1)+' · 🪙 +'+G.jeton+' bahşiş',ilk?'📅 +30 jeton · 💎 +'+(buyuK().gun?2:1)+' · '+(S.gunSeri|0)+' gün üst üste':'Yarın yeni bir vardiya gelecek',BL].filter(Boolean),btns:[['Vardiyalar',menu]]});}
   let EL='';{const once=S.stars[G.n]|0;let e=0,ne=[];if(st===3&&once<3){e+=1;ne.push('ilk 3 yıldız');}if(G.n%5===0&&!once){e+=2;ne.push('özel vardiya');}if(e)EL=elmasKazan(e,ne.join(', '));}
-  OY.bitir('garson',S,G.n,st,N);
-  OY.dlg({stars:st,title:'Vardiya '+G.n+' tamam!',lines:[(G.enSeri>=5?'🔥 En uzun seri: '+G.enSeri+' · ':'')+(st===3?'Usta garson! Hatasız bir vardiya.':st===2?'İyi vardiya!':'Vardiya bitti. Daha yüksek restoran puanı için tekrar deneyebilirsin.'),'Restoran puanı ⭐ '+G.rp.toFixed(1)+' · '+G.puan+' puan','🪙 +'+G.jeton+' jeton bahşiş',BL,EL].filter(Boolean),
+  const HD=hedefBitir(st);OY.bitir('garson',S,G.n,st,N);setTimeout(()=>bitisEfekt(st),0);
+  OY.dlg({stars:st,title:'Vardiya '+G.n+' tamam!',lines:[(G.enSeri>=5?'🔥 En uzun seri: '+G.enSeri+' · ':'')+(st===3?'Usta garson! Hatasız bir vardiya.':st===2?'İyi vardiya!':'Vardiya bitti. Daha yüksek restoran puanı için tekrar deneyebilirsin.'),'Restoran puanı ⭐ '+G.rp.toFixed(1)+' · '+G.puan+' puan','🪙 +'+G.jeton+' jeton bahşiş',HD,BL,EL].filter(Boolean),
     btns:(G.n<N?[['Sıradaki: Vardiya '+(G.n+1)+' ▶',()=>basla(G.n+1)]]:[]).concat([['Tekrar oyna',()=>basla(G.n)],['Vardiyalar',menu]])});}
-function tik(){if(!G||!G.a.sabir||G.bekle||!$('panel').hidden||!$('dlg').hidden)return;let deg=false;
+function tik(){if(!G||!G.a.sabir||G.bekle||!$('panel').hidden||!$('dlg').hidden||donukMu())return;let deg=false;
   G.masa.forEach((m,i)=>{if(m.son)return;const e0=m.ev;m.sb-=0.25;const e1=evre(m);m.ev=e1;let yeni=false;
-    if(m.sb<=0){m.son='git';G.kusur=true;rpDeg(m,-0.2);OY.toast(HV.M[m.yuz].ad+' 😡 beklemekten sıkılıp gitti');OY.sfx.yok();deg=true;return;}
-    if(e1!==e0){yeni=true;if(e1===2){m.kiz=true;m.kizT=3;OY.sfx.yok();}else m.kiz=false;}
+    if(m.sb<=0){m.son='git';G.kusur=true;G.hdKiz=1;rpDeg(m,-0.2);OY.toast(HV.M[m.yuz].ad+' 😡 beklemekten sıkılıp gitti');OY.sfx.yok();deg=true;return;}
+    if(e1!==e0){yeni=true;if(e1===2){G.hdKiz=1;m.kiz=true;m.kizT=3;OY.sfx.yok();}else m.kiz=false;}
     if(e1===2){m.vT=(m.vT||0)-0.25;if(m.vT<=0){m.vT=2.5;takSes();}const c0=Math.floor(m.ceza);m.ceza+=0.75;m.kizT-=0.25;if(m.kizT<=0){m.kiz=!m.kiz;m.kizT=m.kiz?2.5:6;yeni=true;}if(c0<1&&m.ceza>=1)yeni=true;}
     if(yeni)masaGuncelle(i);else{const e=document.querySelector('.masa[data-i="'+i+'"]');if(!e)return;const b=e.querySelector('.sb i'),cz=e.querySelector('.cz');if(b){b.style.width=Math.max(0,100*m.sb/m.sbM)+'%';if(m.sb/m.sbM<0.3)b.style.background='#e53935';}if(cz)cz.textContent='-'+Math.floor(m.ceza);}});
   if(deg)bak();}

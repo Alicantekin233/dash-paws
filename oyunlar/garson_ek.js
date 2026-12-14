@@ -120,4 +120,4 @@ function ekKur(){const ust=$('lv').parentNode,gk=document.createElement('div');g
     if(f&&!S.sahip[key]){if(S.para<f){OY.toast('Bunun için '+f+' jeton gerekiyor');OY.sfx.yok();return;}S.para-=f;S.sahip[key]=1;OY.sfx.iyi();}else OY.sfx.tik();rest()[k]=i;OY.save('garson',S);restCiz();};
   $('rAd').addEventListener('input',e=>{rest().ad=e.target.value.replace(/[<>]/g,'').slice(0,14);OY.save('garson',S);restUygula($('rOn'));});
   restUygula();}
-function menuGuncel(){toastKapat();const g=$('gunYer');if(g){g.innerHTML=gunKart();$('gunB').onclick=()=>{OY.audio();gunBasla();};}$('para').textContent=S.para;elmasGuncel();}
+function menuGuncel(){toastKapat();{const hb=$('hzB');if(hb&&window.hizliAc){hb.onclick=()=>{OY.audio();hizliAc();};const hf=$('hzF');if(hf)hf.onclick=hb.onclick;$('hzRekM').textContent=(S.hizliRekor|0);}const sb=$('sgBar');if(sb)sb.hidden=true;}const g=$('gunYer');if(g){g.innerHTML=gunKart();$('gunB').onclick=()=>{OY.audio();gunBasla();};}$('para').textContent=S.para;elmasGuncel();}
