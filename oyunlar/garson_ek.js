@@ -73,7 +73,7 @@ const RS={zemin:[['Dama','repeating-conic-gradient(#f3e3c8 0 25%,#ead4b0 0 50%) 
   bitki:[['Yok','',0],['Saksı','🪴',20],['Kaktüs','🌵',20],['Ayçiçeği','🌻',30],['Palmiye','🌴',40],['Balonlar','🎈',40],['Işıklar','✨',60]],
   tabela:[['Yok','',0],['Ahşap tabela','ah',0],['Neon tabela','ne',40]]};
 function rest(){if(!S.rs||typeof S.rs!=='object')S.rs={ad:'',zemin:0,masa:0,duvar:0,bitki:0,tabela:1};return S.rs;}
-function restUygula(el){const r=rest(),sal=el||$('salon');sal.style.background=RS.zemin[r.zemin][1];sal.style.boxShadow='inset 0 0 0 5px '+RS.duvar[r.duvar][1]+',inset 0 0 40px rgba(0,0,0,.25)';
+function restUygula(el){const r=rest(),sal=el||$('salon');if(el&&window.duvarCiz)duvarCiz(el);sal.style.background=RS.zemin[r.zemin][1];sal.style.boxShadow='inset 0 0 0 5px '+RS.duvar[r.duvar][1]+',inset 0 0 40px rgba(0,0,0,.25)';
   sal.style.setProperty('--masa',RS.masa[r.masa][1]);const b=RS.bitki[r.bitki][1];sal.querySelectorAll('.bitki').forEach(e=>e.remove());
   if(b)[[4,48],[96,48],[4,96],[96,96]].forEach(([x,y])=>{const e=document.createElement('span');e.className='bitki';e.textContent=b;e.style.left=x+'%';e.style.top=y+'%';sal.appendChild(e);});
   let tb=sal.querySelector('.tabela');const t=RS.tabela[r.tabela][1];if(!t){if(tb)tb.remove();return;}if(!tb){tb=document.createElement('div');sal.appendChild(tb);}tb.className='tabela '+t;tb.textContent=restAd();}

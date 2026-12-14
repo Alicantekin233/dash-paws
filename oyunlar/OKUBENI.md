@@ -47,3 +47,8 @@ oyunlar/ artık yalnızca Sipariş Var!'ı açar. Açılış: gece sokağı, res
 İlk kez gelene tanıtım, dönen oyuncuya vardiya, yıldız, jeton, elmas ve restoran adı gösterilir. Küçük yaş ve ses ayarı burada; ses ayarı artık kalıcı.
 Ayrı ana ekran uygulaması: oyunlar/manifest.webmanifest + ikon-180/192/512.png ("Sipariş Var!" adıyla).
 Asansör Partisi ve Nehir Postası dosyaları duruyor ama girişte gösterilmiyor (asansor.html, nehir.html doğrudan açılabilir).
+
+## Salon görünümü (garson_salon.js)
+Her restoranın kendi duvarı: Pizzacı tuğla duvar + kara tahta menü + odun fırını + ampuller; Hamburgerci turkuaz duvar + damalı şerit + neon tabela + müzik kutusu; Dondurmacı pastel çizgiler + dondurma dolabı; Suşi ahşap çıtalar + fenerler + noren perde; Pastane puantiyeli pembe duvar + pasta vitrini + saat; Uzay Kafesi metal paneller + lombozlar.
+Mutfak tezgâhlı bir servis penceresi. Müşteriler sandalyede oturur, önlerinde örtülü masa ve tabak, ellerinde restorana göre çatal-bıçak / kaşık / yemek çubuğu.
+Ruh hâli: bekler → çatalı masaya tıklatır → çatal-bıçakla masaya vurur ("TAK! TAK!", masa sarsılır, ses) → servis sonrası yer.
