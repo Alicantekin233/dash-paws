@@ -274,7 +274,7 @@ body.inhome #gauge{display:none!important}
 
 <div id="start" class="overlay"><div id="stBg" aria-hidden="true"><div class="sky"></div><div class="moon"></div><div class="lay far"></div><div class="lay near"></div><div class="road"><i></i></div><div class="run">🛵<b>📦</b></div><div class="run dog">🐕</div></div><div class="win">
   <h1>Dash &amp; Paws</h1>
-  <div class="tag">Lojistik İmparatorluğu · prototip 3.16</div>
+  <div class="tag" id="surumTag">Lojistik İmparatorluğu · prototip 3.16</div>
   <div id="stTease" class="tease" aria-live="polite"></div><div id="demoTag" class="tease" hidden style="color:#7cf0b0">🧪 Tanıtım modu: her şey açık, 10 milyon coin. Çocukların kayıtları etkilenmez.</div>
   <div id="stMain"><p id="stMsg" class="stmsg"></p>
     <div id="profs"></div>
@@ -4676,7 +4676,7 @@ function start(){if(started)return;if(!PROF.cur||!$('wiz').hidden){if(!PROF.cur&
 $('go').addEventListener('click',start);
 loadGLB();loadEnv();loadCity();loadHouses();loadTripoCars();loadTripoTraffic();loadTripoSeaAir();loadAnimals();
 
-if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;
+if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='Lojistik İmparatorluğu';
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
 window.__home={HM,HOMEB,HDOOR,HSHOP,FUR,homeEnter,homeExit,homePlace,placeOk,placeCancel,homeRot,homePaint,homeSell,ghostTo,setView,shopAcc,openHomeM,openShopM,openCatM,openDecoM,buildRoom,saveCode,loadCode,openBackupM,homeTry,fits};
