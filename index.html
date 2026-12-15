@@ -2525,7 +2525,7 @@ function openSettings(){modalOpen='set';$('modal').classList.remove('side');
   h+='<div class="row"><div class="tx"><b>Müzik</b></div><button class="'+(G.mus!==false?'on':'ghost')+'" data-gmus="1">'+(G.mus!==false?'Açık':'Kapalı')+'</button></div>';
   h+='<div class="row"><div class="tx"><b>Zorluk: '+MOD().n+'</b><span>'+MOD().d+'</span></div><button class="ghost" data-modeopen="1">Değiştir</button></div>';
   h+='<div class="row"><div class="tx"><b>Yol oku</b><span>Hedefe giden yolu yerde yeşil oklarla gösterir.</span></div><button class="'+(pathOn()?'on':'ghost')+'" data-gpath="1">'+(pathOn()?'Açık':'Kapalı')+'</button></div>';
-  h+='<div class="row"><div class="tx"><b>👪 Veli paneli</b><span>Oyun süresi, günlük sınır, yaş grubu, profil silme. Büyükler için.</span></div><button class="ghost" data-velopen="1">Aç</button></div>';
+  h+='<div class="row"><div class="tx"><b>👪 Veli paneli</b><span>Oyun süresi, günlük sınır, zorluk, profil silme. Büyükler için.</span></div><button class="ghost" data-velopen="1">Aç</button></div>';
   h+='<div class="row"><div class="tx"><b>👥 Kurye değiştir</b><span>Açılış ekranına dön, başka profille oyna.</span></div><button class="ghost" data-profsw="1">Değiştir</button></div>';
   h+='<div class="row"><div class="tx"><b>💾 Kayıt kodu</b><span>İlerlemeni kod olarak yedekle ya da başka cihazda geri yükle.</span></div><button class="ghost" data-bkopen="1">Aç</button></div>';
   h+='</div><div class="winfoot"><span></span><button class="ghost" data-close="1">Kapat</button></div>';$('win').innerHTML=h;$('modal').hidden=false;}
