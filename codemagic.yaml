@@ -1,0 +1,56 @@
+# Codemagic: Mac olmadan iOS derlemesi ve TestFlight'a yükleme.
+# Önce Codemagic'te Teams > Integrations > App Store Connect bölümüne API anahtarını "AppStoreConnect" adıyla ekle.
+workflows:
+  siparisvar-ios:
+    name: Sipariş Var! iOS
+    max_build_duration: 60
+    integrations:
+      app_store_connect: AppStoreConnect
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: io.github.alicantekin233.siparisvar
+    scripts:
+      - name: Web dosyalarını hazırla
+        script: cd mobil/siparisvar && npm ci && node ../hazirla.mjs siparisvar && npx cap sync ios
+      - name: İmza profillerini uygula
+        script: xcode-project use-profiles --project mobil/siparisvar/ios/App/App.xcodeproj
+      - name: Derleme numarası
+        script: cd mobil/siparisvar/ios/App && agvtool new-version -all $BUILD_NUMBER
+      - name: IPA üret
+        script: xcode-project build-ipa --project mobil/siparisvar/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  dashpaws-ios:
+    name: Dash & Paws iOS
+    max_build_duration: 60
+    integrations:
+      app_store_connect: AppStoreConnect
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: io.github.alicantekin233.dashpaws
+    scripts:
+      - name: Web dosyalarını hazırla
+        script: cd mobil/dashpaws && npm ci && node ../hazirla.mjs dashpaws && npx cap sync ios
+      - name: İmza profillerini uygula
+        script: xcode-project use-profiles --project mobil/dashpaws/ios/App/App.xcodeproj
+      - name: Derleme numarası
+        script: cd mobil/dashpaws/ios/App && agvtool new-version -all $BUILD_NUMBER
+      - name: IPA üret
+        script: xcode-project build-ipa --project mobil/dashpaws/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

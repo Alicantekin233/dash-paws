@@ -87,6 +87,7 @@ window.magazaAc=function(sekme,oyunda,sonra){hazirla();if(typeof toastKapat==='f
       ic.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const [k,t]=b.dataset.al.split(':'),g=GUC[k];
         if(t==='j'){if(S.para<g.j){OY.toast('Yeterli jeton yok');OY.sfx.yok();return;}S.para-=g.j;}else{if(S.elmas<g.el){o.dataset.s='elmas';ciz();OY.toast('Elmas yetmedi');return;}S.elmas-=g.el;}
         S.guc[k]=(S.guc[k]|0)+1;OY.save('garson',S);OY.sfx.iyi();OY.toast(g.e+' '+g.ad+' çantana eklendi');ciz();});}
+    else if(window.UYG&&UYG.magazaTest===false){ic.innerHTML='<p class="mnot">💎 Elmaslar oyunda kazanılır: ilk kez 3 yıldız, her 5. vardiya, günün vardiyası, hazine sandıkları ve kusursuz mutfak bonusu.</p><div class="mtest">Elmas paketleri yakında</div>';}
     else{ic.innerHTML=`<p class="mnot">💎 Elmaslar oyunda da kazanılır: ilk kez 3 yıldız, her 5. vardiya, günün vardiyası ve kusursuz mutfak bonusu.</p>
        <div class="mgate" id="mGate"></div>`;kapiCiz(ic.querySelector('#mGate'),()=>{
         ic.querySelector('#mGate').innerHTML='<div class="mtest">TEST MODU · ödeme alınmaz</div>'+PAKET.map(([n,f],i)=>`<button class="mpk" data-p="${i}"><span>💎 ${n}</span><b>${f}</b></button>`).join('');

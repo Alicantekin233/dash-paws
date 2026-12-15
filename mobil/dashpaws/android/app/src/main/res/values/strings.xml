@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dash &amp; Paws</string>
+    <string name="title_activity_main">Dash &amp; Paws</string>
+    <string name="package_name">io.github.alicantekin233.dashpaws</string>
+    <string name="custom_url_scheme">io.github.alicantekin233.dashpaws</string>
+</resources>

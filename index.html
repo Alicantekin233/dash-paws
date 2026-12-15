@@ -2590,7 +2590,7 @@ function wizRender(){let h='<div class="wzdots">'+[0,1,2].map(i=>'<i class="'+(i
     (KUR_AD[WZ.body]?'':'<div class="wzrow">'+AV_SKIN.map((s,i)=>'<button class="sw'+(WZ.skin===i?' on':'')+'" data-ws="'+i+'" aria-label="'+COS.skin.o[i][0]+'">'+(WZ.body===1?'👧':'👦')+s+'</button>').join('')+'</div>'+
     '<div class="wzrow"><span class="wzl">Saç</span>'+[0,1,2].map(i=>'<button class="hc'+(WZ.hairc===i?' on':'')+'" data-wh="'+i+'" style="background:#'+COS.hairc.c[i].toString(16).padStart(6,'0')+'" aria-label="'+COS.hairc.o[i][0]+'"></button>').join('')+'</div>');}
   else if(WZ.step===1){h+='<h2>Kurye adın</h2><p>Beğenene kadar zarı at.</p><div class="wznick">'+esc(WZ.nick)+'</div><button class="ghost" data-wn="1">🎲 Başka ad</button>';}
-  else h+='<h2>Kaç yaşındasın?</h2><p>Oyunu sana göre ayarlarız.</p><div class="wzrow">'+[[1,'6-8'],[2,'9-11'],[3,'12-14']].map(([v,n])=>'<button class="age'+(WZ.age===v?'':' ghost')+'" data-wa="'+v+'">'+n+'<small>'+MODES[AGE_MODE[v]].n+'</small></button>').join('')+'</div>'+(WZ.age?'<p class="wzd">'+MODES[AGE_MODE[WZ.age]].d+'</p>':'');
+  else h+='<h2>Nasıl oynamak istersin?</h2><p>İstediğin zaman ayarlardan değiştirebilirsin.</p><div class="wzrow">'+[[1,'Kolay'],[2,'Orta'],[3,'Zor']].map(([v,n])=>'<button class="age'+(WZ.age===v?'':' ghost')+'" data-wa="'+v+'">'+n+'<small>'+MODES[AGE_MODE[v]].n+'</small></button>').join('')+'</div>'+(WZ.age?'<p class="wzd">'+MODES[AGE_MODE[WZ.age]].d+'</p>':'');
   const back=WZ.step?'← Geri':PROF.list.length?'Vazgeç':'';
   h+='<div class="wzfoot">'+(back?'<button class="ghost" data-wback="1">'+back+'</button>':'<span></span>')+'<button data-wnext="1"'+(WZ.step===2&&!WZ.age?' disabled':'')+'>'+(WZ.step===2?'Hadi başlayalım! 🚀':'İleri →')+'</button></div>';
   $('wiz').innerHTML=h;}
@@ -2657,7 +2657,7 @@ const MODES={cirak:{n:'🐣 Çırak',a:'6–9 yaş',t:1.6,pay:0.9,d:'Süreler uz
 const MOD=()=>MODES[S.mode]||MODES.kurye;
 function openMode(first){modalOpen='mode';$('modal').classList.remove('side');
   let h='<h2>'+(first?'👋 Hoş geldin kurye!':'🎚️ Zorluk')+'</h2><p>'+(first?'Nasıl oynamak istersin? Sonra ⚙️ Ayarlar’dan değiştirebilirsin.':'İstediğin zaman değiştirebilirsin.')+'</p><div class="rowlist">';
-  for(const k in MODES){const m=MODES[k];h+='<div class="row"><div class="em">'+m.n.split(' ')[0]+'</div><div class="tx"><b>'+m.n.split(' ').slice(1).join(' ')+' · '+m.a+'</b><span>'+m.d+'</span></div><button class="'+(S.mode===k?'on':'')+'" data-mode="'+k+'">'+(S.mode===k?'Seçili':'Seç')+'</button></div>';}
+  for(const k in MODES){const m=MODES[k];h+='<div class="row"><div class="em">'+m.n.split(' ')[0]+'</div><div class="tx"><b>'+m.n.split(' ').slice(1).join(' ')+'</b><span>'+m.d+'</span></div><button class="'+(S.mode===k?'on':'')+'" data-mode="'+k+'">'+(S.mode===k?'Seçili':'Seç')+'</button></div>';}
   h+='</div>'+(first?'':'<div class="winfoot"><span></span><button class="ghost" data-close="1">Kapat</button></div>');$('win').innerHTML=h;$('modal').hidden=false;}
 
 /* ---- hayvan modelleri ---- */
@@ -3257,7 +3257,7 @@ function odaBoost(){const R=ODA.race;if(!R||!R.on||R.mode!=='serbest'||R.fin[ODA
   for(const id of R.ids){if(id===ODA.me||R.fin[id])continue;const s=ODA.st[id];if(s)best=Math.min(best,Math.hypot(s.x-R.x,s.z-R.z));}return 1+clamp((my-best-25)/450,0,0.35);}
 /* arayüz */
 function odaHud(){const b=$('odaBtn');if(!b)return;b.innerHTML='👥<span class="odat"> '+(ODA.on?ODA.code+' <span style="color:var(--muted)">'+odaCount()+'/6</span>':'Oda')+'</span>';b.classList.toggle('on',ODA.on);}
-function openOda(){modalOpen='oda';$('modal').classList.remove('side');let h='<h2>👥 Arkadaş odası</h2>';
+function openOda(){if(window.UYG&&UYG.odaKapali){pop('👥 Arkadaş odası','Bu özellik şimdilik yalnız web sürümünde var.');return;}modalOpen='oda';$('modal').classList.remove('side');let h='<h2>👥 Arkadaş odası</h2>';
   if(!ODA.on){h+='<p>En çok 6 arkadaş aynı şehirde buluşur. Herkes kendi kuryesi ve araçlarıyla gelir; <b>ilerlemen sıfırlanmaz</b>, odada kazandığın coin ve XP senin. Sohbet yok, yabancı yok: sadece kodu bilen girer.</p><div class="rowlist">';
     h+='<div class="row"><div class="em">🏠</div><div class="tx"><b>Oda kur</b><span>Sana 4 harfli bir kod veririz, arkadaşlarına söylersin.</span></div><button data-odakur="1"'+(ODA.busy?' disabled':'')+'>'+(ODA.busy?'Kuruluyor…':'Kur')+'</button></div>';
     h+='<div class="row"><div class="em">🔑</div><div class="tx"><b>Odaya katıl</b><input type="text" id="odaKod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KODU YAZ" style="text-transform:uppercase;letter-spacing:6px;font-size:20px;width:9em"></div><button data-odakatil="1"'+(ODA.busy?' disabled':'')+'>'+(ODA.busy?'Bağlanıyor…':'Katıl')+'</button></div>';
@@ -3724,7 +3724,7 @@ function buildSpecial(){if(sdBuilt)return;sdBuilt=true;SD=specialDay();if(!SD)re
     for(let k=0;k<6;k++){const src=BAL[k];const g=src.g.clone(),m=src.m.clone();g.children[0].material=m;g.children[1].material=m;scene.add(g);BAL.push({g,m,x:0,y:0,z:0,kind:'red',on:false,ph:Math.random()*6});}}
   if(SD.id==='yilbasi'){const pts=[];for(let i=0;i<TREEC.length&&pts.length<450;i+=Math.max(1,Math.floor(TREEC.length/450)))pts.push(TREEC[i]);
     const IM=new THREE.InstancedMesh(new THREE.SphereGeometry(0.11,6,4),new THREE.MeshBasicMaterial({color:0xffffff}),pts.length*6),o=new THREE.Object3D(),C=[0xff3b30,0xffcc00,0x34c759,0x0a84ff,0xff2d92,0xffffff].map(c=>new THREE.Color(c));let n=0;
-    for(const[x,z]of pts)for(let k=0;k<6;k++){const a=k*1.05+x,h=2.4+k*0.45,r=1.35-k*0.16;o.position.set(x+Math.cos(a)*r,Y0+h,z+Math.sin(a)*r);o.updateMatrix();IM.setMatrixAt(n,o.matrix);IM.setColorAt(n,C[(n+Math.floor(x))%6]);n++;}
+    for(const[x,z]of pts)for(let k=0;k<6;k++){const a=k*1.05+x,h=2.4+k*0.45,r=1.35-k*0.16;o.position.set(x+Math.cos(a)*r,Y0+h,z+Math.sin(a)*r);o.updateMatrix();IM.setMatrixAt(n,o.matrix);IM.setColorAt(n,C[((n+Math.floor(x))%6+6)%6]);n++;}
     IM.count=n;IM.instanceMatrix.needsUpdate=true;if(IM.instanceColor)IM.instanceColor.needsUpdate=true;IM.frustumCulled=false;scene.add(IM);
     const pc=parkCenter();if(pc){const g=new THREE.Group();for(let k=0;k<4;k++){const c=new THREE.Mesh(new THREE.ConeGeometry(4.2-k*0.9,3.2,12),M(0x1b5e20,0.8));c.position.y=2.2+k*2;g.add(c);}part(UB,M(0x5d4037,0.9),0.8,1.4,0.8,0,0.7,0,g);
       const st=new THREE.Mesh(new THREE.OctahedronGeometry(0.6),new THREE.MeshBasicMaterial({color:0xffd54a}));st.position.y=9.6;g.add(st);for(let k=0;k<40;k++){const a=k*0.9,h=1.4+k*0.19,r=Math.max(0.4,4-h*0.42);part(USP,new THREE.MeshBasicMaterial({color:C[k%6]}),0.18,0.18,0.18,Math.cos(a)*r,h,Math.sin(a)*r,g);}
@@ -4671,11 +4671,12 @@ function start(){if(started)return;if(!PROF.cur||!$('wiz').hidden){if(!PROF.cur&
     toast('📅 '+S.login+'. gün girişi: '+(rw[0]?'+'+rw[0]+' coin':'+'+rw[1]+' jeton')+(d7===6?' + sandık':'')+' · yarın daha fazlası','good');save();}
   turCheck();famInbox();
   ensureQuests();refreshStats();if(S.co){setLogo(S.co.name);ownBranchLabels();offlineEarn();setTimeout(empWelcome,2600);}applyGfx(true);
-  audioStart();specialStart();fixVehPos();if(!S.mode)setTimeout(()=>openMode(true),400);if(S.pawF.length>=HPAW.length)buildStatue();
+  audioStart();try{specialStart();}catch(e){console.warn('özel gün süsü kurulamadı',e);}fixVehPos();if(!S.mode)setTimeout(()=>openMode(true),400);if(S.pawF.length>=HPAW.length)buildStatue();
   if(S.deliv===0)toast('Sarı halkaya yürü ve E’ye bas');}
 $('go').addEventListener('click',start);
 loadGLB();loadEnv();loadCity();loadHouses();loadTripoCars();loadTripoTraffic();loadTripoSeaAir();loadAnimals();
 
+if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
 window.__home={HM,HOMEB,HDOOR,HSHOP,FUR,homeEnter,homeExit,homePlace,placeOk,placeCancel,homeRot,homePaint,homeSell,ghostTo,setView,shopAcc,openHomeM,openShopM,openCatM,openDecoM,buildRoom,saveCode,loadCode,openBackupM,homeTry,fits};

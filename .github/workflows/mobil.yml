@@ -1,0 +1,81 @@
+# Dash & Paws ve Sipariş Var! için telefon uygulaması derlemesi.
+# GitHub'da: Actions > "Mobil uygulamalar" > Run workflow. Bitince sayfanın altındaki "Artifacts" bölümünden indir.
+name: Mobil uygulamalar
+on:
+  workflow_dispatch:
+  push:
+    tags: ['surum-*']
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [dashpaws, siparisvar]
+    env:
+      KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    defaults:
+      run:
+        working-directory: mobil/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: node ../hazirla.mjs ${{ matrix.app }} && npx cap sync android
+      - name: Derle (deneme APK + mağaza AAB)
+        working-directory: mobil/${{ matrix.app }}/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug bundleRelease --no-daemon
+      - name: Mağaza paketini imzala (anahtar GitHub Secrets'ta varsa)
+        if: env.KS != ''
+        working-directory: mobil/${{ matrix.app }}/android
+        run: |
+          echo "$KS" | base64 -d > upload.jks
+          jarsigner -keystore upload.jks -storepass "$KS_PASS" -keypass "$KEY_PASS" \
+            app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
+          rm upload.jks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-android
+          path: |
+            mobil/${{ matrix.app }}/android/app/build/outputs/apk/debug/app-debug.apk
+            mobil/${{ matrix.app }}/android/app/build/outputs/bundle/release/app-release.aab
+
+  ios-kontrol:
+    # İmzasız simülatör derlemesi: iOS projesinin hatasız derlendiğini doğrular.
+    # Mağazaya yükleme için imzalı derleme Codemagic ya da Xcode ile yapılır (rehbere bak).
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [dashpaws, siparisvar]
+    defaults:
+      run:
+        working-directory: mobil/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node ../hazirla.mjs ${{ matrix.app }} && npx cap sync ios
+      - name: Simülatör için derle
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -30
+          test ${PIPESTATUS[0]} -eq 0

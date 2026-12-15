@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.alicantekin233.siparisvar",
+  "appName": "Sipariş Var!",
+  "webDir": "www",
+  "backgroundColor": "#2a1640",
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#2a1640", "showSpinner": false }
+  }
+}
