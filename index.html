@@ -329,7 +329,7 @@ const FRESH=()=>({coins:0,jeton:3,xp:0,owned:['yaya'],veh:'yaya',pets:[],pet:nul
 const S=FRESH();
 try{const r=localStorage.getItem(SAVE);if(r)Object.assign(S,JSON.parse(r));}catch(e){}
 if(S.odaVeh!==undefined){S.veh=S.odaVeh;delete S.odaVeh;}
-S.look=Object.assign(FRESH().look,S.look||{});if(!Array.isArray(S.cos))S.cos=[];if(!Array.isArray(S.early))S.early=[];if(!Array.isArray(S.pawF))S.pawF=[];if(!S.res)S.res={};if(!S.album)S.album={pets:{},views:{}};if(!S.album.pets)S.album.pets={};if(!S.album.views)S.album.views={};if(!Array.isArray(S.badges))S.badges=[];if(!S.cnt)S.cnt={clean:0,night:0,rain:0,frag:0};if(!S.pawsName)S.pawsName='Paws';if(S.warnOk===undefined)S.warnOk=true;S.home=Object.assign(FRESH().home,S.home&&typeof S.home==='object'?S.home:{});if(!Array.isArray(S.home.items))S.home.items=[];
+S.look=Object.assign(FRESH().look,S.look||{});/* eski çizim gövdeler (0 erkek, 1 kadın) kaldırıldı: Tripo kuryelerine geçir */if(!(S.look.body>=2&&S.look.body<=6))S.look.body=S.look.body===1?5:4;if(!Array.isArray(S.cos))S.cos=[];if(!Array.isArray(S.early))S.early=[];if(!Array.isArray(S.pawF))S.pawF=[];if(!S.res)S.res={};if(!S.album)S.album={pets:{},views:{}};if(!S.album.pets)S.album.pets={};if(!S.album.views)S.album.views={};if(!Array.isArray(S.badges))S.badges=[];if(!S.cnt)S.cnt={clean:0,night:0,rain:0,frag:0};if(!S.pawsName)S.pawsName='Paws';if(S.warnOk===undefined)S.warnOk=true;S.home=Object.assign(FRESH().home,S.home&&typeof S.home==='object'?S.home:{});if(!Array.isArray(S.home.items))S.home.items=[];
 const save=()=>{if(NOSAVE)return;try{S.lastSeen=Date.now();localStorage.setItem(SAVE,JSON.stringify(S));}catch(e){}profSync();};
 
 /* ───────── veri ───────── */
@@ -2216,7 +2216,7 @@ function openGarage(){
     h+='<div class="row"><div class="em">📅</div><div class="tx"><b>Giriş serisi: '+S.login+'. gün</b><span>Her gün gir, ödül büyüsün: 7. günde sandık + 3 jeton. Bir gün atlarsan baştan başlar.</span></div></div>';
     S.q.items.forEach((q,i)=>{const rw=qReward(q),done=q.p>=q.g;h+='<div class="row'+(q.c?' locked':'')+'"><div class="em">'+(q.c?'✅':'🎯')+'</div><div class="tx"><b>'+esc(QDEF[q.id][0].replace('{g}',fmt(q.g)))+'</b><span>'+fmt(Math.floor(q.p))+' / '+fmt(q.g)+' · ödül 🪙 '+fmt(rw.coin)+(rw.gem?' + 💎 1':'')+'</span></div><button data-claim="'+i+'"'+(done&&!q.c?'':' disabled')+'>'+(q.c?'Alındı':'Al')+'</button></div>';});
     h+='<div class="row locked"><div class="em">⭐</div><div class="tx"><b>Günün üç görevini bitir</b><span>'+(S.q.bonus?'Bonus sandık alındı. Yarın yeni görevler gelir.':'Üçünün ödülünü de alınca bonus sandık kazanırsın.')+'</span></div></div>';}
-  else if(gtab==='look')for(const k in COS){const c=COS[k];h+='<div class="row" style="flex-wrap:wrap"><div class="tx"><b>'+c.n+'</b></div><div class="opts">'+c.o.map((o,i)=>{const own=!(o[1]||o[2]||o[3])||S.cos.includes(k+':'+i),on=S.look[k]===i;
+  else if(gtab==='look')for(const k in COS){const c=COS[k];h+='<div class="row" style="flex-wrap:wrap"><div class="tx"><b>'+c.n+'</b></div><div class="opts">'+c.o.map((o,i)=>{if(k==='body'&&i<2)return '';const own=!(o[1]||o[2]||o[3])||S.cos.includes(k+':'+i),on=S.look[k]===i;
       if(o[3]&&!own)return'<button disabled title="Hediye">'+esc(o[0])+' 🎁 '+esc(o[3])+'</button>';
       return'<button class="'+(on?'on':own?'ghost':o[2]?'gem':'')+'" data-cos="'+k+':'+i+'"'+(own||(o[2]?S.jeton>=o[2]:S.coins>=o[1])?'':' disabled')+'>'+esc(o[0])+(own?'':o[2]?' 💎 '+o[2]:' 🪙 '+fmt(o[1]))+'</button>';}).join('')+'</div></div>';}
   else{const v=curVeh(),bl=Math.max(0,Math.ceil((S.boost-Date.now())/1000));
@@ -2586,7 +2586,7 @@ function wizRender(){let h='<div class="wzdots">'+[0,1,2].map(i=>'<i class="'+(i
   if(WZ.step===0){h+='<h2>Kuryeni seç</h2><div class="wzav">'+avatarOf(WZ)+'</div>'+
     (KUR_AD[WZ.body]?'<div class="wznick">'+KUR_AD[WZ.body]+'</div>':'')+
     '<div class="wzrow">'+[3,4,5,6,2].map(v=>'<button class="'+(WZ.body===v?'':'ghost')+'" data-wb="'+v+'">'+KUR_AV[v]+' '+KUR_AD[v]+'</button>').join('')+'</div>'+
-    '<div class="wzrow"><span class="wzl">Kendin yap</span>'+[['👦 Erkek',0],['👧 Kız',1]].map(([n,v])=>'<button class="'+(WZ.body===v?'':'ghost')+'" data-wb="'+v+'">'+n+'</button>').join('')+'</div>'+
+    
     (KUR_AD[WZ.body]?'':'<div class="wzrow">'+AV_SKIN.map((s,i)=>'<button class="sw'+(WZ.skin===i?' on':'')+'" data-ws="'+i+'" aria-label="'+COS.skin.o[i][0]+'">'+(WZ.body===1?'👧':'👦')+s+'</button>').join('')+'</div>'+
     '<div class="wzrow"><span class="wzl">Saç</span>'+[0,1,2].map(i=>'<button class="hc'+(WZ.hairc===i?' on':'')+'" data-wh="'+i+'" style="background:#'+COS.hairc.c[i].toString(16).padStart(6,'0')+'" aria-label="'+COS.hairc.o[i][0]+'"></button>').join('')+'</div>');}
   else if(WZ.step===1){h+='<h2>Kurye adın</h2><p>Beğenene kadar zarı at.</p><div class="wznick">'+esc(WZ.nick)+'</div><button class="ghost" data-wn="1">🎲 Başka ad</button>';}
@@ -4457,7 +4457,7 @@ function vitUI(){const lv=levelInfo(S.xp).l,v=VEH.find(x=>x.id===VT.id),ord=vitO
       if(DYN[v.cls])h+='<div class="vrow"><span>💡 Neon</span><div class="sws">'+sw(DNEON,'neon',d.neon||0)+'</div></div>';
       if(v.cls==='araba'||v.cls==='minivan'||v.cls==='tir')h+='<div class="vrow"><span>🔢 Plaka</span><div class="sws"><button class="tx on" data-vt="pl">🎲 '+esc(plateOf(v))+'</button></div></div>';
       if(!cur)h+='<div class="vacts"><button data-vt="use">Bu aracı kullan</button></div>';}}
-  else{for(const k in COS){const c=COS[k];h+='<div class="vrow"><span>'+esc(c.n)+'</span><div class="opts">'+c.o.map((o,i)=>{const key=k+':'+i,ow=!(o[1]||o[2]||o[3])||S.cos.includes(key),on=(S.look[k]||0)===i;
+  else{for(const k in COS){const c=COS[k];h+='<div class="vrow"><span>'+esc(c.n)+'</span><div class="opts">'+c.o.map((o,i)=>{if(k==='body'&&i<2)return '';const key=k+':'+i,ow=!(o[1]||o[2]||o[3])||S.cos.includes(key),on=(S.look[k]||0)===i;
       if(!ow&&o[3])return'<button disabled title="'+esc(o[3])+' hediye eder">🎁 '+esc(o[0])+'</button>';
       return'<button class="'+(on?'on':ow?'ghost':o[2]?'gem':'')+'" data-vt="cos:'+key+'"'+(ow||(o[2]?S.jeton>=o[2]:S.coins>=o[1])?'':' disabled')+'>'+esc(o[0])+(ow?'':o[2]?' 💎 '+o[2]:' 🪙 '+fmt(o[1]))+'</button>';}).join('')+'</div></div>';}}
   h+='<div class="vmsg">'+esc(VT.msg||'')+'</div>';$('vbot').innerHTML=h;}
