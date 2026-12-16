@@ -133,6 +133,9 @@ body.inhome #gauge{display:none!important}
 .pzWc h2{font-family:'Lilita One',sans-serif;margin:6px 0 2px;font-size:32px}.pzSt{font-size:40px;letter-spacing:4px}.pzSt span{opacity:.2}.pzRw{font-size:15px;line-height:1.5}.pzWb{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 #fade{position:fixed;inset:0;background:#05070d;opacity:0;pointer-events:none;z-index:4}
 #padL{left:0} #padR{right:0} #padT{right:0;bottom:76px;flex-direction:column} #padT button{width:46px;height:46px;font-size:20px}
+#padJ{left:86px;bottom:160px;transform:translateX(-50%);gap:14px} #padJ button{width:58px;height:58px;font-size:24px;background:rgba(255,255,255,.22)}
+#padT button.ctx{background:rgba(255,214,80,.35);border-color:rgba(255,214,80,.8);animation:ctxN 1.4s infinite}@keyframes ctxN{50%{transform:scale(1.1)}}
+#tF.ctx{background:rgba(255,120,80,.4)}
 @media (pointer:coarse){.pad{display:flex} #prompt{bottom:84px} #joyZone{display:block} #padL{display:none!important} #gauge{left:50%;transform:translateX(-50%);bottom:6px;width:150px;padding:6px 10px;gap:3px} #gauge #vehname{display:none} #gauge #speed{font-size:20px}}
 @media (pointer:coarse) and (max-width:520px){#gauge{bottom:78px} #prompt{bottom:150px}}
 @media (max-width:520px){.odat,.gart{display:none} #setBtn{left:48px} #odaBtn{left:92px} #pzBtn{left:136px} #zone{max-width:calc(100vw - 206px);box-sizing:border-box;white-space:normal;font-size:11px;line-height:1.25;text-align:right}}
@@ -267,7 +270,8 @@ body.inhome #gauge{display:none!important}
   <div id="joyZone"><div id="joy" class="idle"><div id="joyK"></div></div></div>
   <div id="padL" class="pad"><button id="tL" aria-label="Sola dön">◀</button><button id="tR" aria-label="Sağa dön">▶</button></div>
   <div id="padR" class="pad"><button id="tB" aria-label="Turbo">⚡</button><button id="tD" aria-label="Fren">▼</button><button id="tU" aria-label="Gaz">▲</button></div>
-  <div id="padT" class="pad"><button id="tJ" aria-label="Zıpla">⤒</button><button id="tF" aria-label="Tekrar bin">🛞</button><button id="tC" aria-label="Kokpit">🎥</button><button id="tH" aria-label="Korna">📯</button><button id="tE" aria-label="Sev">❤️</button><button id="tP" aria-label="Fotoğraf">📷</button><button id="tQ" aria-label="Tek teker">🤸</button><button id="tT" aria-label="Selam">👋</button></div>
+  <div id="padJ" class="pad"><button id="tJ" aria-label="Zıpla">⤒</button><button id="tQ2" aria-label="Alçal">⬇</button></div>
+  <div id="padT" class="pad"><button id="tF" aria-label="Tekrar bin">🛞</button><button id="tC" aria-label="Kokpit">🎥</button><button id="tH" aria-label="Korna">📯</button><button id="tE" aria-label="Sev">❤️</button><button id="tP" aria-label="Fotoğraf">📷</button><button id="tQ" aria-label="Tek teker">🤸</button><button id="tT" aria-label="Selam">👋</button></div>
 </div></div>
 
 <div id="modal" class="overlay" hidden><div class="win" id="win"></div></div>
@@ -2452,9 +2456,27 @@ function interact(){if(modalOpen)return;if(HM.on){homeExit();return;}if(homeTry(
 function unstuck(){if(HM.on){homeRot();return;}if(SEAC[curVeh().cls]){const d=nearPOI('dock').b;P.x=d.w.x;P.z=d.w.z;P.h=d.w.h;P.speed=0;toast('En yakın iskeleye döndün');return;}P.vy=0;const n=nearPOI('branch');P.x=n.b.x;P.z=n.b.z+3;P.speed=0;P.y=0;toast('En yakın şubeye döndün');}
 $('prompt').addEventListener('click',()=>{if(P.fall)remount();else interact();});
 $('tH').addEventListener('pointerdown',e=>{e.preventDefault();horn();});$('tE').addEventListener('pointerdown',e=>{e.preventDefault();if(!modalOpen)interact();});
+/* Düğmeler araca ve duruma göre: yalnız o an işe yarayanlar görünür */
+function ctxE(){const v=curVeh(),d=(x,z)=>Math.hypot(P.x-x,P.z-z);
+  if(d(HDOOR.x,HDOOR.z)<5)return['🏠','Eve gir'];if(d(HSHOP.x,HSHOP.z)<5)return['🛍️','Dükkân'];
+  if(ICE&&ICE.g&&d(ICE.g.position.x,ICE.g.position.z)<=6.5)return['🍦','Dondurma al'];
+  if(SIMIT&&SIMIT.on&&SIMIT.g&&d(SIMIT.g.position.x,SIMIT.g.position.z)<=3.5)return['🥯','Simit al'];
+  const q=nearPOI();if(q.b&&(q.b.kind==='dock'||q.b.kind==='airport')&&q.d<14)return q.b.kind==='dock'?['⚓','İskele']:['✈️','Havaalanı'];
+  if(q.b&&q.d<=5){if(q.b.kind==='branch')return['📦','Kargo al'];if(v.tank)return['⛽','Yakıt al'];return null;}
+  if(v.cls==='yaya'){if(DOG.g&&d(DOG.g.position.x,DOG.g.position.z)<2.4)return['❤️','Sev'];for(const c of CRIT)if(c.h.g.visible&&d(c.x,c.z)<2.4)return['❤️','Sev'];}
+  return null;}
+const PADD={k:'',t:0};
+function padGuncelle(dt){PADD.t-=dt||0;if(PADD.t>0)return;PADD.t=0.2;const v=curVeh(),c=v.cls,air=!!AIRC[c],car=c==='araba'||c==='minivan',iki=c==='bisiklet'||c==='motor',ayak=c==='yaya'||c==='scooter'||iki;
+  const e=ctxE(),fall=!!P.fall;
+  const J=air?['⬆','Yüksel']:car?['🌀','Drift (dönerken basılı tut)']:ayak?['⤒','Zıpla']:null;
+  const key=[c,e&&e[0],fall].join('|');if(key===PADD.k)return;PADD.k=key;
+  const sh=(id,on)=>{$(id).style.display=on?'':'none';};
+  sh('tJ',!!J);if(J){$('tJ').textContent=J[0];$('tJ').setAttribute('aria-label',J[1]);}sh('tQ2',air);
+  sh('tF',fall);$('tF').classList.toggle('ctx',fall);sh('tC',!!CLOSED[c]);sh('tH',c!=='yaya');sh('tQ',iki);
+  sh('tE',!!e);if(e){$('tE').textContent=e[0];$('tE').setAttribute('aria-label',e[1]);}$('tE').classList.toggle('ctx',!!e);}
 $('tzUse').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();useTrap();});$('tzNext').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tzNext();});
 $('tJ').addEventListener('pointerdown',e=>{e.preventDefault();keys.j=1;});for(const ev_ of['pointerup','pointerleave','pointercancel'])$('tJ').addEventListener(ev_,()=>{keys.j=0;});
-$('tQ').addEventListener('pointerdown',e=>{e.preventDefault();keys.q=1;});for(const ev_ of['pointerup','pointerleave','pointercancel'])$('tQ').addEventListener(ev_,()=>{keys.q=0;});$('tT').addEventListener('pointerdown',e=>{e.preventDefault();emoToggle();});$('tF').addEventListener('pointerdown',e=>{e.preventDefault();remount();});$('tC').addEventListener('pointerdown',e=>{e.preventDefault();if(typeof toggleCockpit==='function')toggleCockpit();});
+$('tQ').addEventListener('pointerdown',e=>{e.preventDefault();keys.q=1;});$('tQ2').addEventListener('pointerdown',e=>{e.preventDefault();keys.q=1;});for(const ev_ of['pointerup','pointerleave','pointercancel'])$('tQ2').addEventListener(ev_,()=>{keys.q=0;});for(const ev_ of['pointerup','pointerleave','pointercancel'])$('tQ').addEventListener(ev_,()=>{keys.q=0;});$('tT').addEventListener('pointerdown',e=>{e.preventDefault();emoToggle();});$('tF').addEventListener('pointerdown',e=>{e.preventDefault();remount();});$('tC').addEventListener('pointerdown',e=>{e.preventDefault();if(typeof toggleCockpit==='function')toggleCockpit();});
 
 /* ───────── mini harita ───────── */
 const WB={x0:-2350,x1:2650,z0:-2300,z1:2300};/* haritanın kapsadığı dünya */
@@ -3897,7 +3919,7 @@ function updAir(dt){const v=curVeh();
   else AIRW.rot=0;
   if(SEAC[v.cls]){player.rotation.z=Math.sin(tAll*1.1)*0.04-st*0.05*clamp(sp/10,0,1);player.rotation.x=Math.sin(tAll*1.4)*0.025-clamp(sp/40,0,0.08);
     if(sp>3&&Math.random()<dt*(6+sp)){const bx=P.x-Math.sin(P.h)*(v.kind==='kargo'?6:3),bz=P.z-Math.cos(P.h)*(v.kind==='kargo'?6:3);burst(bx+(Math.random()-0.5)*1.5,WATER_Y+0.2,bz+(Math.random()-0.5)*1.5,[0xffffff,0xe3f2fd],3,1.5);}}
-  $('tJ').textContent=AIRC[v.cls]?'⬆':'⤒';$('tQ').textContent=AIRC[v.cls]?'⬇':'🤸';}
+  try{padGuncelle(dt);}catch(_){} }
 
 function skyUpdate(dt){if(!started)return;updAir(dt);}
 
@@ -4210,7 +4232,7 @@ function homeKey(e){const c=e.code;
   return false;}
 
 /* ev arayüzü */
-{const st=document.createElement('style');st.textContent='body.inhome #mission,body.inhome #right,body.inhome #prompt,body.inhome #padT,body.inhome #garageBtn,body.inhome #emoUI,body.inhome #goalW{display:none!important}'
+{const st=document.createElement('style');st.textContent='body.inhome #mission,body.inhome #right,body.inhome #prompt,body.inhome #padT,body.inhome #padJ,body.inhome #garageBtn,body.inhome #emoUI,body.inhome #goalW{display:none!important}'
   +'#homeUI{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(720px,calc(100% - 32px));pointer-events:none}'
   +'#homeUI .hb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:auto}#homeUI .hb button{font-size:15px;padding:10px 14px}#homeUI .chip{pointer-events:none;font-size:13px;text-align:center}'
   +'@media (pointer:coarse){#homeUI{bottom:150px}}';document.head.appendChild(st);
