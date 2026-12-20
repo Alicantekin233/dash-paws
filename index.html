@@ -1343,6 +1343,10 @@ function buildZirve(L){PUTCK=17;Object.assign(L,{e:'🏔️',col:'#5c6bc0'});
   for(let k=0;k<NT;k++){const a=pts[k],b=pts[k+1],m=a.clone().add(b).multiplyScalar(0.5),len=a.distanceTo(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,len,4),M(0x263238,0.4,0.6));c.position.copy(m);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());scene.add(c);}
   const tlen=[0];for(let k=1;k<pts.length;k++)tlen.push(tlen[k-1]+pts[k].distanceTo(pts[k-1]));
   ZTEL={pts,tlen,len:tlen[tlen.length-1],bot:{x:tx-10,z:pts[0].z},top:{x:tx-10,z:pts[NT].z}};
+  {const tb=(t,bg,x,y,z,sx)=>{const l=label(t,bg,'#fff',sx);l.position.set(x,y,z);scene.add(l);};
+   tb('🚡 TELEFERİK','#d7263d',tx,pts[0].y+9,pts[0].z,20);tb('☕ KAYAK KAFE','#8d5a3a',ZX-70,Y0+16,ZL.z1-70,11);
+   tb('🏂 START','#1d6fd6',zPX(Z_TOP),mtnY(zPX(Z_TOP),zZ(Z_TOP))+12,zZ(Z_TOP),12);tb('🚡 TELEFERİK','#d7263d',tx,pts[NT].y+6,pts[NT].z,12);
+   tb('🏔️ ZİRVE ↑','#5c6bc0',ZX,Y0+10,IS.camli.z0+30,12);tb('🏔️ Zirve Adası','#5c6bc0',ZX,Y0+12,ZL.z1+6,10);}
   const cabM=M(0xd7263d,0.5),glM=M(0xbfe3ff,0.1,0.3);for(let k=0;k<7;k++){const gp=new THREE.Group();const b=new THREE.Mesh(UB,cabM);b.scale.set(2.2,2,2.2);b.position.y=-2.6;gp.add(b);const w=new THREE.Mesh(UB,glM);w.scale.set(2.3,0.8,2.3);w.position.y=-2.3;gp.add(w);const r=new THREE.Mesh(UB,M(0x37474f,0.5,0.5));r.scale.set(0.12,1.4,0.12);r.position.y=-0.8;gp.add(r);scene.add(gp);ZCAB.push({g:gp,s:k/7});}
   /* toplanacak yıldızlar, hız okları ve rampalar pist üstünde */
   const starM=new THREE.MeshBasicMaterial({color:0xffd54a}),starG=new THREE.OctahedronGeometry(0.9,0);
