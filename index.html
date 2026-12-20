@@ -4878,6 +4878,8 @@ function loop(t){requestAnimationFrame(loop);if(window.__camHold||REST.on){rende
   else{tAll+=dt;const a=tAll*0.05;camera.position.set(-H+260+Math.cos(a)*300,120,Math.sin(a)*300);camera.lookAt(-H+260,10,0);dome.position.copy(camera.position);sun.position.set(camera.position.x+80,150,camera.position.z+70);sun.target.position.set(-H+260,0,0);}
   drvUpd();try{renderer.render(scene,camera);}catch(e){if(!window.__rE){window.__rE=1;console.warn('render',e.message);}}}
 function start(){if(started)return;if(!PROF.cur||!$('wiz').hidden){if(!PROF.cur&&$('wiz').hidden)wizOpen();return;}started=true;stReveal();try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}
+  if(/(^|[?&#])zirve(=|&|$)/.test((location.search||'').slice(1)+'&'+(location.hash||'').slice(1))&&ZTEL){try{if(curVeh().cls!=='yaya'&&vehSwitch('yaya',true))applyVehicle();}catch(e){}
+    P.x=ZTEL.bot.x-3;P.z=ZTEL.bot.z+4;P.y=groundY(P.x,P.z);P.vy=0;P.speed=0;P.h=Math.PI/2;setTimeout(()=>toast('🏔️ Zirve Adası! 🚡 düğmesine bas, teleferikle zirveye çık','good'),1500);}
   camera.position.set(P.x-12,8,P.z);
   const today=dayStr();if(S.day!==today){S.login=S.day===dayStr(1)?(S.login||0)+1:1;S.day=today;const d7=(S.login-1)%7,rw=[[50,0],[100,0],[0,1],[200,0],[300,0],[0,2],[0,3]][d7];S.coins+=rw[0];S.jeton+=rw[1];if(d7===6)S.chest++;
     toast('📅 '+S.login+'. gün girişi: '+(rw[0]?'+'+rw[0]+' coin':'+'+rw[1]+' jeton')+(d7===6?' + sandık':'')+' · yarın daha fazlası','good');save();}
