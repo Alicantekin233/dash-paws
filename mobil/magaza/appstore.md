@@ -82,7 +82,7 @@ Dash & Paws'ta küçük bir kuryesin ve büyük bir hayalin var: kendi kargo şi
 • Gece gündüz değişen, özel günlerde süslenen canlı bir şehir
 
 • 4 harfli kodla oda kur, arkadaşlarınla aynı şehirde buluş (en çok 6 kişi, sohbet yok)
-• Zirve Adası'nda telesiyejle çık, snowboardla in, dev kartopundan kaç
+• Zirve Adası'nda telesiyejle çık, 2 kilometrelik pistten snowboardla in, dev kartopundan kaç
 
 Reklam yok. Hesap yok. Tek başına internetsiz oynanır; arkadaş odası internet ister. Veli panelinden günlük oyun süresi sınırlanabilir.
 ```
