@@ -20,7 +20,7 @@ Sonra Android Studio'da `android/` klasörünü, Mac'te Xcode ile `ios/App/App.x
 ## Uygulama ayarı (`uygulama-ayar.json`)
 
 Yalnız telefon sürümünü etkiler:
-- Dash & Paws `odaKapali: true` → arkadaş odası (PeerJS, internet üzerinden) uygulamada gizli.
+- Dash & Paws `odaVeli: true` → arkadaş odası açık; ilk kullanımda ebeveyn kapısı sorulur. Tamamen kapatmak için `odaKapali: true`.
 - Sipariş Var! `magazaTest: false` → test elmas paketleri uygulamada gizli; gerçek satın alma eklenene kadar böyle kalmalı.
 
 ## Simge ve açılış ekranı

@@ -24,7 +24,7 @@ Bütün içerik sorularına "Yok / Hayır": şiddet, korku, kumar, alkol-sigara,
 ```
 The game works fully offline. No account, no login, no ads, no in-app purchases, no data collection.
 All progress is stored locally on the device. The game is in Turkish.
-Oyun internetsiz çalışır; hesap, reklam ve satın alma yoktur.
+Oyun internetsiz çalışır; hesap, reklam ve satın alma yoktur. (Dash & Paws: isteğe bağlı arkadaş odası internet ister, ebeveyn kapısının arkasındadır, 4 harfli kodla girilir, sohbet yoktur.)
 ```
 
 İletişim bilgisi kısmına ad, telefon ve destek e-postası istenir (yalnız Apple görür).
@@ -81,5 +81,8 @@ Dash & Paws'ta küçük bir kuryesin ve büyük bir hayalin var: kendi kargo şi
 • Kuryeni ve evcil dostunu seç
 • Gece gündüz değişen, özel günlerde süslenen canlı bir şehir
 
-Reklam yok. Hesap yok. İnternet gerekmez. Veli panelinden günlük oyun süresi sınırlanabilir.
+• 4 harfli kodla oda kur, arkadaşlarınla aynı şehirde buluş (en çok 6 kişi, sohbet yok)
+• Zirve Adası'nda telesiyejle çık, snowboardla in, dev kartopundan kaç
+
+Reklam yok. Hesap yok. Tek başına internetsiz oynanır; arkadaş odası internet ister. Veli panelinden günlük oyun süresi sınırlanabilir.
 ```
