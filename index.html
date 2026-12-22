@@ -313,7 +313,7 @@ body:not(.oyunda) #ui{visibility:hidden}body:not(.oyunda) #toasts{visibility:vis
     <button id="go" hidden>▶ OYNA</button>
     <div class="sttiles" id="stTiles" hidden><button id="stOda"><i>👥</i><b>Arkadaşınla</b><small>Oda kur ya da katıl</small></button><button id="stKayak"><i>🏂</i><b>Zirve Adası</b><small>Snowboardla in</small></button><button id="vitBtn"><i>🏆</i><b>Garajım</b><small>Araçların</small></button></div>
     <div id="stTease" class="tease" aria-live="polite"></div>
-    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><span id="surumTag">sürüm 4.6</span></div>
+    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><span id="surumTag">sürüm 4.6.1</span></div>
   </div>
   <div id="wiz" hidden></div>
   <div id="how" hidden><h2>Nasıl oynanır</h2>
@@ -436,7 +436,9 @@ let LOBYA=true;const curVeh=()=>LOBYA?VEH[0]:VEH.find(v=>v.id===S.veh)||VEH[0];
 const curPet=()=>PETS.find(p=>p.id===S.pet)||null;
 function levelInfo(xp){let l=1,need=120;while(xp>=need){xp-=need;l++;need=Math.round(120*Math.pow(1.3,l-1));}return{l,cur:xp,need};}
 if(DEMO){let xp=0;for(let l=1;l<25;l++)xp+=Math.round(120*Math.pow(1.3,l-1));if(S.xp<xp)S.xp=xp;if(S.coins<1e6)S.coins=1e7;if(S.jeton<100)S.jeton=500;
-  for(const v of VEH)if(!S.owned.includes(v.id))S.owned.push(v.id);if(!S.mode)S.mode='kurye';if(!S.nick)S.nick='Tanıtım Kuryesi';if(!S.ekipSeen){S.ekipSeen=1;S.look.body=3;}}
+  for(const v of VEH)if(!S.owned.includes(v.id))S.owned.push(v.id);if(!S.mode)S.mode='kurye';if(!S.nick)S.nick='Tanıtım Kuryesi';if(!S.ekipSeen){S.ekipSeen=1;S.look.body=3;}
+  /* deneme bağlantısında gerçekten her şey açık: dostlar, ev, dükkân (kıyafetler ve şubeler aşağıda) */
+  for(const q of PETS)if(!S.pets.includes(q.id))S.pets.push(q.id);S.home.lv=3;S.home.shop=3;if(!S.home.shopT)S.home.shopT=Date.now();}
 const rankOf=l=>{let r=RANKS[0];for(const k of RANKS)if(l>=k[0])r=k;return r;};
 const WEAR_MAX=10;
 const fuelOf=id=>S.fuel[id]===undefined?1:S.fuel[id];
@@ -4741,6 +4743,8 @@ const regBranches=id=>brAll().filter(b=>BRREG[b.name]===id);
 const regDone=id=>{const l=regBranches(id);return l.length>0&&l.every(b=>isOwn(b.name));};
 function empInit(){if(!S.emp||typeof S.emp!=='object')S.emp={};if(!S.emp.br)S.emp.br={};if(!S.emp.term)S.emp.term={};if(!Array.isArray(S.emp.regs))S.emp.regs=[];
   for(const n of ownedBr())if(!S.emp.br[n])S.emp.br[n]={lv:1,t:Date.now()};for(const k in S.emp.term)if(S.emp.term[k]&&!S.emp.term[k].t)S.emp.term[k]={t:Date.now()};}
+if(DEMO){for(const k in COS)COS[k].o.forEach((o,i)=>{if((o[1]||o[2]||o[3])&&!S.cos.includes(k+':'+i))S.cos.push(k+':'+i);});if(!S.emp||typeof S.emp!=='object')S.emp={};if(!S.emp.br)S.emp.br={};if(!S.emp.term)S.emp.term={};
+  if(!S.co)S.co={name:'Dash Kargo',br:0,emps:[],req:[],cand:[],unpaid:0,owned:[]};S.co.owned=brAll().map(b=>b.name);S.co.br=S.co.owned.length;if(!S.co.cand||!S.co.cand.length)refreshCands();for(const n of S.co.owned)if(!S.emp.br[n])S.emp.br[n]={lv:3,t:Date.now()};for(const k in TERMS)if(!S.emp.term[k])S.emp.term[k]={t:Date.now()};S.emp.regs=REGS.map(q=>q.id);setLogo(S.co.name);ownBranchLabels();}
 empInit();
 const brRate=n=>{const b=S.emp.br[n];if(!b)return 0;const r=regOf(n);return Math.round(r.rate*BRUP[b.lv]*(regDone(r.id)?REG_BONUS:1));};
 const accOf=(t,rate)=>Math.floor(Math.min(BR_CAP,Math.max(0,(Date.now()-(t||Date.now()))/3.6e6))*rate);
@@ -5353,7 +5357,7 @@ loadGLB();loadEnv();loadCity();loadHouses();
 let YUKK=0;function kalanYukle(){if(YUKK)return;YUKK=1;loadTripoTraffic();setTimeout(loadTripoCars,700);setTimeout(loadAnimals,1800);setTimeout(loadTripoSeaAir,3000);}
 setTimeout(kalanYukle,9000);
 
-if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='4.6';
+if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='4.6.1';
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 if(DAVET&&PROF.cur)setTimeout(davetGit,1500);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
