@@ -10,7 +10,7 @@ v=h.hexdigest()[:10]
 open('sw.js','w').write(f"""// Otomatik üretildi: tools/sw_uret.py. Elle düzenleme.
 const SURUM='dp-{v}';
 const DOSYALAR={json.dumps(['./']+files,ensure_ascii=False)};
-self.addEventListener('install',e=>{{self.skipWaiting();e.waitUntil(caches.open(SURUM).then(c=>c.addAll(DOSYALAR.map(f=>new Request(f,{{cache:'reload'}})))));}});
+self.addEventListener('install',e=>{{self.skipWaiting();e.waitUntil(caches.open(SURUM).then(c=>c.addAll(DOSYALAR.map(f=>new Request(f,{{cache:'no-cache'}})))));}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==SURUM).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));}});
 self.addEventListener('fetch',e=>{{
   if(e.request.method!=='GET')return;

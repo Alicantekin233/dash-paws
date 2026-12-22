@@ -53,7 +53,7 @@ body.driving #goalW{opacity:.0;pointer-events:none} #goalW{transition:opacity .4
 body.inhome #gauge{display:none!important}
 /* sanal kol (joystick): dokunmatikte sol alt; parmağın değdiği yerde açılır */
 #joyZone{position:absolute;left:0;bottom:0;width:46%;height:56%;display:none;pointer-events:auto;touch-action:none}
-#joy{position:absolute;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.38);transition:opacity .2s}
+#joy{position:absolute;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:rgba(16,28,60,.28);border:2px solid rgba(255,255,255,.38);transition:opacity .2s}
 #joy.idle{opacity:.5}
 #joyK{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 #garageBtn{position:absolute;left:0;top:156px;padding:6px 10px;font-size:14px}
@@ -97,7 +97,7 @@ body.inhome #gauge{display:none!important}
 @keyframes popin{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 
 .pad{position:absolute;bottom:0;display:none;gap:10px}
-.pad button{width:64px;height:64px;font-size:26px;border-radius:50%;background:rgba(255,255,255,.16);color:var(--ink);border:1px solid var(--line);padding:0}
+.pad button{width:64px;height:64px;font-size:26px;border-radius:50%;background:rgba(16,28,60,.5);color:var(--ink);border:1px solid var(--line);padding:0}
 #trapW{position:absolute;left:12px;bottom:96px;display:flex;align-items:center;gap:6px;pointer-events:auto;z-index:3}
 #trapW[hidden]{display:none}
 @media (pointer:coarse) and (max-width:520px){#ui #trapW{margin-bottom:18px}}
@@ -221,6 +221,7 @@ body.inhome #gauge{display:none!important}
 .wzrow .age{font-size:22px;padding:12px 18px;min-width:100px;display:flex;flex-direction:column;align-items:center;gap:2px}.wzrow .age small{font-size:12px;font-weight:500}.wzd{font-size:13px}.wznick{font-family:var(--display);font-size:clamp(26px,7vw,36px);color:var(--sun);margin:10px 0 14px}
 .wzfoot{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.pgq{font-family:var(--display);font-size:34px;color:var(--sun);margin:6px 0 10px}
 .pg input{width:100%;font:inherit;font-size:24px;text-align:center;padding:10px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink)}
+@media (pointer:coarse){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#ui .panel{background:rgba(16,28,60,.82)}}
 @media (max-width:520px){#ui #mission{bottom:auto;top:196px;left:0;right:0;width:auto;min-width:0;box-sizing:border-box;padding:7px 9px}#ui #toasts{top:270px}#mission #mname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mission #mbody{min-width:0;flex:1}}
 @media (pointer:coarse) and (max-width:520px){#ui #gauge{left:0;right:auto;transform:none;bottom:206px;width:112px}#ui #trapW{right:62px;bottom:142px;margin-bottom:0}}
 @media (pointer:coarse) and (max-height:500px){#ui #trapW{right:62px;bottom:142px;flex-direction:row-reverse}}
@@ -312,7 +313,7 @@ body:not(.oyunda) #ui{visibility:hidden}body:not(.oyunda) #toasts{visibility:vis
     <button id="go" hidden>▶ OYNA</button>
     <div class="sttiles" id="stTiles" hidden><button id="stOda"><i>👥</i><b>Arkadaşınla</b><small>Oda kur ya da katıl</small></button><button id="stKayak"><i>🏂</i><b>Zirve Adası</b><small>Snowboardla in</small></button><button id="vitBtn"><i>🏆</i><b>Garajım</b><small>Araçların</small></button></div>
     <div id="stTease" class="tease" aria-live="polite"></div>
-    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><span id="surumTag">sürüm 4.4</span></div>
+    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><span id="surumTag">sürüm 4.5</span></div>
   </div>
   <div id="wiz" hidden></div>
   <div id="how" hidden><h2>Nasıl oynanır</h2>
@@ -552,14 +553,20 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:!(matchMedia('(pointer:
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.95;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xbfe3ff,220,1500);
+const scene=new THREE.Scene();
+/* 4.5 hız: konum hesabı yalnız görünen nesneler için (sahnede 35 bin parça var, çoğu gizli). Gizli olan görünür olunca kendiliğinden güncellenir */
+function hizliMW(o,f){if(o.matrixAutoUpdate)o.updateMatrix();if(o.matrixWorldNeedsUpdate||f){if(o.parent===null)o.matrixWorld.copy(o.matrix);else o.matrixWorld.multiplyMatrices(o.parent.matrixWorld,o.matrix);o.matrixWorldNeedsUpdate=false;f=true;}
+  if(o.isSkinnedMesh){if(o.bindMode==='attached')o.bindMatrixInverse.copy(o.matrixWorld).invert();}else if(o.isCamera)o.matrixWorldInverse.copy(o.matrixWorld).invert();
+  const c=o.children;for(let i=0,n=c.length;i<n;i++){const q=c[i];if(q.visible)hizliMW(q,f);else if(f)q.matrixWorldNeedsUpdate=true;}}
+scene.updateMatrixWorld=function(f){if(f)THREE.Object3D.prototype.updateMatrixWorld.call(this,true);else hizliMW(this,false);};
+scene.fog=new THREE.Fog(0xbfe3ff,220,1500);
 const camera=new THREE.PerspectiveCamera(58,1,0.3,10000);
 function resize(){const w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 window.addEventListener('resize',resize);resize();
 const lin=hex=>new THREE.Color(hex).convertSRGBToLinear();
 const hemi=new THREE.HemisphereLight(lin(0xcfe4ff),lin(0x8c8a78),0.9);scene.add(hemi);
 const sun=new THREE.DirectionalLight(lin(0xfff1d8),3);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:1,far:500});sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.04;
+renderer.debug.checkShaderErrors=false;renderer.shadowMap.autoUpdate=false;let golgeN=0;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:1,far:500});sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.04;
 scene.add(sun);scene.add(sun.target);
 const nightLamp=new THREE.PointLight(lin(0xffe2a8),0,45,1.6);scene.add(nightLamp);
 
@@ -1600,7 +1607,7 @@ function uzyInit(){const L=[],add=(g,c,pv,a)=>{const q=g.index?g.toNonIndexed():
 function uzyAdd(p,yur){const im=UZY.im,i=UZY.n;if(i>=UZY.MAX)return;UZY.n++;const a=im.geometry.attributes,c=p.lc;p.h.g.updateMatrix();im.setMatrixAt(i,p.h.g.matrix);a.iTop.setXYZW(i,c[0].r,c[0].g,c[0].b,p.ph);a.iBot.setXYZ(i,c[1].r,c[1].g,c[1].b);a.iSkin.setXYZ(i,c[2].r,c[2].g,c[2].b);a.iHair.setXYZ(i,c[3].r,c[3].g,c[3].b);a.iR.setXYZW(i,0,0,yur?1:0.06,3);}
 function uzySon(){const im=UZY.im;if(!im)return;im.count=UZY.n;if(UZY.n){im.instanceMatrix.needsUpdate=true;for(const k of['iTop','iBot','iSkin','iHair','iR'])im.geometry.attributes[k].needsUpdate=true;}UZY.n=0;}
 /* yayayı yakınsa gerçek modelle, uzaksa ortak kalıpla göster; true: uzak (canlandırma gerekmez) */
-function yayaUzak(p,d2,yur){const R_=lastQ===1?18:lastQ===2?28:42,uz=d2>(p.uz?R_*R_*0.8:R_*R_);if(p.uz!==uz){p.uz=uz;for(const c of p.h.g.children)c.visible=!uz;}if(!uz)return false;if(!UZY.im)uzyInit();uzyAdd(p,yur);return true;}
+function yayaUzak(p,d2,yur){const R_=lastQ===1?14:lastQ===2?22:38,uz=d2>(p.uz?R_*R_*0.8:R_*R_);if(p.uz!==uz){p.uz=uz;for(const c of p.h.g.children)c.visible=!uz;}if(!uz)return false;if(!UZY.im)uzyInit();uzyAdd(p,yur);return true;}
 let PPLT_=0;function pplCull(dt){PPLT_-=dt;if(PPLT_>0)return;PPLT_=0.25;const R_=lastQ===1?95:lastQ===2?140:200;for(const q of PPLG)q.m.visible=Math.hypot(q.x-camera.position.x,q.z-camera.position.z)<R_+q.r;}
 function zirvePeople(){PUTCK=18;
   ZSEAT.forEach((s,k)=>{if(k%5!==4){PUTCK=s[2]<ZB-300?3990:18;statHuman(s[0],s[1],s[2],s[3],'sit',k%7===3?0.7:1);PUTCK=18;}});
@@ -5135,11 +5142,11 @@ function update(dt){
 let last=0,saveT=0,last2=0;
 /* 4.2 giriş lobisi: gerçek şehirde duran kendi kuryen */
 function lobiUpd(dt){LOB.t+=dt;if(LOB.vt){LOB.vt=0;LOBYA=true;try{applyVehicle();}catch(e){}}if(LOB.t<0.3)dayT=0.12;try{update(dt);}catch(e){if(!LOB.e){LOB.e=1;console.warn('lobi',e);}}if(ODA.on)odaUpd(dt);
-  if(!LOB.on&&LOB.t>0.6&&((GL.ready&&hero&&hero.glb)||LOB.t>12)){LOB.on=true;try{renderer.compile(scene,camera);}catch(e){}$('start').classList.add('lobi');}
+  if(!LOB.on&&LOB.t>0.6&&((GL.ready&&hero&&hero.glb)||LOB.t>12)){LOB.on=true;kalanYukle();try{renderer.compile(scene,camera);}catch(e){}$('start').classList.add('lobi');}
   if(LOB.on&&hero&&hero.glb&&!modalOpen){LOB.w=(LOB.w||0)+dt;}
   const fx=Math.sin(P.h),fz=Math.cos(P.h),ls=innerWidth>innerHeight*1.15,sw=Math.sin(tAll*0.35)*0.28,cs=Math.cos(sw),sn=Math.sin(sw),dx=fx*cs+fz*sn,dz=fz*cs-fx*sn,d=ls?4.6:5.4,ox=ls?1.5:0,ly=ls?1.0:-0.05;
   camera.position.set(P.x+dx*d,P.y+1.55,P.z+dz*d);camera.lookAt(P.x-dz*ox*-1,P.y+ly,P.z-dx*ox);camera.fov=58;camera.updateProjectionMatrix();dome.position.copy(camera.position);}
-function loop(t){requestAnimationFrame(loop);if(window.__camHold||REST.on){renderer.render(scene,camera);return;}const dt=Math.min(0.05,(t-last)/1000||0.016);last=t;
+function loop(t){requestAnimationFrame(loop);if(window.__camHold||REST.on){renderer.render(scene,camera);return;}const dt=Math.min(0.05,(t-last)/1000||0.016);last=t;if(VT.on||HM.on||CUT||REST.on)renderer.shadowMap.needsUpdate=true;
   if(PZ.on){if(ODA.on)odaUpd(dt);return;}
   fpsTick((t-last2)/1000||0.016);last2=t;
   if(VT.on){if(!started){LOBYA=false;LOB.vt=1;}vitUpd(dt);if(started)veliTick(dt);drvUpd();renderer.render(scene,camera);return;}
@@ -5147,6 +5154,7 @@ function loop(t){requestAnimationFrame(loop);if(window.__camHold||REST.on){rende
   else if(started){if(HM.on){homeUpd(dt);coTick(dt);updBreak(dt);}else{guvenli(dt);coTick(dt);liveUpdate(dt);}bekci(dt);veliTick(dt);saveT+=dt;if(saveT>20){saveT=0;save();}}
   else lobiUpd(dt);
   {const nr=camera.position.y>P.y+14||camera.position.y>40?1.2:0.3;if(camera.near!==nr){camera.near=nr;camera.updateProjectionMatrix();}}
+  if(renderer.shadowMap.enabled&&(lastQ===3?(golgeN++&1)===0:golgeN++%3===0))renderer.shadowMap.needsUpdate=true;
   drvUpd();try{renderer.render(scene,camera);}catch(e){if(!window.__rE){window.__rE=1;console.warn('render',e.message);}}}
 let ZGIT=false;
 function start(){if(started)return;if(!PROF.cur||!$('wiz').hidden){if(!PROF.cur&&$('wiz').hidden)wizOpen();return;}started=true;stReveal();try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}
@@ -5161,9 +5169,12 @@ function start(){if(started)return;if(!PROF.cur||!$('wiz').hidden){if(!PROF.cur&
   audioStart();try{specialStart();}catch(e){console.warn('özel gün süsü kurulamadı',e);}fixVehPos();if(!S.mode)setTimeout(()=>openMode(true),400);if(S.pawF.length>=HPAW.length)buildStatue();
   if(S.deliv===0)toast('Sarı halkaya yürü ve E’ye bas');}
 $('go').addEventListener('click',start);
-loadGLB();loadEnv();loadCity();loadHouses();loadTripoCars();loadTripoTraffic();loadTripoSeaAir();loadAnimals();
+/* 4.5 açılış: önce kurye ve şehir; araçlar, hayvanlar, tekne ve uçaklar lobi açıldıktan sonra sırayla */
+loadGLB();loadEnv();loadCity();loadHouses();
+let YUKK=0;function kalanYukle(){if(YUKK)return;YUKK=1;loadTripoTraffic();setTimeout(loadTripoCars,700);setTimeout(loadAnimals,1800);setTimeout(loadTripoSeaAir,3000);}
+setTimeout(kalanYukle,9000);
 
-if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='4.4';
+if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='4.5';
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 if(DAVET&&PROF.cur)setTimeout(davetGit,1500);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
@@ -5174,7 +5185,7 @@ window.__dp={cam:camera,bekci,agac:()=>{const o=[];for(const t of trees)if(yolMu
 </script>
 
 <script>
-if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Çevrimdışı mod kurulamadı:',e)));
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Çevrimdışı mod kurulamadı:',e)),navigator.serviceWorker.controller?1500:15000));
 </script>
 </body>
 </html>
