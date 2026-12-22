@@ -597,10 +597,10 @@ function addChunk(obj,x,z,r){CHUNKS.push({o:obj,x,z,r});}
 /* 4.4 uzak detay: ağır modeller (binalar) uzaktayken sadeleştirilmiş dizinle çizilir; köşeler ortak, ek bellek yok denecek kadar az */
 const LODC=new Map(),LODQ=[];let LODOK=false;
 if(window.MeshoptSimplifier&&MeshoptSimplifier.supported!==false)MeshoptSimplifier.ready.then(()=>{LODOK=true;}).catch(()=>{});
-function lodIndex(geo){const pa=geo.attributes.position,n=pa.count,at=Object.keys(geo.attributes).map(k=>geo.attributes[k]),src=geo.index?geo.index.array:null,m=src?src.length:n,map=new Map(),ix=new Uint32Array(m);
+function lodIndex(geo,oran,hata){const pa=geo.attributes.position,n=pa.count,at=Object.keys(geo.attributes).map(k=>geo.attributes[k]),src=geo.index?geo.index.array:null,m=src?src.length:n,map=new Map(),ix=new Uint32Array(m);
   for(let i=0;i<m;i++){const v=src?src[i]:i;let k='';for(const a of at)for(let c=0;c<a.itemSize;c++)k+=Math.round(a.array[v*a.itemSize+c]*2048)+',';let q=map.get(k);if(q===undefined)map.set(k,q=v);ix[i]=q;}
   const P_=new Float32Array(n*3);for(let i=0;i<n;i++){P_[i*3]=pa.getX(i);P_[i*3+1]=pa.getY(i);P_[i*3+2]=pa.getZ(i);}
-  const r=MeshoptSimplifier.simplify(ix,P_,3,Math.floor(m*0.16/3)*3,0.06)[0];return r.length&&r.length<m*0.8?new THREE.BufferAttribute(new Uint32Array(r),1):null;}
+  const r=MeshoptSimplifier.simplify(ix,P_,3,Math.floor(m*(oran||0.16)/3)*3,hata||0.06)[0];return r.length&&r.length<m*0.8?new THREE.BufferAttribute(new Uint32Array(r),1):null;}
 function lodSec(c,gap){const L=c.lod;if(gap>85&&!L.far&&!L.no){if(!L.q){L.q=true;LODQ.push(L);}}const w=gap>85&&L.far?L.far:L.near;if(c.o.geometry!==w)c.o.geometry=w;}
 function lodTick(){if(!LODOK)return;while(LODQ.length){const L=LODQ.shift();let yeni=false;try{let ix=LODC.get(L.base);if(ix===undefined){yeni=true;LODC.set(L.base,null);LODC.set(L.base,ix=lodIndex(L.base));}if(!ix)L.no=true;else{
   const g=new THREE.BufferGeometry();for(const k in L.near.attributes)g.setAttribute(k,L.near.attributes[k]);g.setIndex(ix);g.boundingSphere=L.near.boundingSphere;L.far=g;}}catch(e){L.no=true;console.warn('sadeleştirme',e);}if(yeni)return;}}
@@ -1575,6 +1575,14 @@ function zirveInteract(){const p=zirvePrompt();if(!p)return false;if(p.includes(
 /* insanlar: oturanlar, seyirciler, yürüyenler, kayakçılar, telesiyej yolcuları (insan parçaları hazır olunca çağrılır) */
 /* oturan, bekleyen, el sallayan, kayan insanlar: poz başına tek kalıp, kişi başına yalnız yer ve renk (instanced); hareketi ekran kartı yapar.
    4.3: eskiden herkes ayrı örgüydü (1,5 GB bellek); artık birkaç MB. */
+/* ═════════ 4.8: ŞEHİR HALKI ═════════
+   Sokaktaki, kafedeki, duraktaki, pistteki herkes ekip kuryelerinin hafif sürümünden (yaklaşık 2.400 üçgen) gelir; saç, ten ve
+   kıyafet rengi kişiye göre değişir. Yürüyüş ve duruş kareleri bir dokuya yazılır, hareketi ekran kartı yapar: bütün halk
+   beden türü başına bir (uzaktakiler için bir daha) çizimdir. */
+const HLK={ok:false,T:[],st:[],dy:[],vis:[],H:1.62,B:['mini','deniz','aras','elif','can'],KARE:{yuru:[0,16],dur:[16,2],otur:[18,2],el:[20,2],cosku:[22,2],tel:[24,2],kay:[26,2]},F:28,MAX:230,gl2:renderer.capabilities.isWebGL2&&!!renderer.capabilities.maxVertexTextures};
+const HSKIN=[-1,0xf3cbb0,0xf6c8a6,0xd9a679,0xc98d5a,0x8f5a38,0x5b3524],HHAIR=[-1,0x17181c,0x4a2c1a,0x8a5f3a,0xd9b05e,0xa3421f,0xb8b8b8,0x2b1d14],HTOP=[0x3d6ea8,0xc23b3b,0xe9e6df,0x4f8a5a,0x2f3550,0xe0a02a,0x8a5fc0,0x7d95a8,0xe58fae,0x2fa39a,0x3a3d45,0xb06a3a,0xf07a3a,0x6ab04a],HBOT=[0x2a3450,0x4a5568,0x8a7350,0x33507a,0x8f95a0,0x26282e,0x6a4a3a,0x3f6a4a],HSHOE=[0x2a2a2e,0xf1efe9,0x6b4a2b,0xc23b3b,0x3d6ea8];
+const hPak=v=>{if(v===-1||v===undefined||v===null)return-1;const c=v.isColor?v.clone().convertLinearToSRGB().getHex():v;return c;};
+function halkKisi(){const f=Math.random()<0.5;return{b:f?pick([1,1,3]):pick([2,2,4,4,0]),c:[pick(HSKIN),pick(HHAIR),pick(HTOP),pick(HBOT),pick(HSHOE)]};}
 const PPL=new Map(),PPLU={value:0},PPLT={},PPLG=[];
 const PPL_V=`attribute float aC;attribute vec4 aP;attribute vec4 aQ;attribute vec4 iTop;attribute vec3 iBot;attribute vec3 iSkin;attribute vec3 iHair;attribute vec4 iR;uniform float uT;varying vec3 vPpl;
 vec3 pplRot(vec3 v,vec3 k,float a){float c=cos(a),s=sin(a);return v*c+cross(k,v)*s+k*dot(k,v)*(1.0-c);}
@@ -1599,7 +1607,8 @@ function pplTemplate(pose,fem,style,v){const id=pose+fem+style+v;if(PPLT[id])ret
   const po=new Float32Array(n*3),no=new Int8Array(n*3),ac=new Float32Array(n),ap=new Float32Array(n*4),aq=new Float32Array(n*4);let o=0;
   for(const e of L){const c=e.g.attributes.position.count,N_=e.g.attributes.normal.array;po.set(e.g.attributes.position.array,o*3);for(let i=0;i<c*3;i++)no[o*3+i]=Math.round(clamp(N_[i],-1,1)*127);for(let i=0;i<c;i++){ac[o+i]=e.c;ap.set(e.p,(o+i)*4);aq.set(e.q,(o+i)*4);}o+=c;e.g.dispose();}
   return PPLT[id]={position:new THREE.BufferAttribute(po,3),normal:new THREE.BufferAttribute(no,3,true),aC:new THREE.BufferAttribute(ac,1),aP:new THREE.BufferAttribute(ap,4),aQ:new THREE.BufferAttribute(aq,4)};}
-function statHuman(x,y,z,ry,pose,sc,rink){sc=sc||1;const fem=Math.random()<0.5,style=fem?pick([1,2]):pick([0,3]),v=pose==='sit'&&Math.random()<0.55?1:0,T=pplTemplate(pose,fem,style,v),key=pose+fem+style+v+'|'+Math.floor(x/120)+'|'+Math.floor(z/120);
+function statHuman(x,y,z,ry,pose,sc,rink){sc=sc||1;if(HLK.gl2){const o={x,y:y+(pose==='sit'?-0.905*sc:0),z,sc,poz:pose,k:halkKisi(),f:Math.random(),m:new THREE.Matrix4()};o.m.compose(new THREE.Vector3(x,o.y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),ry),new THREE.Vector3(sc,sc,sc));if(rink){o.rink=rink;o.r=Math.hypot(x-rink[0],z-rink[1]);o.a0=Math.atan2(x-rink[0],z-rink[1]);}HLK.st.push(o);return;}
+  const fem=Math.random()<0.5,style=fem?pick([1,2]):pick([0,3]),v=pose==='sit'&&Math.random()<0.55?1:0,T=pplTemplate(pose,fem,style,v),key=pose+fem+style+v+'|'+Math.floor(x/120)+'|'+Math.floor(z/120);
   let r=[0,0,pose==='sit'?0.13:pose==='wave'||pose==='phone'?0.25:0.4,0];if(pose==='cheer')r=[0,0,0.16,2];
   else if(pose==='skate'){const dx=rink[0]-x,dz=rink[1]-z,c=Math.cos(ry),s_=Math.sin(ry);r=[(c*dx-s_*dz)/sc,(s_*dx+c*dz)/sc,rink[2],1];}
   let l=PPL.get(key);if(!l)PPL.set(key,l={T,it:[]});l.it.push({m:new THREE.Matrix4().compose(new THREE.Vector3(x,y+(pose==='sit'?-0.905*sc:0),z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),ry),new THREE.Vector3(sc,sc,sc)),t:pick(TOPS).color,b:pick(BOTS).color,s:pick(SKINS).color,h:pick(HAIRS).color,ph:Math.random()*6.28,r,x,y,z,k:pose==='skate'?24:2});}
@@ -1623,10 +1632,10 @@ function zirvePeople(){PUTCK=18;
   ZSEAT.forEach((s,k)=>{if(k%5!==4){PUTCK=s[2]<ZB-300?3990:18;statHuman(s[0],s[1],s[2],s[3],'sit',k%7===3?0.7:1);PUTCK=18;}});
   for(const s of ZSTAND)statHuman(s[0],s[1],s[2],s[3],s[4],Math.random()<0.2?0.68:1,s[5]);
   const mkH=()=>{const fem=Math.random()<0.5;return makeHuman({skin:pick(SKINS),top:pick(TOPS),bot:pick(BOTS),shoe:pick(SHOES),hair:pick(HAIRS),fem,style:fem?pick([1,2]):pick([0,3]),cast:false});};
-  const SZ=ZB-43;[[ZX-190,SZ,ZX-30,SZ],[ZX-20,SZ,ZX+140,SZ],[ZX+60,SZ,ZX+200,SZ],[ZX-120,SZ,ZX+40,SZ],[ZX+4,ZB-6,ZX+4,SZ],[ZLX-8,SZ,ZLX-8,ZB-72],[ZX+78,ZB-22,ZX+30,ZB-22],[ZX-60,SZ,ZX+120,SZ],[ZX+20,ZB-84,ZX+90,ZB-90],[ZX-150,SZ+0.8,ZX-60,SZ+0.8]].forEach((p,k)=>{const h=mkH();if(k%4===3)h.g.scale.setScalar(0.68);scene.add(h.g);ZWK.push({h,a:[p[0],p[1]],b:[p[2],p[3]],len:Math.hypot(p[2]-p[0],p[3]-p[1]),t:Math.random(),dir:k%2?1:-1,v:1.3+Math.random()*0.7,ph:Math.random()*6,y:p[1]===SZ||p[1]===SZ+0.8?Y0+0.14:Y0+0.1});});
-  const skiM=M(0xfafafa,0.4),poleM=M(0x263238,0.5);for(let k=0;k<22;k++){const h=mkH();sitPose(h,-0.75,1.0,-0.5,-1.1);h.torso.rotation.x=0.25;for(const s of[-0.12,0.12]){const sk=new THREE.Mesh(UB,skiM);sk.scale.set(0.1,0.04,1.9);sk.position.set(s,0.02,0.2);h.g.add(sk);const pl=new THREE.Mesh(UB,poleM);pl.scale.set(0.03,1.1,0.03);pl.position.set(s*3.2,0.6,0.35);pl.rotation.x=0.5;h.g.add(pl);}
-    const hat=new THREE.Mesh(USP,pick(TOPS));hat.scale.set(0.125,0.09,0.13);hat.position.y=1.72;h.g.add(hat);scene.add(h.g);ZSKI.push({h,g:h.g,s:k/22+Math.random()*0.03,v:0.0062+Math.random()*0.004,o:(Math.random()*2-1)*9,ph:Math.random()*6});}
-  ZCH.forEach((c,k)=>{if(k%3===2)return;const n=k%2?2:1;for(let q=0;q<n;q++){const h=mkH();sitPose(h,-1.5,1.35,-0.6,-0.8);h.g.position.set(n===2?(q?0.5:-0.5):0.2,-3.98-0.905,0.02);for(const ch of[...h.g.children])if(ch.geometry===BLOBG)h.g.remove(ch);c.g.add(h.g);}});
+  const SZ=ZB-43;[[ZX-190,SZ,ZX-30,SZ],[ZX-20,SZ,ZX+140,SZ],[ZX+60,SZ,ZX+200,SZ],[ZX-120,SZ,ZX+40,SZ],[ZX+4,ZB-6,ZX+4,SZ],[ZLX-8,SZ,ZLX-8,ZB-72],[ZX+78,ZB-22,ZX+30,ZB-22],[ZX-60,SZ,ZX+120,SZ],[ZX+20,ZB-84,ZX+90,ZB-90],[ZX-150,SZ+0.8,ZX-60,SZ+0.8]].forEach((p,k)=>{const h=mkH();if(k%4===3)h.g.scale.setScalar(0.68);halkBagla(h,'yuru',1.05);scene.add(h.g);ZWK.push({h,a:[p[0],p[1]],b:[p[2],p[3]],len:Math.hypot(p[2]-p[0],p[3]-p[1]),t:Math.random(),dir:k%2?1:-1,v:1.3+Math.random()*0.7,ph:Math.random()*6,y:p[1]===SZ||p[1]===SZ+0.8?Y0+0.14:Y0+0.1});});
+  const skiM=M(0xfafafa,0.4),poleM=M(0x263238,0.5);for(let k=0;k<22;k++){const h=mkH();sitPose(h,-0.75,1.0,-0.5,-1.1);h.torso.rotation.x=0.25;halkBagla(h,'skate');for(const s of[-0.12,0.12]){const sk=new THREE.Mesh(UB,skiM);sk.scale.set(0.1,0.04,1.9);sk.position.set(s,0.02,0.2);h.g.add(sk);const pl=new THREE.Mesh(UB,poleM);pl.scale.set(0.03,1.1,0.03);pl.position.set(s*3.2,0.6,0.35);pl.rotation.x=0.5;h.g.add(pl);}
+    const hat=new THREE.Mesh(USP,pick(TOPS));hat.scale.set(0.125,0.09,0.13);hat.position.y=1.72;if(!HLK.gl2)h.g.add(hat);scene.add(h.g);ZSKI.push({h,g:h.g,s:k/22+Math.random()*0.03,v:0.0062+Math.random()*0.004,o:(Math.random()*2-1)*9,ph:Math.random()*6});}
+  ZCH.forEach((c,k)=>{if(k%3===2)return;const n=k%2?2:1;for(let q=0;q<n;q++){const h=mkH();sitPose(h,-1.5,1.35,-0.6,-0.8);halkBagla(h,'sit');h.g.position.set(n===2?(q?0.5:-0.5):0.2,-3.98-0.905,0.02);for(const ch of[...h.g.children])if(ch.geometry===BLOBG)h.g.remove(ch);c.g.add(h.g);}});
   finalize();PUTCK=0;}
 
 buildZirve(IS.zirve);
@@ -1850,7 +1859,7 @@ function buildHeroGLB(){
   heroSkin.copy(lin(SKIN_T[Lk.skin]||0xffffff));heroBot.copy(lin(COS.pants.c[Lk.pants]||COS.pants.c[0]));heroShoe.copy(lin(COS.shoes.c[Lk.shoes]||COS.shoes.c[0]));
   if(KUR[Lk.body]&&!kurKind(Lk.body))loadKur(Lk.body);
   const h=hero=glbHuman(kurKind(Lk.body)||(fem?'f':'m'),{top:jacket.color,bot:heroBot,shoe:heroShoe,skin:heroSkin,cast:true});player.add(h.g);
-  if(h.kind[0]==='k'){/* ekip kuryeleri: renkler kartta boyanır, saç/şapka/gözlük/çanta kemiğe takılır */h.hair={visible:true};let gy={};try{gy=giydir(h,Lk);}catch(e){console.warn('gardırop',e);}h.cap=gy.hat||new THREE.Group();h.bag=gy.bag||new THREE.Group();h.helmet=new THREE.Group();for(const k of['cap','helmet','bag'])if(!h[k].parent)h.g.add(h[k]);applyVehicle();refreshStats();return;}
+  if(h.kind[0]==='k'||h.kind[0]==='n'){/* ekip kuryeleri: renkler kartta boyanır, saç/şapka/gözlük/çanta kemiğe takılır */h.hair={visible:true};let gy={};try{if(h.kind[0]==='k')gy=giydir(h,Lk);}catch(e){console.warn('gardırop',e);}h.cap=gy.hat||new THREE.Group();h.bag=gy.bag||new THREE.Group();h.helmet=new THREE.Group();for(const k of['cap','helmet','bag'])if(!h[k].parent)h.g.add(h[k]);applyVehicle();refreshStats();return;}
   const c=h.headC,r=h.headR,hairM=M(COS.hairc.c[Lk.hairc]||COS.hairc.c[0],0.85);
   const hl=(!fem&&Lk.hair!==3)?hairOn(h,hairM,Lk.hat===1?(Lk.hair||0):(Lk.hair===1?1:-1)):[];h.hair={set visible(v){for(const m of hl)m.visible=v;}};
   h.cap=new THREE.Group();h.cap.position.copy(c);
@@ -2282,7 +2291,7 @@ try{zirvePeople();cityPeople();}catch(e){console.warn('zirvePeople',e);}
 const GL={ready:false};
 const _Q=new THREE.Quaternion(),_Q2=new THREE.Quaternion(),_V1=new THREE.Vector3(),_V2=new THREE.Vector3(),_V3=new THREE.Vector3();
 const SKIN_T=[0xffffff,0xd9ae8c,0xfff3ea,0x8a5a40],PED_TOP=[0x2f4f7f,0x9c2f2f,0xe9e6df,0x4f6f52,0x2b2d42,0xc98a1b,0x7b5ea7,0x98a6b3,0xd98fa5,0x2f8f83,0x1c1c22,0x6b4a2b],PED_BOT=[0x23283a,0x3e4450,0x6b5a45,0x2f3e52,0x8a8f99,0x1c1c22,0x5c4a3a];
-function glbHuman(kind,o){
+function glbHuman(kind,o){if((kind==='m'||kind==='f')&&GL.n)return halkGlb(kind,o);
   const src=GL[kind],root=THREE.SkeletonUtils.clone(src.scene),g=new THREE.Group();g.add(root);
   const h={g,root,glb:true,kind,bones:{},rest:[],act:{},cur:null,mode:'walk',meshes:[]};
   root.traverse(q=>{if(q.isBone){h.bones[q.name.replace('mixamorig','')]=q;h.rest.push([q,q.quaternion.clone()]);}
@@ -2358,13 +2367,14 @@ const KURM={mini:[0.169,0.381,0.039,0.293,0.077,0.182,0.027,0.604],deniz:[0.118,
 const KURTX={};function kurMaske(n){if(KURTX[n])return KURTX[n];const t=new THREE.TextureLoader().load('assets/models/m_'+n+'.png');t.flipY=false;t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;return KURTX[n]=t;}
 /* hazır görünümler: aynı beden, farklı kişi */
 const KURD={7:{skin:7,hairc:9,jacket:9,pants:7,shoes:6},8:{skin:1,hairc:2,jacket:10,pants:6,shoes:1},9:{skin:5,hairc:1,jacket:8,pants:5,shoes:8},10:{skin:2,hairc:3,jacket:12,pants:8,shoes:4},11:{skin:0,hairc:7,jacket:7,pants:9,shoes:7}};
-const lookOf=(lk,k)=>{const v=lk[k]|0;if(v)return v;const d=KURD[lk.body];return d&&d[k]||0;};
+const lookOf=(lk,k)=>{if(lk._c)return 0;const v=lk[k]|0;if(v)return v;const d=KURD[lk.body];return d&&d[k]||0;};
 function kurBoya(h,lk){const b=KUR[lk.body];if(!b||!KURM[b])return;const C=[null],set=(i,hex)=>{C[i]=hex;};
+  if(lk._c)lk._c.forEach((c,i)=>{if(i&&c!==null&&c!==undefined&&c!==-1)C[i]=c;});
   const sk=lookOf(lk,'skin'),hc=lookOf(lk,'hairc'),jk=lookOf(lk,'jacket'),pn=lookOf(lk,'pants'),sh=lookOf(lk,'shoes'),bg=lk.bag|0;
   if(sk)set(1,COS.skin.c[sk]);if(hc)set(2,COS.hairc.c[hc]);else if(lk.hair)set(2,DOGAL[b]);if((lk.hair|0)===3){set(2,COS.skin.c[sk]||0xe8b48f);}if(jk){set(3,COS.jacket.c[jk]);set(7,COS.jacket.c[jk]);}if(pn)set(4,COS.pants.c[pn]);if(sh)set(5,COS.shoes.c[sh]);if(bg>1)set(6,COS.bag.c[bg]);
   const pt=jk&&COS.jacket.p&&COS.jacket.p[jk]||[0,0xffffff],mask=kurMaske(b),L=KURM[b];let any=false;for(let i=1;i<8;i++)if(C[i]!==undefined&&C[i]!==null)any=true;if(!any)return;
   for(const q of h.meshes){const m=q.material=q.material.clone(),U={uKM:{value:mask},uKC:{value:[]},uKA:{value:[]},uKL:{value:L},uKP:{value:pt[0]},uK2:{value:lin(pt[1])}};
-    for(let i=0;i<8;i++){const on=C[i]!==undefined&&C[i]!==null;U.uKC.value.push(on?lin(C[i]):new THREE.Color(0,0,0));U.uKA.value.push(on?1:0);}
+    for(let i=0;i<8;i++){const on=C[i]!==undefined&&C[i]!==null;U.uKC.value.push(on?(C[i].isColor?C[i]:lin(C[i])):new THREE.Color(0,0,0));U.uKA.value.push(on?1:0);}
     m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader='varying vec3 vKP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvKP=position;');
       s.fragmentShader='uniform sampler2D uKM;uniform vec3 uKC[8];uniform float uKA[8];uniform float uKL[8];uniform float uKP;uniform vec3 uK2;varying vec3 vKP;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 {int kI=int(texture2D(uKM,vUv).r*7.97+0.5);float lu=dot(mapTexelToLinear(texture2D(map,vUv)).rgb,vec3(0.2126,0.7152,0.0722));
@@ -2445,6 +2455,61 @@ function giydir(h,lk){const b=lk.body,k=KAFA(h,b);kurBoya(h,lk);const out={};res
   const C=aksHat(k,lk.hat|0);if(C)out.hat=onBone(h,'Head',C);const G_=aksGlass(k,lk.glass|0);if(G_)out.glass=onBone(h,'Head',G_);
   const B=aksBag(k,lk.bag|0);if(B)out.bag=onBone(h,h.bones.Spine2?'Spine2':'Spine1',B);return out;}
 
+const HLK_V=`uniform highp sampler2D uV;uniform float uT;attribute vec4 iF;attribute vec4 iA;attribute float iS;varying vec4 vC1;varying vec4 vC2;varying vec4 vC3;varying vec4 vC4;varying vec4 vC5;
+vec4 hC(float v){if(v<-0.5)return vec4(0.0);float r=floor(v/65536.0),g=floor((v-r*65536.0)/256.0),b=v-r*65536.0-g*256.0;return vec4(pow(vec3(r,g,b)/255.0,vec3(2.2)),1.0);}
+vec3 hN(float w){float z=floor(w/65536.0),y=floor((w-z*65536.0)/256.0),x=w-z*65536.0-y*256.0;return vec3(x,y,z)/127.5-1.0;}
+void hK(out vec3 p,out vec3 n){float f=uT*iF.z+iF.w,a=0.0,b=1.0,m=0.5-0.5*cos(f*6.28318);if(iF.y>2.5){f=fract(f)*iF.y;a=floor(f);b=mod(a+1.0,iF.y);m=fract(f);}
+ vec4 u=texelFetch(uV,ivec2(gl_VertexID,int(iF.x+a+0.5)),0),v=texelFetch(uV,ivec2(gl_VertexID,int(iF.x+b+0.5)),0);p=mix(u.xyz,v.xyz,m);n=normalize(mix(hN(u.w),hN(v.w),m)+vec3(0.0,1e-4,0.0));}
+`;
+function halkMat(t,derin){const m=derin?new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}):new THREE.MeshStandardMaterial({map:t.map,roughness:0.92,metalness:0,envMapIntensity:0.2,color:new THREE.Color(0.8,0.8,0.8)});
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uV:{value:t.vt},uT:PPLU,uKM:{value:kurMaske(t.ad)},uKL:{value:KURM[t.ad]}});s.vertexShader=HLK_V+s.vertexShader.replace('#include <begin_vertex>',derin?'vec3 transformed,hn_;hK(transformed,hn_);':'vec3 transformed=hp_;');
+    if(derin)return;s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','vec3 hp_,objectNormal;hK(hp_,objectNormal);vC1=hC(iA.x);vC2=hC(iA.y);vC3=hC(iA.z);vC4=hC(iA.w);vC5=hC(iS);');
+    s.fragmentShader='uniform sampler2D uKM;uniform float uKL[8];varying vec4 vC1;varying vec4 vC2;varying vec4 vC3;varying vec4 vC4;varying vec4 vC5;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+{int kI=int(texture2D(uKM,vUv).r*7.97+0.5);vec4 c=kI==1?vC1:kI==2?vC2:kI==3||kI==7?vC3:kI==4?vC4:kI==5?vC5:vec4(0.0);if(c.a>0.5){float L=kI==1?uKL[1]:kI==2?uKL[2]:kI==3?uKL[3]:kI==7?uKL[7]:kI==4?uKL[4]:uKL[5];float lu=dot(mapTexelToLinear(texture2D(map,vUv)).rgb,vec3(0.2126,0.7152,0.0722));diffuseColor.rgb=c.rgb*clamp(lu/L,kI==1?0.62:0.35,kI==1?1.3:1.75);}}`);};
+  m.customProgramCacheKey=()=>derin?'hlkd':'hlk';return m;}
+/* bir bedenin bütün karelerini hesapla */
+function halkPisir(bi){const ad=HLK.B[bi],h=halkGlb('m',{cast:false,b:bi,cplak:1});h.g.position.set(0,0,0);h.g.rotation.set(0,0,0);let sk=null;h.root.traverse(o=>{if(o.isSkinnedMesh&&!sk)sk=o;});const g=sk.geometry,A=g.attributes,V=A.position.count,F=HLK.F,D=new Float32Array(V*F*4);
+  const nk=a=>a.normalized?(a.array instanceof Int16Array?1/32767:a.array instanceof Uint16Array?1/65535:a.array instanceof Int8Array?1/127:1/255):1,pk=nk(A.position),qk=nk(A.normal),p=new THREE.Vector3(),n=new THREE.Vector3(),q=new THREE.Vector3(),q2=new THREE.Vector3(),m=new THREE.Matrix4(),tm=new THREE.Matrix4();
+  const yaz=f=>{h.g.updateMatrixWorld(true);sk.skeleton.update();const bm=sk.skeleton.boneMatrices;for(let i=0;i<V;i++){p.set(A.position.getX(i)*pk,A.position.getY(i)*pk,A.position.getZ(i)*pk).applyMatrix4(sk.bindMatrix);n.set(A.normal.getX(i)*qk,A.normal.getY(i)*qk,A.normal.getZ(i)*qk);let W=0;q.set(0,0,0);q2.set(0,0,0);
+      for(let k=0;k<4;k++){const w=A.skinWeight.array[i*A.skinWeight.itemSize+k];if(!w)continue;W+=w;const o=A.skinIndex.array[i*A.skinIndex.itemSize+k]*16;const e=bm;q.x+=w*(e[o]*p.x+e[o+4]*p.y+e[o+8]*p.z+e[o+12]);q.y+=w*(e[o+1]*p.x+e[o+5]*p.y+e[o+9]*p.z+e[o+13]);q.z+=w*(e[o+2]*p.x+e[o+6]*p.y+e[o+10]*p.z+e[o+14]);
+        q2.x+=w*(e[o]*n.x+e[o+4]*n.y+e[o+8]*n.z);q2.y+=w*(e[o+1]*n.x+e[o+5]*n.y+e[o+9]*n.z);q2.z+=w*(e[o+2]*n.x+e[o+6]*n.y+e[o+10]*n.z);}
+      q.multiplyScalar(1/(W||1)).applyMatrix4(sk.bindMatrixInverse).applyMatrix4(sk.matrixWorld);q2.transformDirection(sk.matrixWorld);const j=(f*V+i)*4,c8=v=>Math.max(0,Math.min(255,Math.round((v+1)*127.5)));D[j]=q.x;D[j+1]=q.y;D[j+2]=q.z;D[j+3]=c8(q2.x)+c8(q2.y)*256+c8(q2.z)*65536;}};
+  const klip=(ad_,u)=>{for(const k in h.act)h.act[k].stop();const a=h.act[ad_];a.reset();a.play();a.time=a.getClip().duration*u;h.mixer.update(0);h.cur=null;};
+  for(let i=0;i<16;i++){klip('walk',i/16);yaz(i);}klip('idle',0.1);yaz(16);klip('idle',0.55);yaz(17);
+  const poz=(f,fn)=>{for(const k in h.act)h.act[k].stop();restPose(h);h.g.position.set(0,0,0);fn();yaz(f);},kol=(S_,a,b)=>{poseDir(h,S_+'Arm',S_+'ForeArm',...a);poseDir(h,S_+'ForeArm',S_+'Hand',...b);},asagi=()=>{kol('Left',[0.28,-1,0.05],[0.12,-1,0.2]);kol('Right',[-0.28,-1,0.05],[-0.12,-1,0.2]);};
+  const hv=new THREE.Vector3(),otur=(l,a)=>()=>{sitGLB(h,l,-0.02,0.12,a);h.g.updateMatrixWorld(true);h.bones.Hips.getWorldPosition(hv);h.g.position.y=0.975-hv.y;};poz(18,otur(0.06,-0.55));poz(19,otur(0.14,-0.38));
+  poz(20,()=>{asagi();kol('Right',[-0.45,0.9,0.1],[-0.55,1,0.1]);});poz(21,()=>{asagi();kol('Right',[-0.45,0.9,0.1],[0.45,1,0.1]);});
+  poz(22,()=>{kol('Left',[0.5,1,0],[0.2,1,0.1]);kol('Right',[-0.5,1,0],[-0.2,1,0.1]);});poz(23,()=>{kol('Left',[0.9,0.7,0.1],[0.6,1,0.1]);kol('Right',[-0.9,0.7,0.1],[-0.6,1,0.1]);h.g.position.y=0.07;});
+  poz(24,()=>{asagi();kol('Right',[-0.35,-0.8,0.5],[0.25,0.9,0.35]);poseDir(h,'Neck','Head',0,1,0.25);});poz(25,()=>{asagi();kol('Right',[-0.4,-0.75,0.5],[0.25,0.9,0.4]);poseDir(h,'Neck','Head',0.12,1,0.15);});
+  const kay=s=>()=>{poseDir(h,'Spine','Neck',0,1,0.35);poseDir(h,'LeftUpLeg','LeftLeg',0.12,-1,0.45*s+0.2);poseDir(h,'LeftLeg','LeftFoot',0.05,-1,-0.35);poseDir(h,'RightUpLeg','RightLeg',-0.12,-1,-0.45*s+0.2);poseDir(h,'RightLeg','RightFoot',-0.05,-1,-0.35);kol('Left',[0.7,-0.8,-0.5*s],[0.5,-0.6,-0.3*s]);kol('Right',[-0.7,-0.8,0.5*s],[-0.5,-0.6,0.3*s]);h.g.position.y=-0.03;};poz(26,kay(1));poz(27,kay(-1));
+  const vt=new THREE.DataTexture(D,V,F,THREE.RGBAFormat,THREE.FloatType);vt.internalFormat='RGBA32F';vt.minFilter=vt.magFilter=THREE.NearestFilter;vt.generateMipmaps=false;vt.needsUpdate=true;
+  const t={ad,vt,map:sk.material.map,im:[]};let lod=null;try{lod=LODOK?lodIndex(g,0.42,0.02):null;}catch(e){}
+  for(let L=0;L<2;L++){const e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.BufferAttribute(new Float32Array(V*3),3));e.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(V*3),3));e.setAttribute('uv',A.uv);e.setIndex(L&&lod?new THREE.BufferAttribute(lod.array||lod,1):g.index);
+    const N=HLK.MAX,I=(k,w)=>{const a=new THREE.InstancedBufferAttribute(new Float32Array(N*w),w);a.setUsage(THREE.DynamicDrawUsage);e.setAttribute(k,a);};I('iF',4);I('iA',4);I('iS',1);const im=new THREE.InstancedMesh(e,t.m||(t.m=halkMat(t)),N);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.customDepthMaterial=t.d||(t.d=halkMat(t,1));im.frustumCulled=false;im.castShadow=L===0;im.receiveShadow=true;im.count=0;scene.add(im);t.im.push(im);}
+  HLK.T[bi]=t;}
+const HMF=new THREE.Matrix4(),HV=new THREE.Vector3();
+function halkEkle(k,e,poz,hiz,faz,d2){const t=HLK.T[k.b];if(!t)return;const im=t.im[d2>(lastQ===1?340:lastQ===2?800:1600)?1:0],i=im.count;if(i>=HLK.MAX)return;im.count++;im.instanceMatrix.array.set(e,i*16);const a=im.geometry.attributes,K=HLK.KARE[poz]||HLK.KARE.dur,j=i*4;a.iF.array[j]=K[0];a.iF.array[j+1]=K[1];a.iF.array[j+2]=hiz;a.iF.array[j+3]=faz;for(let q=0;q<4;q++)a.iA.array[j+q]=k.c[q];a.iS.array[i]=k.c[4];}
+function halkBas(){for(const t of HLK.T)if(t)for(const im of t.im)im.count=0;}
+/* yürüyen yaya: beklerken durur */
+function halkYaya(p,dur,d2){if(!p.hk){p.hk=halkKisi();for(const c of p.h.g.children)c.visible=false;}const g=p.h.g;g.updateMatrix();halkEkle(p.hk,g.matrix.elements,dur?'dur':'yuru',dur?0.22:p.v/1.62/(g.scale.y||1),p.ph,d2);}
+const HPOZ={sit:['otur',0.16],cheer:['cosku',1.5],skate:['kay',0.55],wave:['el',1.25],phone:['tel',0.18],stand:['dur',0.2]};
+let HLKT=0;
+function halkSon(dt){if(!HLK.ok)return;const cx=camera.position.x,cz=camera.position.z,R_=lastQ===1?80:lastQ===2?120:170;HLKT-=dt;if(HLKT<=0){HLKT=0.3;HLK.vis.length=0;for(const s of HLK.st)if(Math.abs(s.x-cx)<R_&&Math.abs(s.z-cz)<R_)HLK.vis.push(s);}
+  for(const s of HLK.vis){const d2=(s.x-cx)*(s.x-cx)+(s.z-cz)*(s.z-cz),q=HPOZ[s.poz]||HPOZ.stand;if(s.rink){const a=s.a0+tAll*s.rink[2],r=s.r;s.m.compose(HV.set(s.rink[0]+Math.sin(a)*r,s.y,s.rink[1]+Math.cos(a)*r),_EQ.setFromAxisAngle(_YU,a+(s.rink[2]>0?1.571:-1.571)),_ES.setScalar(s.sc));}halkEkle(s.k,s.m.elements,q[0],q[1],s.f,d2);}
+  for(const s of HLK.dy){const g=s.g;let v=true;for(let o=g;o;o=o.parent)if(!o.visible){v=false;break;}if(!v)continue;g.updateWorldMatrix(true,false);const e=g.matrixWorld.elements,d2=(e[12]-cx)*(e[12]-cx)+(e[14]-cz)*(e[14]-cz);if(d2>R_*R_*3)continue;const q=HPOZ[s.poz]||[s.poz,s.hiz||1];halkEkle(s.k,e,q[0],q[1],s.f,d2);}
+  for(const t of HLK.T)if(t)for(const im of t.im){im.visible=im.count>0;if(!im.count)continue;const a=im.geometry.attributes,n=im.count;for(const[x,w]of[[im.instanceMatrix,16],[a.iF,4],[a.iA,4],[a.iS,1]]){x.updateRange.offset=0;x.updateRange.count=n*w;x.needsUpdate=true;}}}
+HLK.yenile=()=>{HLKT=0;halkBas();halkSon(0);};
+/* çizim karakteri olan yere (kayakçı, telesiyej yolcusu, yürüyen köylü) halktan birini oturt */
+function halkBagla(h,poz,hiz){if(!HLK.gl2)return;for(const c of[...h.g.children])if(c.geometry!==BLOBG)(function gez(o){if(o.isMesh)o.visible=false;for(const q of o.children)gez(q);})(c);HLK.dy.push({g:h.g,poz,hiz,k:halkKisi(),f:Math.random()});}
+/* iskeletli tekil kişi (motor sürücüsü, müşteri, komşu, işçi) */
+function halkGlb(kind,o){const bi=o.b!==undefined?o.b:kind==='f'?pick([1,1,3]):pick([2,4]),kd='n'+bi,h=glbHuman(kd,{cast:o.cast});if(!o.cplak){const cl=c=>c===undefined?null:c;kurBoya(h,{body:bi+2,_c:[null,pick(HSKIN.slice(1)),pick(HHAIR.slice(1)),cl(o.top),cl(o.bot),cl(o.shoe),null,cl(o.top)]});}
+  h.headC.set(0,HLK.H*0.735,-HLK.H*0.02);h.headR=HLK.H*0.155;return h;}
+function halkYukle(L){const ld=u=>new Promise((a,b)=>L.load(u,a,undefined,b));return Promise.all(HLK.B.map(n=>ld('assets/models/n_'+n+'.glb')));}
+function halkHazirla(gs){gs.forEach((g,i)=>{const inner=g.scene,wrap=new THREE.Group();wrap.add(inner);wrap.updateMatrixWorld(true);let sk=null,La=null,Ra=null;inner.traverse(o=>{if(o.isSkinnedMesh&&!sk)sk=o;if(o.isBone){if(/LeftArm$/.test(o.name))La=o;if(/RightArm$/.test(o.name))Ra=o;}});
+    if(La&&Ra){const a=La.getWorldPosition(new THREE.Vector3()),c=Ra.getWorldPosition(new THREE.Vector3());inner.rotation.y=Math.atan2(a.z-c.z,a.x-c.x);}
+    sk.geometry.computeBoundingBox();const D=sk.skeleton.bones[0].matrixWorld.clone().multiply(sk.skeleton.boneInverses[0]);const nb=sk.geometry.attributes.position,nq=nb.normalized?(nb.array instanceof Int16Array?1/32767:1):1,b0=sk.geometry.boundingBox.clone();b0.min.multiplyScalar(nq);b0.max.multiplyScalar(nq);const bb=b0.applyMatrix4(D),sc=HLK.H/Math.max(1e-6,bb.max.y-bb.min.y);
+    inner.traverse(o=>{if(o.isMesh&&o.material){const m=o.material;m.metalness=0;m.roughness=0.92;m.envMapIntensity=0.2;m.color.setScalar(0.8);}});inner.scale.setScalar(sc);inner.position.y=-bb.min.y*sc;wrap.updateMatrixWorld(true);sk.frustumCulled=false;GL['n'+i]=Object.assign(GLprep({scene:wrap},n=>n),{sc});});GL.n=true;}
+function halkBasla(){if(!HLK.gl2||!GL.n)return;let i=0;const bir=()=>{try{halkPisir(i);}catch(e){console.warn('halk',i,e);HLK.hata=1;}if(++i<HLK.B.length)setTimeout(bir,30);else if(!HLK.hata)HLK.ok=true;};setTimeout(bir,60);}
 let GLprep=null;
 function kurKind(b){const k=GL['k'+b];return KUR[b]&&k&&k.scene?'k'+b:null;}
 function kurFail(b,e){const m=String((e&&(e.message||e.type))||e||'bilinmeyen hata').slice(0,90);console.warn('Kurye yüklenemedi:',KUR[b],e);GL['k'+b]={failed:true,err:m};const ad=(typeof KUR_AD!=='undefined'&&KUR_AD[b])||KUR[b];try{toast('⚠️ '+ad+' yüklenemedi: '+m);}catch(_){}if(typeof VT!=='undefined'&&VT.on){VT.msg='⚠️ '+ad+' yüklenemedi ('+m+'). Tekrar dokunarak dene.';try{vitUI();}catch(_){}}}
@@ -2462,13 +2527,12 @@ function loadKur(b){if(!KUR[b]||!GLprep||(GL['k'+b]&&!GL['k'+b].failed))return;G
   }catch(e){kurFail(b,e);}},undefined,e=>kurFail(b,e));}
 async function loadGLB(){
   const L=new THREE.GLTFLoader(),ld=u=>new Promise((a,b)=>L.load(u,a,undefined,b));
-  try{const[an,ku,ka]=await Promise.all([ld('assets/models/anim.glb'),ld('assets/models/kurye.glb'),ld('assets/models/kadin.glb')]);
+  try{const[an,ku,ka]=await Promise.all([ld('assets/models/anim.glb'),HLK.gl2?Promise.resolve(0):ld('assets/models/kurye.glb'),HLK.gl2?Promise.resolve(0):ld('assets/models/kadin.glb')]),hg=HLK.gl2?await halkYukle(L):null;
     const clip=n=>an.animations.find(c=>c.name===n);
     const prep=(gl,nm)=>{const clips={};for(const k of['idle','walk','run'])clips[k]=retargetClip(an.scene,clip(k),gl.scene,nm);return{scene:gl.scene,clips};};
-    GL.m=prep(ku,n=>'mixamorig'+n);GL.f=prep(ka,n=>n);
-    GLprep=prep;
+    GLprep=prep;if(hg)halkHazirla(hg);else{GL.m=prep(ku,n=>'mixamorig'+n);GL.f=prep(ka,n=>n);}
     GL.ready=true;
-    buildHero();upgradePeds();upgradeRiders();collectEnv();siteWorkers();if(VT.on)vitShow(VT.id);
+    buildHero();if(HLK.gl2)halkBasla();else upgradePeds();upgradeRiders();collectEnv();siteWorkers();if(VT.on)vitShow(VT.id);
   }catch(e){console.warn('Karakter modelleri yüklenemedi, çizim karakterlerle devam:',e);}}
 function upgradeRiders(){for(const t of traffic){if(!t.rider||t.rider.glb)continue;const old=t.rider,y=old.g.position.clone();t.g.remove(old.g);
     const h=glbHuman(Math.random()<0.25?'f':'m',{top:lin(pick(PED_TOP)),bot:lin(pick(PED_BOT)),shoe:lin(0x2a2a2e),skin:lin(pick(SKIN_T)),cast:false});t.g.add(h.g);restPose(h);
@@ -5611,6 +5675,7 @@ function update(dt){
     if(!t.g.visible&&t.sp!=='emg'&&PL_GRID&&(!ISL||t.L===ISL||islN<islB*0.75)&&Math.random()<dt*0.7){const L=PL_GRID;if(ISL&&t.L!==ISL)islN++;t.L=L;t.ax=Math.random()<0.5?'x':'z';t.dir=Math.random()<0.5?1:-1;const a=t.ax==='x'?P.x:P.z,b=t.ax==='x'?P.z:P.x,rg=rrng(L,t.ax),cr=lrng(L,t.ax);
       t.ri=clamp(Math.round((b-R0)/CELL)+Math.floor(Math.random()*5)-2,rg[0],rg[1]);const lo=L.main?-H+3:roadPos(cr[0])-2,hi=L.main?H-3:roadPos(cr[1])+2;t.pos=clamp(a+(Math.random()<0.5?-1:1)*(L.main?170+Math.random()*170:80+Math.random()*120),lo,hi);t.cur=t.v;t.snap=1;t.lo=t.lane;}}
   const actP=Math.round(peds.length*(0.22+0.78*dayF)*PEDF);PFN++;
+  halkBas();
   for(let pi=0;pi<peds.length;pi++){const p=peds[pi],g=p.h.g;if(pi>=actP&&!g.visible){g.visible=false;continue;}if(SEEDP&&PL_GRID&&!g.visible)pedSpawn(p,PL_GRID,5,100,R0);let wait=false;if(p.sg&&!p.hail){p.it-=dt;if(p.it<0){if(p.idle){p.idle=0;p.it=15+Math.random()*30;if(Math.random()<0.5)p.dir=-p.dir;}else{p.idle=1+Math.floor(Math.random()*2);p.it=4+Math.random()*5;const out=p.side>0?0:Math.PI;p.face=(p.ax==='x'?out+Math.PI:out-Math.PI/2)+(Math.random()-0.5);}}}const k=Math.round((p.pos-R0)/CELL+p.dir*0.5);
     if(p.idle){const lt=p.L.main?clamp(roadPos(p.ri)+p.side*p.off,-H+1,H-1):roadPos(p.ri)+p.side*p.off;if(p.ax==='x')g.position.set(p.pos,Y0,lt);else g.position.set(lt,Y0,p.pos);g.rotation.y=p.face+Math.sin(tAll*0.4+p.ph)*0.25;
       const dxi=g.position.x-P.x,dzi=g.position.z-P.z;g.visible=Math.abs(dxi)<115&&Math.abs(dzi)<115;
@@ -5623,13 +5688,14 @@ function update(dt){
     if(!wait)p.pos+=p.v*p.dir*dt;{const cr=p.L.main?null:lrng(p.L,p.ax),lo=p.L.main?-H+10:roadPos(cr[0])+6,hi=p.L.main?H-10:roadPos(cr[1])-6;if(p.pos>hi)p.dir=-1;else if(p.pos<lo)p.dir=1;}const lat=p.L.main?clamp(roadPos(p.ri)+p.side*p.off,-H+1,H-1):roadPos(p.ri)+p.side*p.off;
     if(p.ax==='x'){g.position.set(p.pos,Y0,lat);g.rotation.y=p.dir>0?Math.PI/2:-Math.PI/2;}else{g.position.set(lat,Y0,p.pos);g.rotation.y=p.dir>0?0:Math.PI;}
     const dxp=g.position.x-P.x,dzp=g.position.z-P.z;g.visible=Math.abs(dxp)<115&&Math.abs(dzp)<115;
-    if(g.visible&&p.h.glb&&!yayaUzak(p,dxp*dxp+dzp*dzp,!wait)){setAct(p.h,wait?'idle':'walk',0.25);p.h.act.walk.timeScale=p.v/1.45;pedMix(p,pi,dxp*dxp+dzp*dzp,dt);}
-    if(g.visible&&!p.h.glb){if(wait){walkPose(p.h,0,0);p.h.torso.rotation.y=Math.sin(tAll*0.8+p.ph)*0.15;}else{p.ph+=dt*p.v*4;walkPose(p.h,p.ph,0.42+p.v*0.13);g.position.y=Y0+Math.abs(Math.sin(p.ph))*0.03;g.rotation.z=Math.sin(p.ph)*0.025;}
+    if(g.visible&&HLK.ok)halkYaya(p,wait,(g.position.x-camera.position.x)**2+(g.position.z-camera.position.z)**2);
+    else if(g.visible&&p.h.glb&&!yayaUzak(p,dxp*dxp+dzp*dzp,!wait)){setAct(p.h,wait?'idle':'walk',0.25);p.h.act.walk.timeScale=p.v/1.45;pedMix(p,pi,dxp*dxp+dzp*dzp,dt);}
+    if(g.visible&&!p.h.glb&&!HLK.gl2){if(wait){walkPose(p.h,0,0);p.h.torso.rotation.y=Math.sin(tAll*0.8+p.ph)*0.15;}else{p.ph+=dt*p.v*4;walkPose(p.h,p.ph,0.42+p.v*0.13);g.position.y=Y0+Math.abs(Math.sin(p.ph))*0.03;g.rotation.z=Math.sin(p.ph)*0.025;}
     }
     if(g.visible&&foot){const d2=dxp*dxp+dzp*dzp,rr_=0.55;if(d2<rr_*rr_&&d2>1e-4){const d=Math.sqrt(d2);P.x=g.position.x-dxp/d*rr_;P.z=g.position.z-dzp/d*rr_;}}
     if(g.visible){if(!foot&&Math.abs(P.speed)>4&&yakinMi(v,dxp,dzp,0.22)){violation('🚶 Yayaya yol vermedin',0.15);p.pos+=p.dir*4;}}
     else if(PL_GRID&&(!ISL||p.L===ISL||islP<islB*2)&&Math.random()<dt*0.8){if(ISL&&p.L!==ISL)islP++;pedSpawn(p,PL_GRID,75,70,R0);p.dir=Math.random()<0.5?1:-1;}}
-  uzySon();
+  uzySon();halkSon(dt);
   /* kırmızı ışık ihlali */
   if(!foot&&P.x<H&&!SEAC[v.cls]&&!(AIRC[v.cls]&&P.y>1)){const ui=Math.round((P.x-R0)/CELL),uj=Math.round((P.z-R0)/CELL),inI=ui>=1&&ui<N&&uj>=1&&uj<N&&Math.abs(P.x-roadPos(ui))<ROAD/2&&Math.abs(P.z-roadPos(uj))<ROAD/2,key=inI?ui*100+uj:-1;
     if(key!==lastInt){if(inI&&Math.abs(P.speed)>2.5&&sig(Math.abs(fx)>Math.abs(fz)?'x':'z',ui,uj)===2)violation('🚦 Kırmızı ışıkta geçtin',0.1);lastInt=key;}}else lastInt=-1;
@@ -5717,7 +5783,7 @@ if(DAVET&&PROF.cur)setTimeout(davetGit,1500);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
 window.__home={HM,HOMEB,HDOOR,HSHOP,FUR,homeEnter,homeExit,homePlace,placeOk,placeCancel,homeRot,homePaint,homeSell,ghostTo,setView,shopAcc,openHomeM,openShopM,openCatM,openDecoM,buildRoom,saveCode,loadCode,openBackupM,homeTry,fits};
 window.__w3={LANDS,BRIDGES,MOLAS,AIRPORTS,AIRT,routeD,seaD,landAt,spanAt,groundY,walkable,zoneAt,streetAt,addrOf,hoodAt,renderer,RUNWAYS};
-window.__dp={pzStart,parkGen,parkKilit,parkBlock,yukGen,yukSolve,zipla:()=>jump(),TT,LW,colNear,ustBul,groundY,bak:lk=>{Object.assign(S.look,lk);buildHero();},kahraman:()=>hero,VT,vitEnter,vitUI,teklif:()=>{closeModal();openOffers(nearPOI('branch').b);},sesTest:async(k,a,sn,ton)=>{const c=new OfflineAudioContext(1,Math.round(44100*sn),44100),es=SESB;SESB=sesBag(c);try{if(ton)tone(...a);else SESLER[k](0.02,...(a||[]));}finally{SESB=es;}return Array.from((await c.startRendering()).getChannelData(0));},SESLER,sfx,ENGS:()=>({ENG,AC,SX:SESB}),canli:dt=>liveUpdate(dt),VM,VEH,arac:id=>{if(!S.owned.includes(id))S.owned.push(id);S.veh=id;applyVehicle();},cam:camera,bekci,agac:()=>{const o=[];for(const t of trees)if(yolMu(t[0],t[1],0.5))o.push(t.slice(0,2).map(Math.round));return trees.length+' ağaç, yolda '+o.length;},yolMu,trees,DPTS,POI,colliders,adim:(n,d)=>{for(let k=0;k<n;k++){update(d||0.05);if(started&&ODA.on)surpriseUpdate(d||0.05);}},HL,CT,LOB,start,kayit:()=>S,Ms,pyStart,sbStart,telStart,zirve:()=>({ZL:IS.zirve,ZTEL,SB,TEL,PY}),kutla,mkMission,TYPES,PP:()=>P,PZ,pzStart,pzClose,openPzHub,yukGen,yukSolve,yukTap,yukDone,depoGen,depoPut,parkGen,parkBlock,parkTap,turTable,turAdd,famList,famSend,famInbox,weekId,emote,ODA,odaKur,odaKatil,odaKapat,openOda,odaRaceStart,TZ,tzAdd,traffic,keys,P,TZK,HAS,useTrap,tzGain,tzNext,hasanStart,mkMission,updTraps,PARKED,peds,JOY,TB,TT,loadTripoCar,VEH,PAINT,EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
+window.__dp={HLK,GL,pzStart,parkGen,parkKilit,parkBlock,yukGen,yukSolve,zipla:()=>jump(),TT,LW,colNear,ustBul,groundY,bak:lk=>{Object.assign(S.look,lk);buildHero();},kahraman:()=>hero,VT,vitEnter,vitUI,teklif:()=>{closeModal();openOffers(nearPOI('branch').b);},sesTest:async(k,a,sn,ton)=>{const c=new OfflineAudioContext(1,Math.round(44100*sn),44100),es=SESB;SESB=sesBag(c);try{if(ton)tone(...a);else SESLER[k](0.02,...(a||[]));}finally{SESB=es;}return Array.from((await c.startRendering()).getChannelData(0));},SESLER,sfx,ENGS:()=>({ENG,AC,SX:SESB}),canli:dt=>liveUpdate(dt),VM,VEH,arac:id=>{if(!S.owned.includes(id))S.owned.push(id);S.veh=id;applyVehicle();},cam:camera,bekci,agac:()=>{const o=[];for(const t of trees)if(yolMu(t[0],t[1],0.5))o.push(t.slice(0,2).map(Math.round));return trees.length+' ağaç, yolda '+o.length;},yolMu,trees,DPTS,POI,colliders,adim:(n,d)=>{for(let k=0;k<n;k++){update(d||0.05);if(started&&ODA.on)surpriseUpdate(d||0.05);}},HL,CT,LOB,start,kayit:()=>S,Ms,pyStart,sbStart,telStart,zirve:()=>({ZL:IS.zirve,ZTEL,SB,TEL,PY}),kutla,mkMission,TYPES,PP:()=>P,PZ,pzStart,pzClose,openPzHub,yukGen,yukSolve,yukTap,yukDone,depoGen,depoPut,parkGen,parkBlock,parkTap,turTable,turAdd,famList,famSend,famInbox,weekId,emote,ODA,odaKur,odaKatil,odaKapat,openOda,odaRaceStart,TZ,tzAdd,traffic,keys,P,TZK,HAS,useTrap,tzGain,tzNext,hasanStart,mkMission,updTraps,PARKED,peds,JOY,TB,TT,loadTripoCar,VEH,PAINT,EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
 })();
 </script>
 
