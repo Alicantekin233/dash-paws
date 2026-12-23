@@ -1,0 +1,39 @@
+# Dağıtım sertifikasını ve imza profilini Linux'ta hazırlar, şifreli olarak önbelleğe koyar.
+name: İmza hazırla
+on:
+  workflow_dispatch:
+    inputs:
+      uygulama:
+        type: choice
+        options: [dashpaws, siparisvar]
+        default: dashpaws
+permissions:
+  contents: read
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        id: kasa
+        with:
+          path: imza.enc
+          key: imza-v1
+      - env:
+          APP: ${{ inputs.uygulama }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip -q install pyjwt cryptography requests
+          PAROLA=$(openssl rand -hex 16); echo "::add-mask::$PAROLA"; export PAROLA
+          python tools/imza.py "$APP" imza.enc "$RUNNER_TEMP"
+          openssl pkcs12 -legacy -in "$RUNNER_TEMP/imza.p12" -passin env:PAROLA -nokeys | openssl x509 -noout -dates -issuer
+          openssl smime -inform der -verify -noverify -in "$RUNNER_TEMP/imza.mobileprovision" 2>/dev/null | sed -n '/<key>Entitlements/,/<\/dict>/p'
+          rm -f "$RUNNER_TEMP"/imza.*
+      - uses: actions/cache/save@v4
+        if: always() && steps.kasa.outputs.cache-hit != 'true' && hashFiles('imza.enc') != ''
+        with:
+          path: imza.enc
+          key: imza-v1

@@ -22,7 +22,7 @@ jobs:
       - run: |
           W=$R/actions/workflows/testflight.yml; declare -A I
           basla() { gh api -X POST $W/dispatches -f ref=main -f "inputs[uygulama]=$APP" -f "inputs[makine]=$1"; sleep 8; I[$1]=$(gh api "$W/runs?per_page=1" -q '.workflow_runs[0].id'); echo "$(date -u +%T) $1 ${I[$1]}"; }
-          for m in macos-26-intel macos-26 macos-15; do basla $m; done
+          for m in macos-26-intel macos-15-intel macos-26 macos-15; do basla $m; done
           while [ $SECONDS -lt 19800 ]; do
             for m in "${!I[@]}"; do
               x=$(gh api $R/actions/runs/${I[$m]}/jobs -q '.jobs[0]|[.status,(.steps|length)]|join(",")' || echo hata)
