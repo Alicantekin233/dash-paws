@@ -10,6 +10,9 @@ def istek(m, yol, **k):
     if not r.ok: sys.exit(f'{m} {yol}: {r.status_code} {r.text[:1500]}')
     return r.json() if r.content else {}
 app = istek('GET', 'apps', params={'filter[bundleId]': info['CFBundleIdentifier']})['data'][0]['id']
+for u in istek('GET', f'apps/{app}/buildUploads')['data']:  # yarım kalan eski denemeler
+    d = (u['attributes'].get('state') or {}).get('state'); print('önceki yükleme', u['attributes'].get('cfBundleVersion'), d)
+    if d == 'AWAITING_UPLOAD': istek('DELETE', 'buildUploads/' + u['id'])
 up = istek('POST', 'buildUploads', json={'data': {'type': 'buildUploads', 'attributes': {'cfBundleShortVersionString': info['CFBundleShortVersionString'], 'cfBundleVersion': info['CFBundleVersion'], 'platform': 'IOS'},
     'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})['data']['id']
 b = open(IPA, 'rb').read()
@@ -17,7 +20,7 @@ f = istek('POST', 'buildUploadFiles', json={'data': {'type': 'buildUploadFiles',
     'relationships': {'buildUpload': {'data': {'type': 'buildUploads', 'id': up}}}}})['data']
 for o in f['attributes']['uploadOperations']:
     r = requests.request(o['method'], o['url'], headers={h['name']: h['value'] for h in o.get('requestHeaders') or []}, data=b[o['offset']:o['offset'] + o['length']], timeout=600); r.raise_for_status()
-istek('PATCH', 'buildUploadFiles/' + f['id'], json={'data': {'type': 'buildUploadFiles', 'id': f['id'], 'attributes': {'uploaded': True, 'sourceFileChecksums': {'file': {'hash': hashlib.sha256(b).hexdigest(), 'algorithm': 'SHA_256'}}}}})
+istek('PATCH', 'buildUploadFiles/' + f['id'], json={'data': {'type': 'buildUploadFiles', 'id': f['id'], 'attributes': {'uploaded': True, 'sourceFileChecksums': {'file': {'hash': hashlib.md5(b).hexdigest(), 'algorithm': 'MD5'}}}}})
 print('dosya gönderildi, Apple kontrol ediyor')
 for _ in range(80):
     a = istek('GET', 'buildUploads/' + up)['data']['attributes']; s = a.get('state') or {}; d = s.get('state') if isinstance(s, dict) else s
