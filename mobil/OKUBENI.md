@@ -30,4 +30,4 @@ Yalnız telefon sürümünü etkiler:
 ## Bulutta derleme
 
 - Android: GitHub > Actions > "Mobil uygulamalar" > Run workflow. Çıktı: deneme APK'si ve mağaza AAB'si.
-- iOS: GitHub > Actions > "TestFlight" > Run workflow. Derler, imzalar, App Store Connect'e yükler. Gereken 3 gizli bilgi: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (Admin yetkili API anahtarı). Yedek yol: `codemagic.yaml`.
+- iOS: Mac'te `derle.sh` ile imzasız derle, `App.tgz` dosyasını `derleme/<oyun>` dalına koy, sonra GitHub > Actions > "İmzala ve yükle". Boş Mac bulunursa tek adımda "TestFlight" işi de olur. Gizli bilgiler: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`.
