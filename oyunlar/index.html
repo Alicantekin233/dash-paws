@@ -102,10 +102,10 @@ body.hizli #oyna.hazir{animation:belir .01s forwards,nabiz 1.6s infinite!importa
   <div class="alt-yazi" id="yazi"></div>
   <button id="oyna">▶ Oyna</button>
   <div class="ist" id="ist"></div>
-  <div class="ayar" id="ayar"><label><input type="checkbox" id="kc"> 🐣 Kolay mod</label><button id="sesB">🔊 Ses açık</button></div>
+  <div class="ayar" id="ayar"><label><input type="checkbox" id="kc"> 🐣 Kolay mod</label><button id="sesB">🔊 Ses açık</button><button id="gizB">🔒 Gizlilik</button></div>
 </div>
 <div id="perde"></div>
-<script src="ortak.js"></script><script src="hayvan.js"></script><script>
+<script src="../bilgi.js"></script><script src="ortak.js"></script><script src="hayvan.js"></script><script>
 const $=id=>document.getElementById(id);
 const S=OY.load('garson',{open:1,stars:{},para:0,gar:{}});
 /* yıldızlar */
@@ -128,6 +128,7 @@ const kc=$('kc');kc.checked=OY.kucuk;kc.onchange=()=>OY.kucuk=kc.checked;
 let ses=OY.ses;
 const sesY=()=>$('sesB').textContent=ses?'🔊 Ses açık':'🔇 Ses kapalı';sesY();
 $('sesB').onclick=()=>{ses=!ses;OY.ses=ses;sesY();if(ses){OY.audio();OY.sfx.tik();}};
+$('gizB').onclick=e=>{e.stopPropagation();bilgiAc('gizlilik.html','../');};
 /* akış */
 let hazirMi=false;
 function hazir(){if(hazirMi)return;hazirMi=true;$('atla').hidden=true;['oyna','ist','ayar','yazi'].forEach(id=>$(id).classList.add('hazir'));}

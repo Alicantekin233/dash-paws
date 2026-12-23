@@ -1,7 +1,7 @@
 # Çevrimdışı önbellek listesini (sw.js) üretir. Her yayından önce çalıştır: python3 tools/sw_uret.py
 import hashlib,os,json
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-files=['index.html','manifest.webmanifest']
+files=['index.html','manifest.webmanifest','bilgi.js','gizlilik.html','lisanslar.html','destek.html']
 for d in['lib','assets','oyunlar']:
   for r,_,fs in os.walk(d):files+=[os.path.join(r,f).replace(os.sep,'/') for f in sorted(fs)]
 h=hashlib.sha1()

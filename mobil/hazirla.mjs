@@ -21,11 +21,11 @@ const ekle = (dosya, onEk) => {
   fs.writeFileSync(f, s);
 };
 if (app === 'dashpaws') {
-  for (const f of ['index.html', 'manifest.webmanifest', 'lib', 'assets']) kopyala(f);
+  for (const f of ['index.html', 'manifest.webmanifest', 'bilgi.js', 'gizlilik.html', 'lisanslar.html', 'lib', 'assets']) kopyala(f);
   fs.writeFileSync(path.join(www, 'uygulama-ayar.js'), ayarJs);
   ekle('index.html', '');
 } else {
-  kopyala('oyunlar');
+  for (const f of ['oyunlar', 'bilgi.js', 'gizlilik.html', 'lisanslar.html']) kopyala(f);
   kopyala('assets/fonts');
   // Girişte gösterilmeyen eski deneme oyunlarını uygulamaya koyma
   for (const f of fs.readdirSync(path.join(www, 'oyunlar')))

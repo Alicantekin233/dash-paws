@@ -315,7 +315,7 @@ body:not(.oyunda) #ui{visibility:hidden}body:not(.oyunda) #toasts{visibility:vis
     <button id="go" hidden>▶ OYNA</button>
     <div class="sttiles" id="stTiles" hidden><button id="stOda"><i>👥</i><b>Arkadaşınla</b><small>Oda kur ya da katıl</small></button><button id="stKayak"><i>🏂</i><b>Zirve Adası</b><small>Snowboardla in</small></button><button id="vitBtn"><i>🏆</i><b>Garajım</b><small>Araçların</small></button></div>
     <div id="stTease" class="tease" aria-live="polite"></div>
-    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><span id="surumTag">sürüm 5.1</span></div>
+    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><button class="ghost" id="gizBtn">🔒 Gizlilik</button><span id="surumTag">sürüm 5.2</span></div>
   </div>
   <div id="wiz" hidden></div>
   <div id="how" hidden><h2>Nasıl oynanır</h2>
@@ -352,7 +352,7 @@ body:not(.oyunda) #ui{visibility:hidden}body:not(.oyunda) #toasts{visibility:vis
 <script src="lib/SkeletonUtils.js"></script>
 <script src="lib/RGBELoader.js"></script>
 <script src="lib/retarget.js"></script>
-<script src="lib/peerjs.min.js"></script>
+<script src="lib/peerjs.min.js"></script><script src="bilgi.js"></script>
 <script src="lib/meshopt_simplifier.js"></script>
 <script>
 (()=>{'use strict';
@@ -804,6 +804,9 @@ function paintMat(map,pm,lamba){const m=new THREE.MeshStandardMaterial({map,roug
 function jantMat(map){const m=new THREE.MeshStandardMaterial({map,roughness:0.6,metalness:0.15});m.onBeforeCompile=sh=>{sh.uniforms.uRim={value:PRIM.color};sh.fragmentShader='uniform vec3 uRim;\n'+sh.fragmentShader.replace('#include <map_fragment>',`vec4 tx=mapTexelToLinear(texture2D(map,vUv));float lu=max(tx.r,max(tx.g,tx.b));diffuseColor.rgb*=mix(tx.rgb,uRim*min(1.0,lu*1.35+0.05),smoothstep(0.16,0.34,lu));`);};m.customProgramCacheKey=()=>'jant';return m;}
 /* arka plakanın yüksekliği (araç boyuna oran) */
 const PLK={'a_hatch.glb':0.4,'a_sedan.glb':0.46,'a_suv.glb':0.34,'a_ev.glb':0.47,'a_spor.glb':0.42,'a_gt.glb':0.44,'a_hiper.glb':0.5,'a_panel.glb':0.2,'a_van.glb':0.44,'a_kamyonet.glb':0.2,'a_kamyon.glb':0.16,'a_cekici.glb':0.2};
+/* araçların önündeki kendi rozetimiz: pati */
+const PATIY={'a_hatch.glb':[0.45,0.08],'a_sedan.glb':[0.445,0.09],'a_suv.glb':[0.54,0.08],'a_ev.glb':[0.56,0.07],'a_spor.glb':[0.47,0.07],'a_gt.glb':[0.51,0.07],'a_hiper.glb':[0.55,0.07],'a_van.glb':[0.455,0.1],'a_panel.glb':[0.325,0.12],'a_kamyonet.glb':[0.46,0.12],'a_kamyon.glb':[0.44,0.13],'a_cekici.glb':[0.395,0.15]};
+const PATIM=new THREE.MeshStandardMaterial({roughness:0.35,metalness:0.3,map:(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#e9edf2';x.fillRect(0,0,128,128);x.fillStyle='#12305c';x.beginPath();x.arc(64,64,56,0,7);x.fill();x.fillStyle='#ffc533';for(const[a,b,w,h]of[[64,82,23,18],[34,57,10,13],[54,38,10,14],[76,38,10,14],[95,57,10,13]]){x.beginPath();x.ellipse(a,b,w,h,0,0,7);x.fill();}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;})()});
 function loadTripoCar(file,sub,key,pm,cb,fail){new THREE.GLTFLoader().load('assets/models/'+file,g=>{try{g.scene.updateMatrixWorld(true);let body=null;const ws=[];
     g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.name||(o.parent&&o.parent.name)||'',geo=plainGeo(o.geometry,o.matrixWorld);if(/^w_/.test(n))ws.push([n,geo]);else body=[geo,o.material];});
     if(!body||ws.length<4)throw new Error('gövde ya da teker eksik');
@@ -812,7 +815,7 @@ function loadTripoCar(file,sub,key,pm,cb,fail){new THREE.GLTFLoader().load('asse
     const wm=jantMat(map),arr=LW[key]=LW[key]||[];arr.length=0;
     for(const[n,geo]of ws){geo.computeBoundingBox();const c=geo.boundingBox.getCenter(new THREE.Vector3()),r=(geo.boundingBox.max.y-geo.boundingBox.min.y)/2;geo.translate(-c.x,-c.y,-c.z);
       const pv=new THREE.Group();pv.position.copy(c);sub.add(pv);const sp=new THREE.Group();pv.add(sp);const w=new THREE.Mesh(geo,wm);w.castShadow=true;sp.add(w);arr.push({pv,sp,front:n.charAt(2)==='f',r});}
-    body[0].computeBoundingBox();const bb=body[0].boundingBox;{const o=PLK[file];if(o){const q=body[0].attributes.position,y=bb.max.y*o;let z=0;for(let i=0;i<q.count;i++)if(Math.abs(q.getX(i))<0.24&&Math.abs(q.getY(i)-y)<0.07)z=Math.min(z,q.getZ(i));plateAt(sub,0,y,z-0.012);}}if(cb)cb(sub,bb);
+    body[0].computeBoundingBox();const bb=body[0].boundingBox;{const o=PLK[file];if(o){const q=body[0].attributes.position,y=bb.max.y*o;let z=0;for(let i=0;i<q.count;i++)if(Math.abs(q.getX(i))<0.24&&Math.abs(q.getY(i)-y)<0.07)z=Math.min(z,q.getZ(i));plateAt(sub,0,y,z-0.012);}}{const y=PATIY[file];if(y){const Y=bb.max.y*y[0],R_=y[1],q=body[0].attributes.position;let z=0;for(let i=0;i<q.count;i++)if(Math.abs(q.getX(i))<R_&&Math.abs(q.getY(i)-Y)<R_*0.9)z=Math.max(z,q.getZ(i));const m=new THREE.Mesh(new THREE.CircleGeometry(R_,24),PATIM);m.position.set(0,Y,z+0.012);sub.add(m);}}if(cb)cb(sub,bb);
   }catch(e){console.warn('Araç modeli kurulamadı:',file,e.message+' '+(e.stack||'').slice(0,300));if(fail)fail();}},undefined,e=>console.warn('Araç modeli yüklenemedi:',file,e));}
 /* tekne ve uçak gövdeleri: yeşil anahtarlı tek parça; dönen pervaneler eski koddan, buruna ve motorlara taşınır */
 const SUPL=new THREE.Plane(new THREE.Vector3(0,1,0),1.37);
@@ -1062,7 +1065,7 @@ function siteWorkersUpd(dt){for(const w of SITEW){const near=Math.abs(w.x-P.x)<1
 PKX.add(K_(12,19));SPECIAL[K_(12,19)]={n:'🏥 Şehir Hastanesi',b(bx,bz){tiledBox(BLOCK-6,0.04,BLOCK-6,bx,Y0+0.045,bz,CONC,8);
   facadeBox(44,16,20,bx,Y0+8,bz-10,0xf4f6f8,'office');for(const y of[5.4,10.8])sb(44.3,0.7,20.3,bx,Y0+y,bz-10,M(0x2f6fd6,0.6),false);
   facadeBox(14,9,12,bx+15,Y0+4.5,bz+6,0xeef1f4,'low');sb(14,0.5,7,bx-8,Y0+4.2,bz+3.5,M(0xf4f6f8,0.6),false);for(const x of[-14,-2])sb(0.5,4,0.5,bx+x,Y0+2,bz+6.6,M(0xdfe3e8),true);
-  const cr=canvasTex(128,128,x=>{x.fillStyle='#fff';x.fillRect(0,0,128,128);x.fillStyle='#d32f2f';x.fillRect(46,14,36,100);x.fillRect(14,46,100,36);});put(new THREE.MeshStandardMaterial({map:cr,roughness:0.5}),UBn,bx-16,Y0+13.5,bz+0.08,4.5,4.5,0.12);
+  const cr=canvasTex(128,128,x=>{x.fillStyle='#fff';x.fillRect(0,0,128,128);x.fillStyle='#2e9e6b';x.fillRect(46,14,36,100);x.fillRect(14,46,100,36);});put(new THREE.MeshStandardMaterial({map:cr,roughness:0.5}),UBn,bx-16,Y0+13.5,bz+0.08,4.5,4.5,0.12);
   put(txtMat('ŞEHİR HASTANESİ','#c62828','#ffffff'),UBn,bx+4,Y0+14.2,bz+0.1,22,2.6,0.14);put(txtMat('ACİL','#d32f2f','#ffffff',256,96),UBn,bx+15,Y0+7.6,bz+12.1,5,1.6,0.14);
   sc(5,5,0.25,bx+10,Y0+16.15,bz-12,M(0x37474f,0.7));put(txtMat('H','#37474f','#ffffff',128,128),UBn,bx+10,Y0+16.3,bz-12,4,0.04,4);
   for(let k=0;k<3;k++)SPPOS.amb.push([bx+6+k*4,bz+18,0]);spLabel('🏥 Şehir Hastanesi','#c62828','#fff',bx,Y0+26,bz-10,24);}};
@@ -2646,7 +2649,6 @@ for(const q of DOLSERV)servArac(...q);
 try{zirvePeople();cityPeople();}catch(e){console.warn('zirvePeople',e);}
 
 /* ───────── gerçekçi karakterler (GLB) ─────────
-   kurye.glb: erkek gövde (kıyafet dokuları gri, renk kodla verilir), kadin.glb: kadın gövde,
    anim.glb: Mixamo yürüme/koşma/bekleme klipleri; retargetClip ile iki gövdeye aktarılır.
    Yüklenemezse oyun eski çizim karakterlerle devam eder. */
 const GL={ready:false};
@@ -2890,10 +2892,10 @@ function loadKur(b){if(!KUR[b]||!GLprep||(GL['k'+b]&&!GL['k'+b].failed))return;G
   }catch(e){kurFail(b,e);}},undefined,e=>kurFail(b,e));}
 async function loadGLB(){
   const L=new THREE.GLTFLoader(),ld=u=>new Promise((a,b)=>L.load(u,a,undefined,b));
-  try{const[an,ku,ka]=await Promise.all([ld('assets/models/anim.glb'),HLK.gl2?Promise.resolve(0):ld('assets/models/kurye.glb'),HLK.gl2?Promise.resolve(0):ld('assets/models/kadin.glb')]),hg=HLK.gl2?await halkYukle(L):null;
+  try{if(!HLK.gl2)throw new Error('WebGL2 yok');const an=await ld('assets/models/anim.glb'),hg=await halkYukle(L);
     const clip=n=>an.animations.find(c=>c.name===n);
     const prep=(gl,nm)=>{const clips={};for(const k of['idle','walk','run'])clips[k]=retargetClip(an.scene,clip(k),gl.scene,nm);return{scene:gl.scene,clips};};
-    GLprep=prep;if(hg)halkHazirla(hg);else{GL.m=prep(ku,n=>'mixamorig'+n);GL.f=prep(ka,n=>n);}
+    GLprep=prep;halkHazirla(hg);
     GL.ready=true;
     buildHero();if(HLK.gl2)halkBasla();else upgradePeds();upgradeRiders();collectEnv();siteWorkers();if(VT.on)vitShow(VT.id);
   }catch(e){console.warn('Karakter modelleri yüklenemedi, çizim karakterlerle devam:',e);}}
@@ -3708,6 +3710,7 @@ $('profs').addEventListener('click',e=>{const b=e.target.closest('[data-prof]');
   const id=+v;if(id===PROF.cur){start();return;}PROF.cur=id;profSave();stLoading();location.reload();});
 $('howBtn').addEventListener('click',()=>{$('stMain').hidden=true;$('how').hidden=false;});
 $('howBack').addEventListener('click',()=>{$('how').hidden=true;$('stMain').hidden=false;});
+$('gizBtn').addEventListener('click',()=>bilgiAc('gizlilik.html'));
 $('veliBtn').addEventListener('click',()=>parentGate(openVeli));
 /* yeni kurye sihirbazı: 3 adım, yazı yok */
 const WZ={step:0,body:0,skin:0,hairc:0,nick:'',age:0};
@@ -3749,14 +3752,19 @@ function openVeli(){if(!PROF.cur)return;modalOpen='veli';$('modal').classList.re
   let h='<h2>👪 Veli paneli</h2><p><b>'+esc(S.nick||'Kurye')+'</b> profili. Oyun hiçbir kişisel bilgi istemez ve internete kayıt göndermez; ilerleme yalnızca bu cihazda durur.</p><div class="rowlist">';
   h+='<div class="row"><div class="em">⏱️</div><div class="tx"><b>Bugün '+mm(td)+' oynandı</b><span>Son 7 gün: '+mm(wk)+'</span></div></div>';
   h+='<div class="row" style="flex-wrap:wrap"><div class="em">⏰</div><div class="tx"><b>Günlük süre sınırı</b><span>Süre dolunca oyun "kuryemiz dinleniyor" ekranında durur, ilerleme kaydedilir.</span></div><div class="opts">'+[0,30,45,60,90,120].map(m=>'<button class="'+((S.limit||0)===m?'on':'ghost')+'" data-vlim="'+m+'">'+(m?m+' dk':'Yok')+'</button>').join('')+'</div></div>';
-  h+='<div class="row" style="flex-wrap:wrap"><div class="em">🎂</div><div class="tx"><b>Zorluk: '+MOD().n+'</b><span>'+MOD().d+'</span></div><div class="opts">'+Object.keys(MODES).map(k=>'<button class="'+(MOD()===MODES[k]?'on':'ghost')+'" data-vmode="'+k+'">'+MODES[k].n+' · '+MODES[k].a+'</button>').join('')+'</div></div>';
+  h+='<div class="row" style="flex-wrap:wrap"><div class="em">🎚️</div><div class="tx"><b>Zorluk: '+MOD().n+'</b><span>'+MOD().d+'</span></div><div class="opts">'+Object.keys(MODES).map(k=>'<button class="'+(MOD()===MODES[k]?'on':'ghost')+'" data-vmode="'+k+'">'+MODES[k].n+'</button>').join('')+'</div></div>';
   h+='<div class="row"><div class="em">🎲</div><div class="tx"><b>Kurye adı: '+esc(S.nick||'')+'</b><span>Adlar hazır listeden gelir, serbest yazı yoktur.</span></div><button class="ghost" data-vnick="1">Değiştir</button></div>';
   h+='<div class="row"><div class="em">💳</div><div class="tx"><b>Satın alma</b><span>Oyunda gerçek parayla satın alma yok. İleride eklenirse yalnızca bu panelden, veli onayıyla açılır.</span></div></div>';
   h+='<div class="row"><div class="em">💾</div><div class="tx"><b>Kayıt kodu</b><span>Başka cihaza geçerken ilerlemeyi kodla taşı.</span></div><button class="ghost" data-bkopen="1">Aç</button></div>';
+  if(window.UYG&&UYG.odaVeli){const iz=odaIzinVar();h+='<div class="row"><div class="em">👥</div><div class="tx"><b>Arkadaş odası: '+(iz?'açık':'kapalı')+'</b><span>'+(iz?'Kapatırsan oda bir yetişkin yeniden onaylayana kadar açılmaz.':'Oda düğmesine basınca bir yetişkinin onayı istenir.')+'</span></div>'+(iz?'<button class="ghost" data-vodak="1">Kapat</button>':'')+'</div>';}
+  h+='<div class="row"><div class="em">🔒</div><div class="tx"><b>Gizlilik ve KVKK</b><span>Hangi bilgi nerede durur, haklarınız ve iletişim.</span></div><button class="ghost" data-vbilgi="gizlilik.html">Oku</button></div>';
+  h+='<div class="row"><div class="em">📄</div><div class="tx"><b>Lisanslar</b><span>Kullanılan yazılım, model ve yazı tipleri.</span></div><button class="ghost" data-vbilgi="lisanslar.html">Oku</button></div>';
   h+='<div class="row"><div class="em">🗑️</div><div class="tx"><b>Bu profili sil</b><span>'+esc(S.nick||'')+' profilinin tüm ilerlemesi bu cihazdan silinir. Geri alınamaz.</span></div><button class="ghost" data-vdel="1">'+(vdelArm?'Emin misin? Tekrar bas':'Sil')+'</button></div>';
   h+='</div><div class="winfoot"><span></span><button class="ghost" data-close="1">Kapat</button></div>';$('win').innerHTML=h;$('modal').hidden=false;}
 function veliClick(d){
   if(d.velopen){parentGate(openVeli);return true;}
+  if(d.vbilgi){bilgiAc(d.vbilgi);return true;}
+  if(d.vodak){try{localStorage.removeItem('dashpaws_oda_izin');}catch(e){}if(ODA.on)odaKapat(true);openVeli();return true;}
   if(d.profsw){save();NOSAVE=true;location.reload();return true;}
   if(d.vlim!==undefined){S.limit=+d.vlim;save();openVeli();return true;}
   if(d.vmode&&MODES[d.vmode]){S.mode=d.vmode;save();openVeli();return true;}
@@ -4450,7 +4458,10 @@ function odaDavet(){const url=(/^https?:/.test(location.protocol)&&!window.UYG?l
   const go=()=>{if(navigator.share){navigator.share({title:'Dash & Paws',text,url}).catch(()=>{});return;}const t=text+' '+url;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('📋 Davet kopyalandı, arkadaşına yapıştır','good'),()=>toast('Kodu söyle: '+ODA.code));else toast('Kodu söyle: '+ODA.code);};
   if(window.UYG)parentGate(go);else go();}
 /* uygulamada oda ilk kez bir yetişkin onayıyla açılır */
-function odaIzin(){if(!(window.UYG&&UYG.odaVeli))return true;try{if(localStorage.getItem('dashpaws_oda_izin')==='1')return true;}catch(e){}parentGate(()=>{try{localStorage.setItem('dashpaws_oda_izin','1');}catch(e){}openOda();});return false;}
+function odaIzinVar(){try{return localStorage.getItem('dashpaws_oda_izin')==='2';}catch(e){return false;}}
+function odaIzin(){if(!(window.UYG&&UYG.odaVeli)||odaIzinVar())return true;parentGate(()=>{const o=document.createElement('div');o.className='overlay pg';
+    o.innerHTML='<div class="win"><h2>👥 Arkadaş odası izni</h2><p>Çocuğunuz, 4 harfli kodu bilen en çok 5 arkadaşıyla aynı şehirde oynar. Sohbet, ses ve fotoğraf yoktur.</p><p>Bağlantı kurulurken cihazın <b>internet (IP) adresi</b> yurt dışındaki PeerJS ve Google bağlantı sunucularına ve odadaki cihazlara gider. Bu ülkelerdeki koruma Türkiye’dekiyle aynı olmayabilir. Bize hiçbir bilgi gelmez.</p><p>İzni istediğiniz an Veli panelinden geri alabilirsiniz. Vermezseniz oyunun geri kalanı aynen oynanır.</p><button class="ghost" data-oi="b">🔒 Gizlilik ve KVKK metni</button><div class="wzfoot"><button class="ghost" data-oi="x">Vazgeç</button><button data-oi="ok">Okudum, onaylıyorum</button></div></div>';document.body.appendChild(o);
+    o.addEventListener('click',e=>{const t=e.target.closest('[data-oi]');if(!t)return;const k=t.dataset.oi;if(k==='b'){bilgiAc('gizlilik.html');return;}o.remove();if(k==='ok'){try{localStorage.setItem('dashpaws_oda_izin','2');}catch(e_){}openOda();}});});return false;}
 function openOda(){if(window.UYG&&UYG.odaKapali){pop('👥 Arkadaş odası','Bu özellik bu sürümde kapalı.');return;}if(!odaIzin())return;modalOpen='oda';$('modal').classList.remove('side');let h='<h2>👥 Arkadaş odası</h2>';
   if(!ODA.on){h+='<p>En çok 6 arkadaş aynı şehirde buluşur. Herkes kendi kuryesi ve araçlarıyla gelir; <b>ilerlemen sıfırlanmaz</b>, odada kazandığın coin ve XP senin. Sohbet yok, yabancı yok: sadece kodu bilen girer.</p><div class="rowlist">';
     h+='<div class="row"><div class="em">🏠</div><div class="tx"><b>Oda kur</b><span>Sana 4 harfli bir kod veririz, arkadaşlarına söylersin.</span></div><button data-odakur="1"'+(ODA.busy?' disabled':'')+'>'+(ODA.busy?'Kuruluyor…':'Kur')+'</button></div>';
@@ -6416,7 +6427,7 @@ loadGLB();loadEnv();loadCity();loadHouses();
 let YUKK=0;function kalanYukle(){if(YUKK)return;YUKK=1;loadTripoTraffic();setTimeout(loadTripoCars,700);setTimeout(loadAnimals,1800);setTimeout(loadTripoSeaAir,3000);setTimeout(dtYukle,4500);}
 setTimeout(kalanYukle,9000);
 
-if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='5.1';
+if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='5.2';
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 if(DAVET&&PROF.cur)setTimeout(davetGit,1500);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
