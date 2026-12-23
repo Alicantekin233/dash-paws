@@ -2,8 +2,8 @@
   "appId": "io.github.alicantekin233.dashpaws",
   "appName": "Dash & Paws",
   "webDir": "www",
-  "backgroundColor": "#2a6ad6",
+  "backgroundColor": "#5a35d6",
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#2a6ad6", "showSpinner": false }
+    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#5a35d6", "showSpinner": false }
   }
 }
