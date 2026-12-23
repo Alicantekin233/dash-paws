@@ -1,0 +1,60 @@
+# Mac'te imzasız derlenmiş uygulamayı (derleme/<oyun> dalındaki App.tgz) Linux'ta imzalar ve App Store Connect'e yükler.
+name: İmzala ve yükle
+on:
+  workflow_dispatch:
+    inputs:
+      uygulama:
+        type: choice
+        options: [dashpaws, siparisvar]
+        default: dashpaws
+permissions:
+  contents: read
+concurrency: imzala-yukle
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      APP: ${{ inputs.uygulama }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: derleme/${{ inputs.uygulama }}
+          path: derleme
+      - uses: actions/cache/restore@v4
+        with:
+          path: imza.enc
+          key: imza-v1
+          fail-on-cache-miss: true
+      - name: rcodesign
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz" | tar xz --strip-components=1 || cargo install apple-codesign@0.29.0 --root . 
+          [ -x rcodesign ] || cp bin/rcodesign .; ./rcodesign --version
+          pip -q install pyjwt cryptography requests
+      - name: İmzala
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          PAROLA=$(openssl rand -hex 16); echo "::add-mask::$PAROLA"; export PAROLA; T="$RUNNER_TEMP"
+          python tools/imza.py "$APP" imza.enc "$T"
+          mkdir -p "$T/ipa/Payload"; tar -xzf derleme/App.tgz -C "$T/ipa/Payload"; A="$T/ipa/Payload/App.app"
+          cp "$T/imza.mobileprovision" "$A/embedded.mobileprovision"
+          openssl smime -inform der -verify -noverify -in "$T/imza.mobileprovision" -out "$T/p.plist" 2>/dev/null
+          python - "$T" <<'P'
+          import plistlib, sys
+          t = sys.argv[1]; e = plistlib.load(open(t + '/p.plist', 'rb'))['Entitlements']; e.pop('keychain-access-groups', None)
+          plistlib.dump(e, open(t + '/ent.plist', 'wb')); print(e)
+          P
+          printf %s "$PAROLA" > "$T/parola"
+          "$T/rcodesign" sign --p12-file "$T/imza.p12" --p12-password-file "$T/parola" --timestamp-url none --team-name 65G96MKBLB --entitlements-xml-file "$T/ent.plist" "$A"
+          rm -f "$T"/imza.p12 "$T/parola"
+          "$T/rcodesign" print-signature-info "$A/App" | grep -v "^ *[a-f0-9]\{60,\}" | head -150
+          cd "$T/ipa" && zip -qry "$T/$APP.ipa" Payload && ls -la "$T/$APP.ipa"
+      - name: App Store Connect'e yükle
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python tools/ipa_yukle.py "$RUNNER_TEMP/$APP.ipa"
