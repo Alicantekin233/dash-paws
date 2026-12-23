@@ -1,6 +1,6 @@
 # iPhone sürümünü derler, imzalar ve App Store Connect'e (TestFlight) yükler. Mac ve Codemagic gerekmez.
 # Gerekli gizli bilgiler: Settings > Secrets and variables > Actions
-#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (.p8 dosyasının bütün metni), APPLE_TEAM_ID
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (.p8 dosyasının bütün metni)
 name: TestFlight
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ jobs:
       APP: ${{ inputs.uygulama }}
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ISSUER: ${{ secrets.ASC_ISSUER_ID }}
-      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      TEAM: 65G96MKBLB
     steps:
       - name: Gizli bilgiler tamam mı
         env:

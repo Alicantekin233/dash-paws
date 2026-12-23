@@ -1,0 +1,24 @@
+# Ekran görüntülerini App Store Connect taslağına yükler. İncelemeye göndermez.
+name: Mağaza görselleri
+on:
+  workflow_dispatch:
+    inputs:
+      uygulama:
+        type: choice
+        options: [dashpaws, siparisvar]
+        default: dashpaws
+permissions:
+  contents: read
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - env:
+          APP: ${{ inputs.uygulama }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python tools/magaza_gorsel.py "$APP"
