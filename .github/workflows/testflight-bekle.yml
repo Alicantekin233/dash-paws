@@ -1,0 +1,36 @@
+# GitHub'ın Mac makineleri doluysa TestFlight işini boş makine bulana kadar yeniden dener (en çok 5,5 saat).
+name: TestFlight (makine bekle)
+on:
+  workflow_dispatch:
+    inputs:
+      uygulama:
+        type: choice
+        options: [dashpaws, siparisvar]
+        default: dashpaws
+permissions:
+  actions: write
+concurrency: testflight-bekle
+jobs:
+  bekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: repos/${{ github.repository }}
+      APP: ${{ inputs.uygulama }}
+    steps:
+      - run: |
+          W=$R/actions/workflows/testflight.yml; declare -A I
+          basla() { gh api -X POST $W/dispatches -f ref=main -f "inputs[uygulama]=$APP" -f "inputs[makine]=$1"; sleep 8; I[$1]=$(gh api "$W/runs?per_page=1" -q '.workflow_runs[0].id'); echo "$(date -u +%T) $1 ${I[$1]}"; }
+          for m in macos-26-intel macos-26 macos-15; do basla $m; done
+          while [ $SECONDS -lt 19800 ]; do
+            for m in "${!I[@]}"; do
+              x=$(gh api $R/actions/runs/${I[$m]}/jobs -q '.jobs[0]|[.status,(.steps|length)]|join(",")' || echo hata)
+              case $x in
+                in_progress*|completed,[1-9]*)
+                  for id in "${I[@]}"; do [ $id = ${I[$m]} ] || gh api -X POST $R/actions/runs/$id/cancel || true; done
+                  echo "KAZANAN $m ${I[$m]}"; exit 0;;
+                completed,0) basla $m;;
+              esac
+            done; sleep 15
+          done; echo "::error::Boş Mac bulunamadı"; exit 1
