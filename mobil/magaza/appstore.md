@@ -11,10 +11,10 @@ Her alanı App Store Connect'te aynı adlı kutuya yapıştır. Karakter sınır
 | Fiyat | Ücretsiz |
 | Gizlilik politikası URL | https://alicantekin233.github.io/dash-paws/gizlilik.html |
 | Destek URL | https://alicantekin233.github.io/dash-paws/destek.html |
-| Telif hakkı | 2026 [ADIN SOYADIN] |
+| Telif hakkı | 2026 Alican Tekin |
 | Uygulama Gizliliği | "Veri Toplanmıyor" (Data Not Collected) |
 | Şifreleme sorusu | Projede "standart dışı şifreleme yok" olarak işaretli; soru çıkmaz |
-| Ülkeler | Türkiye + istediğin ülkeler. AB ülkelerini seçersen "trader" (tacir) beyanı istenir |
+| Ülkeler | İlk yayın yalnız Türkiye |
 
 "Çocuklar için" sözünü ada, alt başlığa, açıklamaya ya da anahtar kelimelere yazma: Apple bunu yalnız Kids kategorisine ayırıyor.
 
