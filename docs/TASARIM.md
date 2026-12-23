@@ -349,7 +349,7 @@ Toplam şube: 30. Ada teslimatları yol mesafesine göre ödenir (+%15 ada payı
 2. **Profil seçimi:** cihazdaki profiller avatar kartları olarak (en fazla 4, kardeşler için). Altta "＋ Yeni kurye". Tek profil varsa doğrudan "Devam et".
 3. **Yeni kurye (3 adım, yazı yok):**
    - Karakter ve renk seç (mevcut görünüm seçici).
-   - Takma ad: hazır listeden üretilir, "🎲 Başka" ile değişir (ör. *Hızlı Panda 42*, *Neşeli Martı 7*). Serbest yazı yok: gerçek isim ve kötü söz girilemez.
+   - Takma ad: hazır listeden üretilir, "🎲 Başka" ile değişir (ör. *Hızlı Panda 42*, *Neşeli Martı 7*). 5.6'dan beri oyuncu adını kendi yazar (en çok 14 karakter); kötü söz ve telefon numarası süzülür.
    - Yaş grubu: "6-8 / 9-11 / 12-14" (doğum tarihi değil). Yalnızca zorluk ve ipucu sıklığını ayarlar.
 4. **Oyun modu** (mevcut kurye/serbest seçimi) → **Günlük ödül** (mevcut seri) → şehir.
 
