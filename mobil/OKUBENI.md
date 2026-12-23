@@ -30,4 +30,4 @@ Yalnız telefon sürümünü etkiler:
 ## Bulutta derleme
 
 - Android: GitHub > Actions > "Mobil uygulamalar" > Run workflow. Çıktı: deneme APK'si ve mağaza AAB'si.
-- iOS: depodaki `codemagic.yaml` ile Codemagic (Mac gerekmez), TestFlight'a otomatik yükler.
+- iOS: GitHub > Actions > "TestFlight" > Run workflow. Derler, imzalar, App Store Connect'e yükler. Gereken 4 gizli bilgi: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID` (Admin yetkili API anahtarı). Yedek yol: `codemagic.yaml`.

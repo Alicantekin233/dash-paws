@@ -14,17 +14,38 @@ Her alanı App Store Connect'te aynı adlı kutuya yapıştır. Karakter sınır
 | Telif hakkı | 2026 [ADIN SOYADIN] |
 | Uygulama Gizliliği | "Veri Toplanmıyor" (Data Not Collected) |
 | Şifreleme sorusu | Projede "standart dışı şifreleme yok" olarak işaretli; soru çıkmaz |
+| Ülkeler | Türkiye + istediğin ülkeler. AB ülkelerini seçersen "trader" (tacir) beyanı istenir |
+
+"Çocuklar için" sözünü ada, alt başlığa, açıklamaya ya da anahtar kelimelere yazma: Apple bunu yalnız Kids kategorisine ayırıyor.
 
 ### Yaş derecelendirmesi anketi
 
-Bütün içerik sorularına "Yok / Hayır": şiddet, korku, kumar, alkol-sigara, cinsellik, küfür, tıbbi içerik, sınırsız web erişimi, kullanıcı içeriği, sohbet, reklam. Sonuç: **4+**.
+| Soru | Dash & Paws | Sipariş Var! |
+| --- | --- | --- |
+| Ebeveyn denetimi (Parental Controls) | **Evet** (Veli paneli, süre sınırı) | Hayır |
+| Yaş doğrulama, sınırsız web, kullanıcı içeriği, sosyal medya, mesajlaşma, konum paylaşımı, reklam | Hayır | Hayır |
+| Çizgi film ya da fantastik şiddet | **Seyrek** (süreli paket patlar, domates ve muz tuzağı) | Yok |
+| Küfür, korku, alkol, sağlık, cinsellik, gerçekçi şiddet, silah | Yok | Yok |
+| Kumar, simüle kumar, ganimet kutusu | Yok (günde bir ücretsiz çark var; bahis ve satın alma yok) | Yok |
+| Yarışma (Contests) | Seyrek (oyun içi yarışlar) | Yok |
+| Beklenen sonuç | **9+** | **4+** |
 
 ### App Review notu (inceleme ekibine)
 
+Dash & Paws:
+
 ```
-The game works fully offline. No account, no login, no ads, no in-app purchases, no data collection.
-All progress is stored locally on the device. The game is in Turkish.
-Oyun internetsiz çalışır; hesap, reklam ve satın alma yoktur. (Dash & Paws: isteğe bağlı arkadaş odası internet ister, ebeveyn kapısının arkasındadır, 4 harfli kodla girilir, sohbet yoktur.)
+The game works fully offline. No account, no login, no ads, no in-app purchases, no analytics, no data collection. Progress is stored only on the device. The game is in Turkish.
+How to start: pick a courier, tap "Hadi baslayalim", then "OYNA".
+Privacy policy inside the app: start screen > "Gizlilik". Parent panel: start screen > "Veli" (solve the multiplication).
+Optional friend room: start screen > "Arkadasinla". It opens only after a parental gate and a consent notice. Joining needs a 4-letter code; max 6 players; there is no chat, voice, photo or free text. It uses WebRTC, so iOS may ask for local network access.
+```
+
+Sipariş Var!:
+
+```
+The game works fully offline. No account, no login, no ads, no in-app purchases, no analytics, no data collection. Progress is stored only on the device. The game is in Turkish.
+How to start: tap "Oyna". Privacy policy inside the app: start screen > "Gizlilik".
 ```
 
 İletişim bilgisi kısmına ad, telefon ve destek e-postası istenir (yalnız Apple görür).
@@ -39,7 +60,7 @@ Oyun internetsiz çalışır; hesap, reklam ve satın alma yoktur. (Dash & Paws:
 | Bundle ID | io.github.alicantekin233.siparisvar |
 | SKU | siparisvar-001 |
 | Tanıtım metni (en çok 170) | Hayvan müşteriler masada, siparişler havada! Aklında tut, doğru tabağı götür, Hızlı Servis'te rekorunu kır. |
-| Anahtar kelimeler (en çok 100) | garson,restoran,hafıza,çocuk,hayvan,yemek,pizza,servis,aile,eğitici,mutfak,dikkat |
+| Anahtar kelimeler (en çok 100) | garson,restoran,hafıza,hayvan,yemek,pizza,servis,aile,eğitici,mutfak,dikkat,aşçı,kafe |
 | Ekran görüntüleri (6.9 inç) | mobil/magaza/siparisvar-1 … 6 (1290×2796) |
 
 Açıklama:
@@ -68,14 +89,16 @@ Reklam yok. Hesap yok. İnternet gerekmez.
 | Bundle ID | io.github.alicantekin233.dashpaws |
 | SKU | dashpaws-001 |
 | Tanıtım metni (en çok 170) | Kocaman bir şehirde paket taşı, araçlarını büyüt, şubeler aç ve kendi kargo şirketini kur! |
-| Anahtar kelimeler (en çok 100) | kargo,kurye,araba,şehir,çocuk,teslimat,kamyon,oyun,aile,macera,trafik,sürüş |
-| Ekran görüntüleri (6.9 inç) | mobil/magaza/dashpaws-ip-1-sehir.png + TestFlight'tan 2–4 tane daha |
+| Anahtar kelimeler (en çok 100) | kargo,kurye,araba,şehir,teslimat,kamyon,tekne,balık,yarış,aile,macera,trafik,sürüş,jet ski |
+| Ekran görüntüleri (6.9 inç) | mobil/magaza/dashpaws-1 … 6 (1290×2796) |
 
 Açıklama:
 
 ```
 Dash & Paws'ta küçük bir kuryesin ve büyük bir hayalin var: kendi kargo şirketini kurmak! Kocaman bir şehirde yürüyerek, scooter'la, arabayla, kamyonla paket taşı. Kazandıkça yeni araçlar al, şubeler aç, eleman çalıştır.
 
+• 39 araç: scooter, spor araba, tır, jet ski, yat, helikopter, uçak. Hepsini boya, jantını seç
+• Canlı denizde balık tut, 30 çeşit balığı albümünde topla, tekne yarışlarında kupa kazan
 • Trafik kurallarına uy, tuzaklardan kaç
 • Bulmacaları çöz, haftalık turnuvada yarış
 • Kuryeni ve evcil dostunu seç
