@@ -321,7 +321,7 @@ body:not(.oyunda) #ui{visibility:hidden}body:not(.oyunda) #toasts{visibility:vis
     <button id="go" hidden>▶ OYNA</button>
     <div class="sttiles" id="stTiles" hidden><button id="stOda"><i>👥</i><b>Arkadaşınla</b><small>Oda kur ya da katıl</small></button><button id="stKayak"><i>🏂</i><b>Zirve Adası</b><small>Snowboardla in</small></button><button id="vitBtn"><i>🏆</i><b>Garajım</b><small>Araçların</small></button></div>
     <div id="stTease" class="tease" aria-live="polite"></div>
-    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><button class="ghost" id="gizBtn">🔒 Gizlilik</button><span id="surumTag">sürüm 5.7</span></div>
+    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><button class="ghost" id="gizBtn">🔒 Gizlilik</button><span id="surumTag">sürüm 5.8</span></div>
   </div>
   <div id="wiz" hidden></div>
   <div id="how" hidden><h2>Nasıl oynanır</h2>
@@ -6060,11 +6060,16 @@ $('vit').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(!
  window.addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(VT.on){if(e.code==='Escape')vitExit(false);else if(e.code==='ArrowRight'||e.code==='ArrowLeft'){const b=$('vit').querySelector('[data-vt="'+(e.code==='ArrowRight'?'next':'prev')+'"]');if(b)b.click();}return;}
    if(!started||modalOpen)return;if(e.code==='Equal'||e.code==='NumpadAdd')camZoom(1/1.15);else if(e.code==='Minus'||e.code==='NumpadSubtract')camZoom(1.15);});}
 /* 5.6: çift dokunma sayfayı büyütmez; yakınlaştırma yalnız iki parmakla ya da ＋ － ile */
-{let son=0,sx=0,sy=0,bx=0,by=0,cok=false,PD=0;const cv=renderer.domElement,yaz=t=>t&&t.closest&&t.closest('input,textarea,select');
+{let PD=0;const cv=renderer.domElement,BT=new Map(),yaz=t=>t&&t.closest&&t.closest('input,textarea,select,label'),HAM='#joyZone,#tU,#tD,#tL,#tR,#tB';
  for(const t of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
- document.addEventListener('touchstart',e=>{if(e.touches.length>1)cok=true;else{cok=false;bx=e.touches[0].clientX;by=e.touches[0].clientY;}},{passive:true,capture:true});
- document.addEventListener('touchend',e=>{const c=e.changedTouches[0],n=e.timeStamp;if(cok||!c||e.touches.length||Math.hypot(c.clientX-bx,c.clientY-by)>12){son=0;return;}const cift=n-son<400&&Math.hypot(c.clientX-sx,c.clientY-sy)<48;son=n;sx=c.clientX;sy=c.clientY;
-   if(!cift||!e.cancelable||e.defaultPrevented||yaz(e.target))return;e.preventDefault();const t=e.target.closest('button,a,label,[data-act],[role=button]')||e.target;if(!t.disabled)t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:c.clientX,clientY:c.clientY,view:window}));},{passive:false});
+ /* 5.8: dokunuşu tarayıcıya bırakmayız: her kısa dokunuşta tıklamayı kendimiz üretiriz, tarayıcı "çift dokunma" görmez. Bir parmak joystikteyken de geçerlidir */
+ document.addEventListener('touchstart',e=>{for(const t of e.changedTouches)BT.set(t.identifier,[t.clientX,t.clientY,0]);const h=e.target;if(e.cancelable&&(h===cv||h.closest&&h.closest(HAM)))e.preventDefault();},{passive:false,capture:true});
+ document.addEventListener('touchmove',e=>{for(const t of e.changedTouches){const b=BT.get(t.identifier);if(b&&Math.hypot(t.clientX-b[0],t.clientY-b[1])>12)b[2]=1;}if(e.touches.length>1&&e.cancelable&&!(e.target.closest&&e.target.closest('#bigmap')))e.preventDefault();},{passive:false,capture:true});
+ document.addEventListener('touchcancel',e=>{for(const t of e.changedTouches)BT.delete(t.identifier);},{passive:true,capture:true});
+ document.addEventListener('touchend',e=>{for(const c of e.changedTouches){const b=BT.get(c.identifier);BT.delete(c.identifier);if(!b||b[2])continue;const h=c.target;if(!e.cancelable||yaz(h))continue;const on=e.defaultPrevented;e.preventDefault();if(on||h===cv||!h.closest||h.closest(HAM))continue;
+   const a=document.activeElement;if(a&&a!==h&&/^(INPUT|TEXTAREA)$/.test(a.tagName))a.blur();const t=h.closest('button,a,[role=button]')||h;if(!t.disabled&&t.isConnected)t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:c.clientX,clientY:c.clientY,view:window}));}},{passive:false});
+ /* yine de büyürse hemen eski hâline döner */
+ if(window.visualViewport){const M=document.querySelector('meta[name=viewport]'),M0=M.content;let bek=0;visualViewport.addEventListener('resize',()=>{if(visualViewport.scale>1.01&&!bek){bek=1;M.content='width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1.0001,user-scalable=no,viewport-fit=cover';setTimeout(()=>{M.content=M0;bek=0;window.scrollTo(0,0);},120);}});}
  const iki=e=>{const a=[...e.touches].filter(t=>t.target===cv);return a.length===2?Math.hypot(a[0].clientX-a[1].clientX,a[0].clientY-a[1].clientY):0;};
  cv.addEventListener('touchstart',e=>{PD=iki(e);},{passive:true});cv.addEventListener('touchend',()=>{PD=0;},{passive:true});cv.addEventListener('touchcancel',()=>{PD=0;},{passive:true});
  cv.addEventListener('touchmove',e=>{const d=iki(e);if(!d||!PD||!started||modalOpen||VT.on||HM.on||BM.on)return;if(e.cancelable)e.preventDefault();const k=clamp(PD/Math.max(d,1),0.8,1.25);PD=d;if(PHOTO.on){PHOTO.drag=null;PHOTO.dist=clamp(PHOTO.dist*k,2.5,30);}else camZoom(k);},{passive:false});}
@@ -6538,7 +6543,7 @@ loadGLB();loadEnv();loadCity();loadHouses();
 let YUKK=0;function kalanYukle(){if(YUKK)return;YUKK=1;loadTripoTraffic();setTimeout(loadTripoCars,700);setTimeout(loadAnimals,1800);setTimeout(loadTripoSeaAir,3000);setTimeout(dtYukle,4500);}
 setTimeout(kalanYukle,9000);
 
-if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='5.7';
+if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='5.8';
 paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 if(DAVET&&PROF.cur)setTimeout(davetGit,1500);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
