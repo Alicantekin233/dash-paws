@@ -258,6 +258,13 @@ Hedef süreler (aktif oyun): ilk scooter 2 dk, motor ~1 saat, ilk şube ~1,5 saa
 - **Telafi:** Kargo yolda hasar gördüyse ama sürenin %70'inden önce teslim edildiyse müşteri hasar kesintisinin yarısını affeder.
 - **İleride ücretli hızlanma kuralı:** Gerçek parayla yalnızca jeton satılır. Jeton doğrudan coine çevrilmez; şube, terminal ve araçlar coinle alınır. Jeton yalnızca hızlandırır (2× coin, 2× XP, erken seviye/araç açma). Böylece parayla terminal tek seferde alınamaz, yine çalışmak gerekir.
 
+### 15.1 Hızlı başlangıç (6.2)
+- Sanal oyuncu ölçümü (hiç durmadan en iyi işi seçer; gerçek oyuncu daha yavaştır): ilk motor 49 → 18 dk, ilk şube 72 → 30 dk, Batı Yakası 2,1 sa → 51 dk, Şehir Merkezi 3,9 → 1,7 sa, tır ve hiper araba ~13 → ~12 sa.
+- Ucuz ve orta araçlar, ilk üç bölgenin şubeleri ucuzladı; tır, helikopter, uçaklar, jet ve ada şubeleri aynı.
+- Seviye eğrisi 15. seviyeye kadar kısaldı (`lvNeed`); eski kayıtların seviyesi düşmez. `caylak`: 6. seviyeye kadar +%40 kazanç, 12'de biter.
+- Sandık: ilk 30 teslimatta 3'te bir, sonra 5'te bir.
+- Bedava tur (`TDM`): 2. teslimattan sonra ve ardından 5-8 dakikada bir, sahip olunmayan pahalı bir araç 2 dakika denenir. Tur sırasında kargo alınmaz; oyun kapanırsa eski araca dönülür.
+
 ## 16. Şehir hayatı (2.3)
 
 - **Sokak adları:** Kuzey-güney yolları çiçek (Lale Sokak, Papatya Caddesi…), doğu-batı yolları ağaç adı taşır (Çınar Sokak, Kavak Caddesi…); ortada Atatürk Bulvarı ve Cumhuriyet Caddesi, kıyıda Sahil Yolları. Her 4. yol caddedir. Kavşaklarda mavi sokak tabelaları var.

@@ -334,7 +334,7 @@ body:not(.oyunda) #ui{visibility:hidden}body:not(.oyunda) #toasts{visibility:vis
     <button id="go" hidden>▶ OYNA</button>
     <div class="sttiles" id="stTiles" hidden><button id="stOda"><i>👥</i><b>Arkadaşınla</b><small>Oda kur ya da katıl</small></button><button id="stKayak"><i>🏂</i><b>Zirve Adası</b><small>Snowboardla in</small></button><button id="vitBtn"><i>🏆</i><b>Garajım</b><small>Araçların</small></button></div>
     <div id="stTease" class="tease" aria-live="polite"></div>
-    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><button class="ghost" id="gizBtn">🔒 Gizlilik</button><span id="surumTag">sürüm 6.1</span></div>
+    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><button class="ghost" id="gizBtn">🔒 Gizlilik</button><span id="surumTag">sürüm 6.2</span></div>
   </div>
   <div id="wiz" hidden></div>
   <div id="how" hidden><h2>Nasıl oynanır</h2>
@@ -397,40 +397,40 @@ const save=()=>{if(NOSAVE)return;try{S.lastSeen=Date.now();localStorage.setItem(
 /* ───────── veri ───────── */
 const VEH=[
  {id:'yaya',cls:'yaya',n:'Yaya',e:'👟',price:0,lvl:1,max:4.4,acc:22,turn:3.2,cap:1,r:.4,cam:[5.6,2.7],reach:420,stab:1},
- {id:'scooter_eko',cls:'scooter',n:'Eko scooter',e:'🛴',price:120,lvl:1,max:8.4,acc:9,turn:2.6,cap:2,r:.5,cam:[6.2,2.9],reach:650,stab:.55,col:0x8d949e,d:'Ucuz, yavaş; sarsıntıda kolay devrilir'},
- {id:'scooter',cls:'scooter',n:'Elektrikli scooter',e:'🛴',price:350,lvl:1,max:10.5,acc:14,turn:2.7,cap:2,r:.5,cam:[6.2,2.9],reach:800,stab:.7,col:0x19a89a,d:'Dengeli şehir scooterı'},
- {id:'scooter_pro',cls:'scooter',n:'Pro scooter X',e:'🛴',price:900,lvl:2,max:12.2,acc:16,turn:2.8,cap:2,r:.5,cam:[6.2,2.9],reach:900,stab:.8,col:0x1d6fd6,d:'Geniş teker, iyi amortisör'},
- {id:'scooter_turbo',cls:'scooter',n:'Turbo scooter (çift motor)',e:'🛴',price:2200,lvl:3,max:14,acc:20,turn:2.8,cap:2,r:.5,cam:[6.2,2.9],reach:1000,stab:.86,col:0xd7263d,slot:1,d:'Bir kargo fazla taşır'},
- {id:'bisiklet_sehir',cls:'bisiklet',n:'Şehir bisikleti',e:'🚲',price:700,lvl:2,max:11.5,acc:10,turn:2.5,cap:3,r:.6,cam:[6.8,3.1],reach:950,stab:.72,col:0x6b8f3a,d:'Rahat ama ağır'},
- {id:'bisiklet',cls:'bisiklet',n:'Kurye bisikleti',e:'🚲',price:1500,lvl:3,max:14,acc:12,turn:2.5,cap:3,r:.6,cam:[6.8,3.1],reach:1150,stab:.78,col:0x1f5fbf,d:'Arkasında kargo sepeti'},
- {id:'bisiklet_dag',cls:'bisiklet',n:'Dağ bisikleti',e:'🚲',price:3200,lvl:4,max:15,acc:14,turn:2.6,cap:3,r:.6,cam:[6.8,3.1],reach:1250,stab:.88,col:0xe0701c,d:'Kasis ve çukurda zor devrilir'},
- {id:'bisiklet_karbon',cls:'bisiklet',n:'Karbon yol bisikleti',e:'🚲',price:6500,lvl:5,max:17.5,acc:16,turn:2.4,cap:3,r:.6,cam:[6.8,3.1],reach:1400,stab:.74,col:0x1c1c22,slot:1,d:'Çok hızlı, ince teker'},
- {id:'motor_moped',cls:'motor',n:'50cc moped',e:'🛵',price:3800,lvl:4,max:19,acc:12,turn:2.3,cap:4,r:.7,cam:[7.6,3.3],reach:1700,tank:4200,stab:.62,col:0x8bbf3f,d:'Ekonomik, az yakar'},
- {id:'motor',cls:'motor',n:'Kurye motoru 125',e:'🛵',price:6000,lvl:5,max:25,acc:17,turn:2.2,cap:4,r:.7,cam:[7.6,3.3],reach:2100,tank:5200,stab:.72,col:0xc1272d,d:'Kuryelerin klasiği'},
- {id:'motor_150',cls:'motor',n:'150cc kurye pro',e:'🛵',price:11000,lvl:6,max:28,acc:19,turn:2.2,cap:4,r:.7,cam:[7.6,3.3],reach:2300,tank:5600,stab:.8,col:0x1d6fd6,slot:1,d:'Büyük çanta, bir kargo fazla'},
- {id:'motor_maxi',cls:'motor',n:'Maxi scooter 400',e:'🛵',price:22000,lvl:8,max:31,acc:20,turn:2.1,cap:4,r:.75,cam:[7.8,3.4],reach:2600,tank:6400,stab:.9,col:0x2f3238,slot:1,d:'Çok dengeli, konforlu'},
- {id:'motor_sport',cls:'motor',n:'Sport 600',e:'🏍️',price:38000,lvl:9,max:38,acc:26,turn:2.2,cap:4,r:.75,cam:[7.8,3.4],reach:3000,tank:5000,stab:.68,col:0xf2b01e,d:'Çok hızlı ama hata affetmez'},
- {id:'araba_hb',cls:'araba',kind:'hatch',n:'Hatchback',e:'🚗',price:16000,lvl:8,max:29,acc:13,turn:1.95,cap:8,r:1.25,cam:[9,3.9],reach:1e9,tank:6000,stab:1,col:0xd9d9d6,d:'Şehir için pratik'},
- {id:'araba',cls:'araba',kind:'sedan',n:'Sedan',e:'🚗',price:25000,lvl:9,max:33,acc:16,turn:1.9,cap:8,r:1.3,cam:[9.5,4],reach:1e9,tank:5600,stab:1,col:0xf2b01e,d:'Hızlı ve konforlu'},
- {id:'araba_suv',cls:'araba',kind:'suv',n:'SUV',e:'🚙',price:42000,lvl:10,max:34,acc:17,turn:1.8,cap:8,r:1.4,cam:[10,4.3],reach:1e9,tank:5200,stab:1,col:0x256e5b,slot:1,d:'Arazi lastikli, bir kargo fazla'},
- {id:'araba_ev',cls:'araba',kind:'ev',n:'Elektrikli fastback',e:'🔋',price:60000,lvl:11,max:39,acc:24,turn:1.95,cap:8,r:1.3,cam:[9.5,4],reach:1e9,tank:8000,eco:1,stab:1,col:0xe9e9e6,d:'Çok hızlı, şarjı ucuz'},
- {id:'araba_spor',cls:'araba',kind:'spor',n:'Spor kupe',e:'🏎️',price:95000,lvl:12,max:43,acc:27,turn:2.05,cap:4,r:1.25,cam:[8.8,3.5],reach:1e9,tank:4600,stab:1,col:0xd7263d,d:'Alçak, hızlı ve çevik'},
- {id:'araba_gt',cls:'araba',kind:'gt',n:'GT Turbo',e:'🏎️',price:180000,lvl:15,max:49,acc:31,turn:2.05,cap:4,r:1.25,cam:[9,3.5],reach:1e9,tank:4400,stab:1,col:0x1d6fd6,d:'Arka kanatlı pist arabası'},
+ {id:'scooter_eko',cls:'scooter',n:'Eko scooter',e:'🛴',price:90,lvl:1,max:8.4,acc:9,turn:2.6,cap:2,r:.5,cam:[6.2,2.9],reach:650,stab:.55,col:0x8d949e,d:'Ucuz, yavaş; sarsıntıda kolay devrilir'},
+ {id:'scooter',cls:'scooter',n:'Elektrikli scooter',e:'🛴',price:190,lvl:1,max:10.5,acc:14,turn:2.7,cap:2,r:.5,cam:[6.2,2.9],reach:800,stab:.7,col:0x19a89a,d:'Dengeli şehir scooterı'},
+ {id:'scooter_pro',cls:'scooter',n:'Pro scooter X',e:'🛴',price:480,lvl:2,max:12.2,acc:16,turn:2.8,cap:2,r:.5,cam:[6.2,2.9],reach:900,stab:.8,col:0x1d6fd6,d:'Geniş teker, iyi amortisör'},
+ {id:'scooter_turbo',cls:'scooter',n:'Turbo scooter (çift motor)',e:'🛴',price:1000,lvl:2,max:14,acc:20,turn:2.8,cap:2,r:.5,cam:[6.2,2.9],reach:1000,stab:.86,col:0xd7263d,slot:1,d:'Bir kargo fazla taşır'},
+ {id:'bisiklet_sehir',cls:'bisiklet',n:'Şehir bisikleti',e:'🚲',price:350,lvl:2,max:11.5,acc:10,turn:2.5,cap:3,r:.6,cam:[6.8,3.1],reach:950,stab:.72,col:0x6b8f3a,d:'Rahat ama ağır'},
+ {id:'bisiklet',cls:'bisiklet',n:'Kurye bisikleti',e:'🚲',price:700,lvl:2,max:14,acc:12,turn:2.5,cap:3,r:.6,cam:[6.8,3.1],reach:1150,stab:.78,col:0x1f5fbf,d:'Arkasında kargo sepeti'},
+ {id:'bisiklet_dag',cls:'bisiklet',n:'Dağ bisikleti',e:'🚲',price:1300,lvl:3,max:15,acc:14,turn:2.6,cap:3,r:.6,cam:[6.8,3.1],reach:1250,stab:.88,col:0xe0701c,d:'Kasis ve çukurda zor devrilir'},
+ {id:'bisiklet_karbon',cls:'bisiklet',n:'Karbon yol bisikleti',e:'🚲',price:2600,lvl:4,max:17.5,acc:16,turn:2.4,cap:3,r:.6,cam:[6.8,3.1],reach:1400,stab:.74,col:0x1c1c22,slot:1,d:'Çok hızlı, ince teker'},
+ {id:'motor_moped',cls:'motor',n:'50cc moped',e:'🛵',price:1400,lvl:3,max:19,acc:12,turn:2.3,cap:4,r:.7,cam:[7.6,3.3],reach:1700,tank:4200,stab:.62,col:0x8bbf3f,d:'Ekonomik, az yakar'},
+ {id:'motor',cls:'motor',n:'Kurye motoru 125',e:'🛵',price:2200,lvl:4,max:25,acc:17,turn:2.2,cap:4,r:.7,cam:[7.6,3.3],reach:2100,tank:5200,stab:.72,col:0xc1272d,d:'Kuryelerin klasiği'},
+ {id:'motor_150',cls:'motor',n:'150cc kurye pro',e:'🛵',price:4200,lvl:5,max:28,acc:19,turn:2.2,cap:4,r:.7,cam:[7.6,3.3],reach:2300,tank:5600,stab:.8,col:0x1d6fd6,slot:1,d:'Büyük çanta, bir kargo fazla'},
+ {id:'motor_maxi',cls:'motor',n:'Maxi scooter 400',e:'🛵',price:11000,lvl:7,max:31,acc:20,turn:2.1,cap:4,r:.75,cam:[7.8,3.4],reach:2600,tank:6400,stab:.9,col:0x2f3238,slot:1,d:'Çok dengeli, konforlu'},
+ {id:'motor_sport',cls:'motor',n:'Sport 600',e:'🏍️',price:20000,lvl:8,max:38,acc:26,turn:2.2,cap:4,r:.75,cam:[7.8,3.4],reach:3000,tank:5000,stab:.68,col:0xf2b01e,d:'Çok hızlı ama hata affetmez'},
+ {id:'araba_hb',cls:'araba',kind:'hatch',n:'Hatchback',e:'🚗',price:6500,lvl:6,max:29,acc:13,turn:1.95,cap:8,r:1.25,cam:[9,3.9],reach:1e9,tank:6000,stab:1,col:0xd9d9d6,d:'Şehir için pratik'},
+ {id:'araba',cls:'araba',kind:'sedan',n:'Sedan',e:'🚗',price:14000,lvl:7,max:33,acc:16,turn:1.9,cap:8,r:1.3,cam:[9.5,4],reach:1e9,tank:5600,stab:1,col:0xf2b01e,d:'Hızlı ve konforlu'},
+ {id:'araba_suv',cls:'araba',kind:'suv',n:'SUV',e:'🚙',price:25000,lvl:9,max:34,acc:17,turn:1.8,cap:8,r:1.4,cam:[10,4.3],reach:1e9,tank:5200,stab:1,col:0x256e5b,slot:1,d:'Arazi lastikli, bir kargo fazla'},
+ {id:'araba_ev',cls:'araba',kind:'ev',n:'Elektrikli fastback',e:'🔋',price:38000,lvl:10,max:39,acc:24,turn:1.95,cap:8,r:1.3,cam:[9.5,4],reach:1e9,tank:8000,eco:1,stab:1,col:0xe9e9e6,d:'Çok hızlı, şarjı ucuz'},
+ {id:'araba_spor',cls:'araba',kind:'spor',n:'Spor kupe',e:'🏎️',price:68000,lvl:11,max:43,acc:27,turn:2.05,cap:4,r:1.25,cam:[8.8,3.5],reach:1e9,tank:4600,stab:1,col:0xd7263d,d:'Alçak, hızlı ve çevik'},
+ {id:'araba_gt',cls:'araba',kind:'gt',n:'GT Turbo',e:'🏎️',price:160000,lvl:14,max:49,acc:31,turn:2.05,cap:4,r:1.25,cam:[9,3.5],reach:1e9,tank:4400,stab:1,col:0x1d6fd6,d:'Arka kanatlı pist arabası'},
  {id:'araba_hiper',cls:'araba',kind:'hiper',n:'Hiper Volt',e:'⚡',price:340000,lvl:18,max:56,acc:38,turn:2.1,cap:4,r:1.3,cam:[9.2,3.4],reach:1e9,tank:7200,eco:1,stab:1,col:0x1c1c22,d:'Elektrikli hiper araba: sessiz ama roket gibi'},
- {id:'minivan_panel',cls:'minivan',n:'Panelvan',e:'🚐',price:55000,lvl:12,max:28,acc:11,turn:1.75,cap:20,r:1.45,cam:[11,4.8],reach:1e9,tank:5200,stab:1,col:0xd7263d,d:'Ekonomik ticari'},
- {id:'minivan',cls:'minivan',n:'Minivan',e:'🚐',price:80000,lvl:13,max:29,acc:12,turn:1.7,cap:20,r:1.5,cam:[11.5,5],reach:1e9,tank:5000,stab:1,col:0xf1efe9,d:'Kurye firmalarının gözdesi'},
- {id:'minivan_kamyonet',cls:'minivan',n:'Kamyonet',e:'🚚',price:120000,lvl:14,max:27,acc:11,turn:1.6,cap:20,r:1.7,cam:[12.5,5.4],reach:1e9,tank:5600,stab:1,col:0x1d4f9c,slot:2,d:'İki kargo fazla taşır'},
- {id:'kamyon',cls:'tir',kind:'kamyon',n:'Kamyon (7,5 ton)',e:'🚚',price:170000,lvl:16,max:25,acc:9,turn:1.4,cap:60,r:1.8,cam:[15,6.8],reach:1e9,tank:4800,stab:1,col:0xb5261e,d:'Konteyner taşıyabilen ilk araç'},
+ {id:'minivan_panel',cls:'minivan',n:'Panelvan',e:'🚐',price:35000,lvl:10,max:28,acc:11,turn:1.75,cap:20,r:1.45,cam:[11,4.8],reach:1e9,tank:5200,stab:1,col:0xd7263d,d:'Ekonomik ticari'},
+ {id:'minivan',cls:'minivan',n:'Minivan',e:'🚐',price:55000,lvl:12,max:29,acc:12,turn:1.7,cap:20,r:1.5,cam:[11.5,5],reach:1e9,tank:5000,stab:1,col:0xf1efe9,d:'Kurye firmalarının gözdesi'},
+ {id:'minivan_kamyonet',cls:'minivan',n:'Kamyonet',e:'🚚',price:92000,lvl:13,max:27,acc:11,turn:1.6,cap:20,r:1.7,cam:[12.5,5.4],reach:1e9,tank:5600,stab:1,col:0x1d4f9c,slot:2,d:'İki kargo fazla taşır'},
+ {id:'kamyon',cls:'tir',kind:'kamyon',n:'Kamyon (7,5 ton)',e:'🚚',price:145000,lvl:15,max:25,acc:9,turn:1.4,cap:60,r:1.8,cam:[15,6.8],reach:1e9,tank:4800,stab:1,col:0xb5261e,d:'Konteyner taşıyabilen ilk araç'},
  {id:'tir',cls:'tir',n:'Tır',e:'🚛',price:250000,lvl:18,max:24,acc:8,turn:1.2,cap:60,r:1.8,cam:[19,8.5],reach:1e9,tank:4400,stab:1,col:0x1d4f9c,slot:1,d:'Uzun yolun kralı'},
  {id:'tir_pro',cls:'tir',kind:'pro',n:'Tır Pro (uzun dorse)',e:'🚛',price:420000,lvl:20,max:26,acc:9,turn:1.15,cap:60,r:1.9,cam:[21,9],reach:1e9,tank:5200,stab:1,col:0x2f3238,slot:3,d:'En büyük filo aracı, üç kargo fazla'},
- {id:'kayik',cls:'tekne',kind:'kayik',n:'Balıkçı teknesi',e:'🛶',price:4500,lvl:5,max:12,acc:5,turn:1.3,cap:4,r:1.2,cam:[10,4],reach:1e9,stab:1,col:0x1f6fb5,d:'Balıkçı teknesi: iskeleden denize açıl, balık tut, kargo götür'},
- {id:'tekne',cls:'tekne',kind:'surat',n:'Sürat teknesi',e:'🚤',price:32000,lvl:9,max:40,acc:12,turn:1.25,cap:8,r:1.6,cam:[13,4.8],reach:1e9,stab:1,col:0x1d4f9c,slot:1,d:'Dalgaları yararak gider'},
- {id:'jetski',cls:'tekne',kind:'jetski',n:'Jet ski',e:'🌊',price:16000,lvl:7,max:34,acc:16,turn:1.75,cap:2,r:1,cam:[7.6,3.1],reach:1e9,stab:1,col:0xd7263d,d:'Zıplar, döner, su sıçratır: denizin motoru'},
- {id:'yelkenli',cls:'tekne',kind:'yelkenli',n:'Yelkenli',e:'⛵',price:58000,lvl:11,max:21,acc:5,turn:1,cap:8,r:2,cam:[19,8],reach:1e9,stab:1,col:0xd7263d,slot:2,d:'Rüzgârla sessizce süzülür, iki kargo fazla taşır'},
- {id:'gemi',cls:'tekne',kind:'kargo',n:'Kargo teknesi',e:'🛳️',price:95000,lvl:13,max:25,acc:5,turn:0.75,cap:20,r:2.6,cam:[20,8],reach:1e9,stab:1,col:0xb5261e,slot:3,d:'Palet taşır, yavaş ama dev'},
+ {id:'kayik',cls:'tekne',kind:'kayik',n:'Balıkçı teknesi',e:'🛶',price:2400,lvl:4,max:12,acc:5,turn:1.3,cap:4,r:1.2,cam:[10,4],reach:1e9,stab:1,col:0x1f6fb5,d:'Balıkçı teknesi: iskeleden denize açıl, balık tut, kargo götür'},
+ {id:'tekne',cls:'tekne',kind:'surat',n:'Sürat teknesi',e:'🚤',price:18000,lvl:8,max:40,acc:12,turn:1.25,cap:8,r:1.6,cam:[13,4.8],reach:1e9,stab:1,col:0x1d4f9c,slot:1,d:'Dalgaları yararak gider'},
+ {id:'jetski',cls:'tekne',kind:'jetski',n:'Jet ski',e:'🌊',price:8500,lvl:6,max:34,acc:16,turn:1.75,cap:2,r:1,cam:[7.6,3.1],reach:1e9,stab:1,col:0xd7263d,d:'Zıplar, döner, su sıçratır: denizin motoru'},
+ {id:'yelkenli',cls:'tekne',kind:'yelkenli',n:'Yelkenli',e:'⛵',price:38000,lvl:10,max:21,acc:5,turn:1,cap:8,r:2,cam:[19,8],reach:1e9,stab:1,col:0xd7263d,slot:2,d:'Rüzgârla sessizce süzülür, iki kargo fazla taşır'},
+ {id:'gemi',cls:'tekne',kind:'kargo',n:'Kargo teknesi',e:'🛳️',price:76000,lvl:12,max:25,acc:5,turn:0.75,cap:20,r:2.6,cam:[20,8],reach:1e9,stab:1,col:0xb5261e,slot:3,d:'Palet taşır, yavaş ama dev'},
  {id:'yat',cls:'tekne',kind:'yat',n:'Lüks yat',e:'🛥️',price:260000,lvl:16,max:36,acc:7,turn:0.85,cap:20,r:2.9,cam:[25,10.5],reach:1e9,stab:1,col:0x1d4f9c,slot:3,d:'Üst güverteden kullanılır: denizin kralı'},
- {id:'drone',cls:'drone',n:'Kurye dronu',e:'🛸',price:9000,lvl:6,max:14,acc:10,turn:2.4,cap:1,r:.6,cam:[6,2.6],reach:1500,stab:1,col:0x2f3238,alt:60,climb:6,d:'Zarf taşır, trafiğe takılmaz · Boşluk yüksel, Q alçal'},
- {id:'drone_xl',cls:'drone',n:'Kargo dronu XL',e:'🛸',price:24000,lvl:10,max:19,acc:12,turn:2.2,cap:2,r:.8,cam:[7,3],reach:2200,stab:1,col:0xf2b01e,slot:1,alt:90,climb:7,d:'Küçük paket taşır, daha yükseğe çıkar'},
+ {id:'drone',cls:'drone',n:'Kurye dronu',e:'🛸',price:5000,lvl:5,max:14,acc:10,turn:2.4,cap:1,r:.6,cam:[6,2.6],reach:1500,stab:1,col:0x2f3238,alt:60,climb:6,d:'Zarf taşır, trafiğe takılmaz · Boşluk yüksel, Q alçal'},
+ {id:'drone_xl',cls:'drone',n:'Kargo dronu XL',e:'🛸',price:14000,lvl:9,max:19,acc:12,turn:2.2,cap:2,r:.8,cam:[7,3],reach:2200,stab:1,col:0xf2b01e,slot:1,alt:90,climb:7,d:'Küçük paket taşır, daha yükseğe çıkar'},
  {id:'heli',cls:'heli',n:'Kargo helikopteri',e:'🚁',price:320000,lvl:15,max:45,acc:10,turn:1.4,cap:8,r:2.4,cam:[17,6],reach:1e9,stab:1,col:0xd7263d,alt:260,climb:9,d:'Her yere iner ve kalkar'},
  {id:'ucak_kucuk',cls:'ucak',kind:'kucuk',n:'Küçük kargo uçağı',e:'🛩️',price:190000,lvl:14,max:55,acc:9,turn:0.9,cap:8,r:3.5,cam:[22,7],reach:1e9,stab:1,col:0xf4f4f4,alt:420,climb:10,stall:24,d:'Havaalanından kalkar, kargoyu paraşütle bırakır'},
  {id:'ucak',cls:'ucak',kind:'kargo',n:'Kargo uçağı',e:'✈️',price:650000,lvl:18,max:75,acc:8,turn:0.65,cap:20,r:5,cam:[30,9],reach:1e9,stab:1,col:0x1d4f9c,slot:2,alt:520,climb:11,stall:32,d:'Dev uçak: palet taşır, pistte uzun koşar'},
@@ -452,8 +452,8 @@ const TYPES=[
  {id:'bomba',n:'Süreli paket',e:'💣',m:2.2,lvl:8,tl:1.05,d:'Süre biterse BUM! Havaya uçarsın.'},
 ];
 const PETS=[
- {id:'kedi',n:'Mini Kedi',e:'🐱',price:900,coin:1.1,spd:1,col:0xff9f43,d:'Coin kazancı +%10'},
- {id:'kopek',n:'Çevik Köpek',e:'🐶',price:3500,coin:1,spd:1.1,col:0xb07a4a,d:'Hız +%10'},
+ {id:'kedi',n:'Mini Kedi',e:'🐱',price:500,coin:1.1,spd:1,col:0xff9f43,d:'Coin kazancı +%10'},
+ {id:'kopek',n:'Çevik Köpek',e:'🐶',price:2000,coin:1,spd:1.1,col:0xb07a4a,d:'Hız +%10'},
  {id:'ejder',n:'Ejderha',e:'🐉',gem:25,coin:1.5,spd:1.05,col:0x3ddc84,d:'Coin +%50, hız +%5 · yalnızca jetonla'},
  {id:'robot',n:'Robot Dostu',e:'🤖',story:7,coin:1.25,spd:1.05,col:0xb0bec5,d:'Coin +%25 · Hikâye 7. bölümün ödülü'},
  {id:'uzayli',n:'Uzaylı Dostu',e:'👽',ufo:3,coin:1.2,spd:1.08,col:0x8ef9c3,d:'Coin +%20, hız +%8 · gece UFO’nun 3 kargosunu teslim edince açılır'},
@@ -461,7 +461,9 @@ const PETS=[
 const RANKS=[[1,'Stajyer Kurye',0xf28c28],[3,'Saha Kurye',0xd7263d],[6,'Kıdemli Kurye',0x1d6fd6],[10,'Şube Sahibi',0x1f7a4d],[15,'Bölge Sahibi',0x6a3fb5],[22,'Kargo Kralı',0x1c1c22]];
 let LOBYA=true;const curVeh=()=>LOBYA?VEH[0]:VEH.find(v=>v.id===S.veh)||VEH[0];
 const curPet=()=>PETS.find(p=>p.id===S.pet)||null;
-function levelInfo(xp){let l=1,need=120;while(xp>=need){xp-=need;l++;need=Math.round(120*Math.pow(1.3,l-1));}return{l,cur:xp,need};}
+/* 6.2: ilk seviyeler hızlı geçilir, 15. seviyeden sonra eski tempo. Eski kayıtların seviyesi hiçbir zaman düşmez */
+function lvNeed(l){return Math.round(120*Math.pow(1.3,l-1)*Math.min(1,0.38+0.62*Math.pow((l-1)/14,1.15)));}
+function levelInfo(xp){let l=1,need=lvNeed(1);while(xp>=need){xp-=need;l++;need=lvNeed(l);}return{l,cur:xp,need};}
 if(DEMO){let xp=0;for(let l=1;l<25;l++)xp+=Math.round(120*Math.pow(1.3,l-1));if(S.xp<xp)S.xp=xp;if(S.coins<1e6)S.coins=1e7;if(S.jeton<100)S.jeton=500;
   for(const v of VEH)if(!S.owned.includes(v.id))S.owned.push(v.id);if(!S.mode)S.mode='kurye';if(!S.nick)S.nick='Tanıtım Kuryesi';if(!S.ekipSeen){S.ekipSeen=1;S.look.body=3;}
   /* deneme bağlantısında gerçekten her şey açık: dostlar, ev, dükkân (kıyafetler ve şubeler aşağıda) */
@@ -3143,7 +3145,7 @@ function coNewDay(){const co=S.co;if(!co)return;let tot=0;for(const e of co.emps
   if(dayIdx-(co.candDay||0)>=1)refreshCands();save();refreshStats();}
 function refuseRaise(e,silent){e.mor-=20;if(e.mor<20&&Math.random()<0.5){S.co.emps=S.co.emps.filter(x=>x!==e);toast('🚪 '+e.name+' zam alamayınca istifa etti','bad');}else if(e.mor<35){e.strike=1;toast('✊ '+e.name+' bugün grevde','bad');}else if(!silent)toast(e.name+' bozuldu ama çalışmaya devam ediyor');}
 function coTab(){const co=S.co,lv=levelInfo(S.xp).l;let h='';
-  if(!co){h+='<div class="row"><div class="em">🏢</div><div class="tx"><b>Önce bir şube al</b><span>İlk şubeni aldığında şirketin kurulur ve eleman çalıştırabilirsin. Şubeler seviye 5\'te açılır: Garaj › Şubeler.</span></div><button data-tab="imp">Şubeler</button></div>';return h;}
+  if(!co){h+='<div class="row"><div class="em">🏢</div><div class="tx"><b>Önce bir şube al</b><span>İlk şubeni aldığında şirketin kurulur ve eleman çalıştırabilirsin. Şubeler seviye 4\'te açılır: Garaj › Şubeler.</span></div><button data-tab="imp">Şubeler</button></div>';return h;}
   const tot=co.emps.reduce((a,e)=>a+e.sal,0);
   h+='<div class="stat"><b>🏢 '+esc(co.name)+'</b><b>🏬 '+co.br+' şube</b><b>👥 '+co.emps.length+'/'+empMax()+' eleman</b><b>💼 Günlük maaş 🪙 '+fmt(tot)+'</b>'+(co.unpaid?'<b style="color:var(--stop)">💸 '+co.unpaid+' gün maaş borcu</b>':'')+'</div>';
   h+='<div class="row"><div class="em">🏬</div><div class="tx"><b>Şubeler</b><span>Her şube 3 eleman yeri ekler. Yeni şube almak ve kasaları toplamak için Garaj › Şubeler.</span></div><button data-tab="imp">Şubeler</button></div>';
@@ -3326,7 +3328,7 @@ function refreshStats(){const li=levelInfo(S.xp),rk=rankOf(li.l);$('coin').textC
 let modalOpen=null,offers=[],offerBranch=null;
 function closeModal(){$('modal').hidden=true;$('modal').classList.remove('side');modalOpen=null;}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function openOffers(b,keep){
+function openOffers(b,keep){if(TDM.on){toast('Bedava turda kargo alınmaz. Süre bitince ya da “Bitir” deyince alabilirsin');return;}
   offerBranch=b;if(!keep)offers=makeOffers(b);modalOpen='offers';$('modal').classList.remove('side');const lv=levelInfo(S.xp).l,cp=cap();
   let h='<h2>📦 '+esc(b.name)+'</h2><p>Aracın aynı anda <b>'+cp+' kargo</b> taşır (şu an '+Ms.length+'/'+cp+'). Her kargonun süresi aldığın an başlar ve dardır: <b>geç kalan teslimat para kazandırmaz</b>. Çok alırsan çok kazanırsın, ama hepsini yetiştiremeyebilirsin.</p><div class="rowlist">';
   offers.forEach((o,i)=>{if(o.lost){h+='<div class="row'+(o.taken?' locked':'')+'"><div class="em">🔎</div><div class="tx"><b>KAYIP: '+esc(o.lname)+' '+PETK[o.lkind][2]+' · sahibi '+esc(resById(o.res).n)+'</b><span>Süre yok · '+esc(S.pawsName)+' koklayarak bulur · +'+o.xp+' XP</span></div>'+(o.taken?'<button disabled>Alındı</button>':'<button data-offer="'+i+'">🪙 '+fmt(o.base)+'</button>')+'</div>';return;}const need=VEH.find(v=>v.cap>=o.size.c);
@@ -3361,7 +3363,7 @@ function openGarage(){
       (act?'<button data-unpet="1" class="ghost">Dinlendir</button>':own?'<button data-pet="'+p.id+'">Yanına al</button>':p.ufo?'<button disabled>👽 '+(S.ufoN||0)+'/3</button>':p.story?'<button disabled>📖 Bölüm '+p.story+'</button>':p.gem?'<button class="gem" data-buypet="'+p.id+'"'+(S.jeton<p.gem?' disabled':'')+'>💎 '+p.gem+'</button>':'<button data-buypet="'+p.id+'"'+(S.coins<p.price?' disabled':'')+'>🪙 '+fmt(p.price)+'</button>')+'</div>';});
   else if(gtab==='odul'){ensureQuests();
     h+='<div class="row"><div class="em">🎡</div><div class="tx"><b>Şans çarkı</b><span>'+(S.wheelDay===dayStr()?'Bugün çevirdin. Yarın yine ücretsiz.':'Bugünkü ücretsiz çevirmen hazır!')+'</span></div><button data-wheel="1">'+(S.wheelDay===dayStr()?'Bak':'Çevir')+'</button></div>';
-    h+='<div class="row"><div class="em">🎁</div><div class="tx"><b>Sandık × '+S.chest+'</b><span>Her 5 teslimatta bir sandık ('+S.chestProg+'/5). İçinden coin, jeton, kıyafet, 2× kazanç ya da pet çıkabilir.</span></div><button data-chest="1"'+(S.chest?'':' disabled')+'>Aç</button></div>';
+    h+='<div class="row"><div class="em">🎁</div><div class="tx"><b>Sandık × '+S.chest+'</b><span>Her '+sandikN()+' teslimatta bir sandık ('+S.chestProg+'/'+sandikN()+'). İçinden coin, jeton, kıyafet, 2× kazanç ya da pet çıkabilir.</span></div><button data-chest="1"'+(S.chest?'':' disabled')+'>Aç</button></div>';
     h+='<div class="row"><div class="em">🐾</div><div class="tx"><b>Gizli altın patiler: '+S.pawF.length+'/'+HPAW.length+'</b><span>Şehre saklandılar; '+(S.pawsOn?S.pawsName:'köpeğin')+' yakındakini koklar. Her 5 patide ödül, hepsinde altın heykel.</span></div></div><div class="row"><div class="em">🎈</div><div class="tx"><b>Patlatılan balon: '+(S.balloons||0)+'</b><span>Kırmızı coin, mavi turbo, altın jeton verir. Yayayken zıplayarak yakala.</span></div></div>';
     h+='<div class="row"><div class="em">🔥</div><div class="tx"><b>Seri: '+S.streak+' · en iyi '+S.best+'</b><span>Üst üste zamanında her teslimat +%5 kazandırır (en çok +%50). Geç kalırsan seri sıfırlanır.</span></div></div>';
     h+='<div class="row"><div class="em">📅</div><div class="tx"><b>Giriş serisi: '+S.login+'. gün</b><span>Her gün gir, ödül büyüsün: 7. günde sandık + 3 jeton. Bir gün atlarsan baştan başlar.</span></div></div>';
@@ -3387,6 +3389,7 @@ $('win').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
   else if(d.offer!==undefined)accept(+d.offer);
   else if(d.vit){closeModal();vitEnter();}
   else if(d.tab){gtab=d.tab;openGarage();}
+  else if((d.use||d.buy)&&TDM.on){sfx.no();toast('Önce bedava turu bitir','bad');}
   else if((d.use||d.buy)&&Ms.length){sfx.no();toast('Kargo taşırken araç değiştiremezsin','bad');}
   else if(d.chest)openChest();
   else if(d.claim!==undefined){const q=S.q.items[+d.claim];if(q&&q.p>=q.g&&!q.c){const rw=qReward(q);q.c=true;S.coins+=rw.coin;S.jeton+=rw.gem;if(!S.q.bonus&&S.q.items.every(x=>x.c)){S.q.bonus=true;S.chest++;toast('⭐ Günün görevleri bitti: bonus sandık!','good');}save();refreshStats();sfx.buy();openGarage();}}
@@ -3504,6 +3507,9 @@ function airFloor(v,gy){if(v.cls!=='heli'&&v.cls!=='drone')return gy;let f=gy;
   for(const m of Ms)if(m.pad&&Math.abs(P.x-m.p.x)<5.6&&Math.abs(P.z-m.p.z)<5.6&&P.y>=m.padY-1.2)f=Math.max(f,m.padY);
   for(const c of colNear(P.x,P.z))if(c.roof&&P.x>c.x0&&P.x<c.x1&&P.z>c.z0&&P.z<c.z1&&P.y>=c.top-1.2)f=Math.max(f,c.top+0.55);return f;}
 function endMission(m){const i=Ms.indexOf(m);if(i<0)return;if(m.pinS){scene.remove(m.pinS);m.pinS=null;}if(m.pad){scene.remove(m.pad);m.pad=null;}if(m.lost&&!m.lostOk)lostDrop(m);Ms.splice(i,1);scene.remove(m.beam,m.ring);$('mission').hidden=!Ms.length;}
+/* 6.2 yeni kurye desteği: ilk seviyelerde kazanç yüksek, 12. seviyede biter */
+const caylak=l=>1+0.4*clamp((12-l)/6,0,1);
+const sandikN=()=>S.deliv<=30?3:5;/* başta daha sık sandık */
 function deliver(m){if(m.oda){odaArrive(m);return;}
   const notes=[],v=curVeh(),late=m.t>m.limit;let r=m.base;
   if(late){r=S.mode==='cirak'?m.base*0.5:0;notes.push(S.mode==='cirak'?'⌛ Geç kaldın: yarı ücret':'⌛ Geç kaldın: ücret yok');}
@@ -3527,13 +3533,14 @@ function deliver(m){if(m.oda){odaArrive(m);return;}
     if(m.pen===0&&v.id!=='yaya')S.cnt.clean++;if(dayF<0.35)S.cnt.night++;if(RAINW>0.5)S.cnt.rain++;if(m.type.id==='kirilgan'&&m.health>=1)S.cnt.frag++;
     if(m.gold)notes.push('✨ Altın kargo 5×');
   }
+  if(!late){const k=caylak(levelInfo(S.xp).l);if(k>1.02){r*=k;notes.push('🌱 Yeni kurye desteği +%'+Math.round((k-1)*100));}}
   if(MOD().pay!==1){r*=MOD().pay;}
   if(late&&S.streak>1)setTimeout(()=>toast('🔥 Seri bozuldu ('+S.streak+')','bad'),1200);if(late)S.streak=0;
   if(v.price){S.wear[v.id]=(S.wear[v.id]||0)+1;if(S.wear[v.id]===WEAR_MAX)setTimeout(()=>toast('🔧 '+v.n+' bakım istiyor. Garaj’dan yaptır, yoksa kazanç düşer','bad'),1500);}
   r=Math.round(r);const xp=Math.round((late?m.xp*0.25:m.xp)*(S.xpb>Date.now()?2:1)),before=levelInfo(S.xp).l;S.coins+=r;S.xp+=xp;S.deliv++;
   if(!late&&m.pen===0){S.clean=(S.clean||0)+1;if(!S.warnOk&&S.clean>=3){S.warnOk=true;setTimeout(()=>toast('✅ 3 temiz teslimat: uyarı hakkın yenilendi','good'),2200);}}else if(m.pen>0)S.clean=0;
   qAdd('deliv',1);if(!late){qAdd('ontime',1);qAdd('coin',r);if(m.pen===0&&m.health>=1)qAdd('clean',1);if(m.multi)qAdd('multi',1);if(dayF<0.35)qAdd('night',1);}
-  S.chestProg=(S.chestProg||0)+1;if(S.chestProg>=5){S.chestProg=0;S.chest++;setTimeout(()=>toast('🎁 Sandık kazandın! Garaj › Ödüller’den aç','good'),1900);}
+  S.chestProg=(S.chestProg||0)+1;if(S.chestProg>=sandikN()){S.chestProg=0;S.chest++;setTimeout(()=>toast('🎁 Sandık kazandın! Garaj › Ödüller’den aç','good'),1900);}
   if(S.deliv%10===0){S.jeton++;setTimeout(()=>toast('💎 '+S.deliv+'. teslimat: +1 jeton','good'),2600);}
   const after=levelInfo(S.xp).l;if(after>before)S.jeton+=after-before;
   save();refreshStats();if(late){sfx.gec();pop('0 🪙','⌛ Geç kaldın · +'+xp+' XP');}else{burst(m.p.x,1.5,m.p.z,FEST,90,7);sfx.teslim(S.streak||0,m.pen===0);pop('+'+fmt(r)+' 🪙',notes.join(' · ')||'Teslim edildi! +'+xp+' XP');kutla(r,m.pen===0);}
@@ -5844,13 +5851,13 @@ $('win').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
 });
 
 /* ═════════ ŞUBE İMPARATORLUĞU ═════════
-   İlerleme: teslimatla coin topla → daha büyük araç al → seviye 5'ten itibaren şube satın al → bir bölgenin
+   İlerleme: teslimatla coin topla → daha büyük araç al → seviye 4'ten itibaren şube satın al → bir bölgenin
    bütün şubelerini al (bölge bonusu) → 10 şubeyle Tır Terminali ya da Hava Kargo Terminali kur.
    Her şubenin kasası gerçek saatle dolar ama en çok 4 saatlik birikir: oyuncu arada bir gelip toplamalı. */
 const REGS=[
- {id:'bati',n:'Batı Yakası',e:'🌳',price:15000,lvl:5,rate:375,rw:[20000,5]},
- {id:'merkez',n:'Şehir Merkezi',e:'🏙️',price:45000,lvl:10,rate:1125,rw:[60000,10]},
- {id:'dogu',n:'Doğu Yakası',e:'🏭',price:90000,lvl:14,rate:2250,rw:[120000,15]},
+ {id:'bati',n:'Batı Yakası',e:'🌳',price:9000,lvl:4,rate:270,rw:[10000,5]},
+ {id:'merkez',n:'Şehir Merkezi',e:'🏙️',price:24000,lvl:8,rate:700,rw:[35000,10]},
+ {id:'dogu',n:'Doğu Yakası',e:'🏭',price:66000,lvl:12,rate:1750,rw:[90000,15]},
  {id:'camli',n:'Çamlı Ada',e:'🌲',price:120000,lvl:15,rate:3000,rw:[100000,12]},
  {id:'limanada',n:'Liman Adası',e:'⚓',price:120000,lvl:15,rate:3000,rw:[150000,14]},
  {id:'tersane',n:'Tersane Adası',e:'🚢',price:180000,lvl:16,rate:4500,rw:[170000,16]},
@@ -6027,7 +6034,7 @@ function vitShow(id){VT.id=id;SUPL.constant=1e5;for(const q of[-1,1]){const o=vi
   VT.ek=v.cls==='tekne'?({kayik:0.42,surat:0.6,jetski:0.4,yelkenli:0.72,yat:1.1,kargo:0.9})[v.kind]:0;player.position.set(P.x,P.y+VT.ek,P.z);player.rotation.set(0,VT.spin,0);
   if(h&&h.g&&!h.g.visible){h.g.visible=true;h.g.position.set(-Math.min(R-0.5,v.r+0.9),0,Math.min(1.4,R*0.25));h.g.rotation.set(0,0.45,0);if(h.cap)h.cap.visible=true;}
   if(typeof petG!=='undefined'&&petG)petG.position.set(P.x+Math.min(R-0.6,v.r+0.8),P.y+0.2,P.z+0.8);}
-function vitEnter(){if(VT.on||HM.on||CUT||PHOTO.on||!PROF.cur)return;if(started){const v=curVeh();if(AIRC[v.cls]&&P.y>groundY(P.x,P.z)+1){toast('Önce yere in','bad');return;}if(Ms.length){toast('Kargo taşırken vitrine girilmez: önce teslim et','bad');return;}if(modalOpen)closeModal();}
+function vitEnter(){if(VT.on||HM.on||CUT||PHOTO.on||!PROF.cur)return;if(started&&TDM.on)tdBit();if(started){const v=curVeh();if(AIRC[v.cls]&&P.y>groundY(P.x,P.z)+1){toast('Önce yere in','bad');return;}if(Ms.length){toast('Kargo taşırken vitrine girilmez: önce teslim et','bad');return;}if(modalOpen)closeModal();}
   VT.sv={x:P.x,y:P.y,z:P.z,h:P.h,hemi:hemi.intensity,sun:sun.intensity,nl:nightLamp.intensity,st:started};P.speed=0;keys.u=keys.d=keys.l=keys.r=keys.b=keys.j=0;
   VT.on=true;VT.vid=S.veh;VT.tab='veh';VT.msg='';VT.zoom=1;VTG.visible=true;document.body.classList.add('invit');$('start').hidden=true;$('vit').hidden=false;
   P.x=VTP.x;P.z=VTP.z;P.y=VTP.y+0.25;P.h=0;P.vy=0;hemi.intensity=0.3;sun.intensity=1.5;for(const m of envMats)m.envMapIntensity=m._ei*0.3;if(envOn)for(const m of envAll)m.envMapIntensity=m._ei*0.22;nightLamp.intensity=0;cullChunks(VTP.x,VTP.z,10);
@@ -6115,7 +6122,24 @@ function camZoom(k){S.zoom=clamp((S.zoom||1)*k,0.55,2.6);}
 {const z=document.createElement('div');z.id='zoomB';z.innerHTML='<button class="ghost" id="zIn" aria-label="Yakınlaştır">＋</button><button class="ghost" id="zOut" aria-label="Uzaklaştır">－</button>';const r=$('right');r.insertBefore(z,$('boost'));
  $('zIn').addEventListener('click',()=>camZoom(1/1.25));$('zOut').addEventListener('click',()=>camZoom(1.25));}
 $('vitBtn').addEventListener('click',()=>{LOBYA=false;try{applyVehicle();}catch(e){}vitEnter();});
-function liveUpdate(dt){if(!started)return;cranesUpd(dt);siteWorkersUpd(dt);homeOutUpd(dt);airUpd(dt);for(const w of WINDS)w[0].rotation.z+=dt*w[1];goalUpd(dt);surpriseUpdate(dt);albumUpdate(dt);showUpdate(dt);skyUpdate(dt);finishUpdate(dt);updDog(dt);updCrit(dt);updDolph(dt);updAirdrop(dt);updBalloons(dt);updPaws(dt);updCust(dt);updAudio(dt);updBreak(dt);
+/* ---- 6.2 bedava tur: pahalı bir aracı 2 dakika dene ---- */
+const TDM={on:false,id:null,t:0,sx:0,sz:0,teklif:null,ts:0,sira:['araba_spor','heli','motor_sport','araba_hiper','araba_gt','motor_maxi']},TDSURE=120;
+{const st=document.createElement('style');st.textContent='#tdB{position:absolute;left:50%;top:33%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:8px;pointer-events:auto;background:linear-gradient(180deg,#8a5cff,#5a35d6);border:2px solid #ffe27a;border-radius:18px;padding:8px 8px 8px 14px;color:#fff;font-size:15px;box-shadow:0 8px 24px rgba(40,10,120,.45);white-space:nowrap;animation:tdg .35s ease-out}#tdB[hidden]{display:none}#tdB small{display:block;font-size:12px;opacity:.9}#tdB button{min-height:44px;padding:0 14px}#tdB .x{min-width:40px;padding:0 8px}@keyframes tdg{from{opacity:0;transform:translateX(-50%) scale(.8)}}';document.head.appendChild(st);
+ const b=document.createElement('div');b.id='tdB';b.hidden=true;$('ui').appendChild(b);b.addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;if(q.dataset.td==='al')tdBasla();else if(q.dataset.td==='bit')tdBit();else tdKapat();});}
+const tdOk=()=>started&&!TDM.on&&!CUT&&!modalOpen&&!Ms.length&&!HM.on&&!VT.on&&!SB.on&&!TEL.on&&!PY.on&&!PZ.on&&!PHOTO.on&&!ODA.race&&!P.fall&&S.odaVeh===undefined&&tzOkVeh()&&!zNear();
+function tdKapat(){TDM.teklif=null;$('tdB').hidden=true;}
+function tdTeklif(id){const v=VEH.find(x=>x.id===id);TDM.teklif=id;TDM.ts=16;const b=$('tdB');b.innerHTML='<span><b>'+v.e+' '+esc(v.n)+'</b><small>2 dakika bedava sür!</small></span><button data-td="al">Dene</button><button class="ghost x" data-td="x" aria-label="Kapat">✕</button>';b.hidden=false;try{modelIste(id);}catch(e){}sfx.coin();}
+function tdBasla(){const id=TDM.teklif;if(!id||!tdOk()){tdKapat();return;}const v=VEH.find(x=>x.id===id);TDM.sx=P.x;TDM.sz=P.z;if(!vehSwitch(id,true)){tdKapat();return;}
+  TDM.on=true;TDM.id=id;TDM.t=TDSURE;TDM.tk=-1;TDM.teklif=null;S.odaVeh=S.veh;S.veh=id;P.speed=0;S.fuel[id]=1;fuelWarn=false;applyVehicle();refreshStats();refreshFuel();save();try{sfx.buy();}catch(e){}pop(v.e+' '+v.n,AIRC[v.cls]?'Yüksel ve şehri havadan gez!':'2 dakika senin, bas gaza!');}
+/* degisti: oyuncu başka bir yolla araçtan indi (teleferik, kayak...) */
+function tdBit(degisti){if(!TDM.on)return;const v=VEH.find(x=>x.id===TDM.id);TDM.on=false;$('tdB').hidden=true;delete S.fuel[TDM.id];delete S.wear[TDM.id];
+  if(!degisti){if(AIRC[v.cls]){P.x=TDM.sx;P.z=TDM.sz;}P.speed=0;P.vy=0;P.fall=null;P.y=groundY(P.x,P.z);S.veh=S.odaVeh||'yaya';delete S.odaVeh;applyVehicle();}else if(!ODA.race)delete S.odaVeh;
+  refreshStats();refreshFuel();save();const lv=levelInfo(S.xp).l;pop('🎁 Tur bitti!',v.n+': '+fmt(v.price)+' coin'+(v.lvl>lv?' · Seviye '+v.lvl:''));}
+function tdUpd(dt){if(TDM.on){if(S.veh!==TDM.id){tdBit(true);return;}if(modalOpen||HM.on||PHOTO.on)return;TDM.t-=dt;const c=Math.max(0,Math.ceil(TDM.t));if(c!==TDM.tk){TDM.tk=c;const b=$('tdB');b.innerHTML='<span>🎁 Bedava tur <b>'+Math.floor(c/60)+':'+String(c%60).padStart(2,'0')+'</b></span><button class="ghost" data-td="bit">Bitir</button>';b.hidden=false;}if(TDM.t<=0)tdBit();return;}
+  if(TDM.teklif){TDM.ts-=dt;if(TDM.ts<=0||!tdOk())tdKapat();return;}
+  if(S.deliv<2)return;const D=S.den||(S.den={n:0,t:12});D.t-=dt;if(D.t>0||!tdOk())return;const L=TDM.sira.filter(id=>!S.owned.includes(id));if(!L.length){D.t=9e9;return;}
+  const id=D.n<TDM.sira.length&&L.includes(TDM.sira[D.n])?TDM.sira[D.n]:L[D.n%L.length];D.n++;D.t=D.n===1?300:480;tdTeklif(id);}
+function liveUpdate(dt){if(!started)return;tdUpd(dt);cranesUpd(dt);siteWorkersUpd(dt);homeOutUpd(dt);airUpd(dt);for(const w of WINDS)w[0].rotation.z+=dt*w[1];goalUpd(dt);surpriseUpdate(dt);albumUpdate(dt);showUpdate(dt);skyUpdate(dt);finishUpdate(dt);updDog(dt);updCrit(dt);updDolph(dt);updAirdrop(dt);updBalloons(dt);updPaws(dt);updCust(dt);updAudio(dt);updBreak(dt);
   if((liveT-=dt)<=0){liveT=0.4;updPath();}}
 let liveT=0;
 
@@ -6125,7 +6149,7 @@ const camT=new THREE.Vector3(),lookT=new THREE.Vector3();
 /* 4.2 elden kargo: sokaktaki biri el eder, yanına gidince görev başlar. Coin dizisi: yol boyunca toplanır */
 const HL={p:null,t:14,spr:null,ex:0},CT={im:null,l:[],t:4,c:0,ct:0};
 function hailTex(){return canvasTex(160,176,(x,w)=>{x.fillStyle='#ffc533';x.beginPath();x.arc(80,74,70,0,7);x.fill();x.beginPath();x.moveTo(56,130);x.lineTo(104,130);x.lineTo(80,172);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(80,74,58,0,7);x.fill();x.font='76px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('📦',80,80);});}
-const sokakOk=()=>started&&!SB.on&&!TEL.on&&!PY.on&&!ODA.race&&!HM.on&&!AIRC[curVeh().cls]&&!SEAC[curVeh().cls];
+const sokakOk=()=>started&&!TDM.on&&!SB.on&&!TEL.on&&!PY.on&&!ODA.race&&!HM.on&&!AIRC[curVeh().cls]&&!SEAC[curVeh().cls];
 function hailEnd(){if(HL.p){HL.p.hail=false;HL.p.idle=0;HL.p.it=20;}HL.p=null;HL.t=12+Math.random()*14;if(HL.spr)HL.spr.visible=false;}
 function hailUpd(dt){if(!HL.p){HL.t-=dt;if(HL.t>0||!sokakOk()||Ms.length||modalOpen)return;HL.t=2;
     let b=null,bd=1e9;for(const p of peds){if(!p.h.g.visible||p.idle)continue;const d=Math.hypot(p.h.g.position.x-P.x,p.h.g.position.z-P.z);if(d>14&&d<70&&d<bd){bd=d;b=p;}}if(!b)return;
@@ -6587,13 +6611,13 @@ loadGLB();loadEnv();loadCity();loadHouses();
 let YUKK=0;function kalanYukle(){if(YUKK)return;YUKK=1;loadTripoTraffic();setTimeout(loadTripoCars,700);setTimeout(loadAnimals,1800);setTimeout(loadTripoSeaAir,3000);setTimeout(dtYukle,4500);}
 setTimeout(kalanYukle,9000);
 
-if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='6.1';
+if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='6.2';
 applyGfx(true);paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 if(DAVET&&PROF.cur)setTimeout(davetGit,1500);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
 window.__home={HM,HOMEB,HDOOR,HSHOP,FUR,homeEnter,homeExit,homePlace,placeOk,placeCancel,homeRot,homePaint,homeSell,ghostTo,setView,shopAcc,openHomeM,openShopM,openCatM,openDecoM,buildRoom,saveCode,loadCode,openBackupM,homeTry,fits};
 window.__w3={LANDS,BRIDGES,MOLAS,AIRPORTS,AIRT,routeD,seaD,landAt,spanAt,groundY,walkable,zoneAt,streetAt,addrOf,hoodAt,renderer,RUNWAYS};
-window.__dp={HD,heliDalga,adHata,adSuz,traffic,tDim,LANDS,BRIDGES,walkable,spanAt,OFR,OF_W,peds,ZWK,ZPLT,sahne:scene,VEH_ARM:ARM,ARMY,DTR,OLT,oltaBasla,oltaBas,oltaBit,balikSvg,BLK,TYR,tyrBasla,tyrAc,tyrBit,iskeleAc,isWater,DOCKS,denizAdim,TKAP,SB,zPX_:z=>zPX(zU(z)),sbStart,ZBANK,zX2,ZRAMP,ZL_:()=>ZL,kumAl,kumDur,SERV,YUZEN,RIHV,ZDOR,ZEV,LIMK,tel2:t=>tel2Start(t),TEL,ZT2:()=>ZTEL2,teklifler:b=>makeOffers(b),POI,DPTS,PLAJ,YB,SUB,RAIN,balon,hava:(k,i,g)=>{if(k!==undefined)KARZ=k;if(i!==undefined)ISLAK=i;if(g!==undefined)dayT=g;return[KARZ,ISLAK,SNOWW,RAINW,dayF,dayT];},boya:()=>paintSky(),HLK,GL,pzStart,parkGen,parkKilit,parkBlock,yukGen,yukSolve,zipla:()=>jump(),TT,LW,colNear,ustBul,groundY,bak:lk=>{Object.assign(S.look,lk);buildHero();},kahraman:()=>hero,VT,vitEnter,vitUI,teklif:()=>{closeModal();openOffers(nearPOI('branch').b);},sesTest:async(k,a,sn,ton)=>{const c=new OfflineAudioContext(1,Math.round(44100*sn),44100),es=SESB;SESB=sesBag(c);try{if(ton)tone(...a);else SESLER[k](0.02,...(a||[]));}finally{SESB=es;}return Array.from((await c.startRendering()).getChannelData(0));},SESLER,sfx,ENGS:()=>({ENG,AC,SX:SESB}),canli:dt=>liveUpdate(dt),VM,VEH,arac:id=>{if(!S.owned.includes(id))S.owned.push(id);S.veh=id;applyVehicle();},cam:camera,bekci,agac:()=>{const o=[];for(const t of trees)if(yolMu(t[0],t[1],0.5))o.push(t.slice(0,2).map(Math.round));return trees.length+' ağaç, yolda '+o.length;},yolMu,trees,DPTS,POI,colliders,adim:(n,d)=>{for(let k=0;k<n;k++){update(d||0.05);if(started&&ODA.on)surpriseUpdate(d||0.05);}},HL,CT,LOB,start,kayit:()=>S,Ms,pyStart,sbStart,telStart,zirve:()=>({ZL:IS.zirve,ZTEL,SB,TEL,PY}),kutla,mkMission,TYPES,PP:()=>P,PZ,pzStart,pzClose,openPzHub,yukGen,yukSolve,yukTap,yukDone,depoGen,depoPut,parkGen,parkBlock,parkTap,turTable,turAdd,famList,famSend,famInbox,weekId,emote,ODA,odaKur,odaKatil,odaKapat,openOda,odaRaceStart,TZ,tzAdd,traffic,keys,P,TZK,HAS,useTrap,tzGain,tzNext,hasanStart,mkMission,updTraps,PARKED,peds,JOY,TB,TT,loadTripoCar,VEH,PAINT,EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
+window.__dp={TDM,HD,heliDalga,adHata,adSuz,traffic,tDim,LANDS,BRIDGES,walkable,spanAt,OFR,OF_W,peds,ZWK,ZPLT,sahne:scene,VEH_ARM:ARM,ARMY,DTR,OLT,oltaBasla,oltaBas,oltaBit,balikSvg,BLK,TYR,tyrBasla,tyrAc,tyrBit,iskeleAc,isWater,DOCKS,denizAdim,TKAP,SB,zPX_:z=>zPX(zU(z)),sbStart,ZBANK,zX2,ZRAMP,ZL_:()=>ZL,kumAl,kumDur,SERV,YUZEN,RIHV,ZDOR,ZEV,LIMK,tel2:t=>tel2Start(t),TEL,ZT2:()=>ZTEL2,teklifler:b=>makeOffers(b),POI,DPTS,PLAJ,YB,SUB,RAIN,balon,hava:(k,i,g)=>{if(k!==undefined)KARZ=k;if(i!==undefined)ISLAK=i;if(g!==undefined)dayT=g;return[KARZ,ISLAK,SNOWW,RAINW,dayF,dayT];},boya:()=>paintSky(),HLK,GL,pzStart,parkGen,parkKilit,parkBlock,yukGen,yukSolve,zipla:()=>jump(),TT,LW,colNear,ustBul,groundY,bak:lk=>{Object.assign(S.look,lk);buildHero();},kahraman:()=>hero,VT,vitEnter,vitUI,teklif:()=>{closeModal();openOffers(nearPOI('branch').b);},sesTest:async(k,a,sn,ton)=>{const c=new OfflineAudioContext(1,Math.round(44100*sn),44100),es=SESB;SESB=sesBag(c);try{if(ton)tone(...a);else SESLER[k](0.02,...(a||[]));}finally{SESB=es;}return Array.from((await c.startRendering()).getChannelData(0));},SESLER,sfx,ENGS:()=>({ENG,AC,SX:SESB}),canli:dt=>liveUpdate(dt),VM,VEH,arac:id=>{if(!S.owned.includes(id))S.owned.push(id);S.veh=id;applyVehicle();},cam:camera,bekci,agac:()=>{const o=[];for(const t of trees)if(yolMu(t[0],t[1],0.5))o.push(t.slice(0,2).map(Math.round));return trees.length+' ağaç, yolda '+o.length;},yolMu,trees,DPTS,POI,colliders,adim:(n,d)=>{for(let k=0;k<n;k++){update(d||0.05);if(started&&ODA.on)surpriseUpdate(d||0.05);}},HL,CT,LOB,start,kayit:()=>S,Ms,pyStart,sbStart,telStart,zirve:()=>({ZL:IS.zirve,ZTEL,SB,TEL,PY}),kutla,mkMission,TYPES,PP:()=>P,PZ,pzStart,pzClose,openPzHub,yukGen,yukSolve,yukTap,yukDone,depoGen,depoPut,parkGen,parkBlock,parkTap,turTable,turAdd,famList,famSend,famInbox,weekId,emote,ODA,odaKur,odaKatil,odaKapat,openOda,odaRaceStart,TZ,tzAdd,traffic,keys,P,TZK,HAS,useTrap,tzGain,tzNext,hasanStart,mkMission,updTraps,PARKED,peds,JOY,TB,TT,loadTripoCar,VEH,PAINT,EVP,buildHero,glbHuman,player,setAct,__mk:makeOffers,camera,scene,IS,LANDS,SITES,CRANES,VT,vitEnter,vitExit,vitShow,LW,DYN,VM,get Ms(){return Ms;},roofFor,toast,get offers(){return offers;},closeModal:()=>closeModal(),renderer,EVX,GULLS,FLIES,SPV,get SIMIT(){return SIMIT;},say,resGift,evExtraStart,DOCKS,APORT,isWater,vehSwitch,portInteract,COAST,TR,EMO,emote,SNOWMEN,get SNOWW(){return SNOWW;},setDate(d){DATEOV=d;},specialDay,STORY2,cornerPts,RES,STORY,PHOTO,BADGES,storyIntro,storyStart,togglePhoto,snap,lostActive,albumHTML,RAIN,RBOW,POT,EV,HAS,EMG,UFOEV,get ICE(){return ICE;},openWheel,spinWheel,evStart,evEnd,rainbow,get RAINW(){return RAINW;},AD,BAL,HPAW,CRIT,FLOCK,DOG,ANIM,horn,adReward,get playT(){return playT;},set playT(v){playT=v;},district,blockPos,roadPos,MODEL,MFWD,PLACE,get MODEL_OK(){return MODEL_OK;},offlineEarn,applyGfx,get G(){return G;},colliders,keys,step(n,dt){dt=dt||0.05;for(let i=0;i<n;i++){if(HM.on){homeUpd(dt);continue;}if(CUT)updateCut(dt);else update(dt);coTick(dt);liveUpdate(dt);}drvUpd();},liveUpdate,drvUpd,DRV,openMode,TYPES,get camMode(){return camMode;},get CUT(){return CUT;},startIndoor,toggleCockpit,setCam,coNewDay,coClick,doFall,remount,VEH,LBY,renderer,S,P,POI,GL,get hero(){return hero;},CHUNKS,sig,traffic,peds,openGarage,setTab(t){gtab=t;},accept,openOffers,applyVehicle,refreshStats,setDay(t){dayT=t;},Ms,get mission(){return Ms[0];}};
 })();
 </script>
 <script>
