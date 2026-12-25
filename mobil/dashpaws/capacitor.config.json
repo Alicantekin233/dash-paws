@@ -4,6 +4,12 @@
   "webDir": "www",
   "backgroundColor": "#5a35d6",
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#5a35d6", "showSpinner": false }
+    "SplashScreen": {
+      "launchShowDuration": 2500,
+      "backgroundColor": "#5a35d6",
+      "showSpinner": false,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 150
+    }
   }
 }
