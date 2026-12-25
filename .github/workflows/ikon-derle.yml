@@ -1,4 +1,4 @@
-# Yalnız uygulama simgesini ve açılış görselini derler (Assets.car). Çıktı "ikon" adıyla indirilir.
+# Yalnız uygulama simgesini ve açılış görselini derler (Assets.car). Çıktı derleme/ikon dalına yazılır.
 name: İkon derle
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
         type: string
         default: macos-15
 permissions:
-  contents: read
+  contents: write
 jobs:
   ikon:
     runs-on: ${{ inputs.makine }}
@@ -21,8 +21,9 @@ jobs:
           mkdir out
           xcrun actool mobil/dashpaws/ios/App/App/Assets.xcassets --compile out --platform iphoneos --minimum-deployment-target 16.0 --app-icon AppIcon --target-device iphone --target-device ipad --output-partial-info-plist out/kismi.plist --output-format human-readable-text
           ls -la out; plutil -p out/kismi.plist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ikon
-          path: out
-          retention-days: 3
+      - run: |
+          cd out; git init -q -b ikon; git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A; git commit -qm "Derlenmiş simge"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ikon:derleme/ikon
+        env:
+          GH_TOKEN: ${{ github.token }}
