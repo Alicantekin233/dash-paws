@@ -35,10 +35,17 @@ else:
 c = x509.load_der_x509_certificate(base64.b64decode(cert['attributes']['certificateContent']))
 enc = ser.PrivateFormat.PKCS12.encryption_builder().kdf_rounds(50000).key_cert_algorithm(pkcs12.PBES.PBESv1SHA1And3KeyTripleDESCBC).hmac_hash(hashes.SHA1()).build(os.environ['PAROLA'].encode())
 open(CIKTI + '/imza.p12', 'wb').write(pkcs12.serialize_key_and_certificates(b'imza', key, c, None, enc))
-ad = f"{APP}-github-{cert['id']}"
+BULUT = APP == 'dashpaws'  # iCloud anahtar-değer yedeği
+bid = next(b for b in istek('GET', 'bundleIds', params={'filter[identifier]': BUNDLE})['data'] if b['attributes']['identifier'] == BUNDLE)
+if BULUT:
+    var = [y['attributes']['capabilityType'] for y in istek('GET', f"bundleIds/{bid['id']}/bundleIdCapabilities")['data']]
+    if 'ICLOUD' not in var:
+        istek('POST', 'bundleIdCapabilities', json={'data': {'type': 'bundleIdCapabilities', 'attributes': {'capabilityType': 'ICLOUD', 'settings': [{'key': 'ICLOUD_VERSION', 'options': [{'key': 'XCODE_6'}]}]},
+            'relationships': {'bundleId': {'data': {'type': 'bundleIds', 'id': bid['id']}}}}})
+        print('iCloud yeteneği eklendi')
+ad = f"{APP}-github-{cert['id']}" + ('-icloud' if BULUT else '')
 prof = next((p for p in istek('GET', 'profiles', params={'filter[name]': ad})['data'] if p['attributes']['profileState'] == 'ACTIVE'), None)
 if not prof:
-    bid = next(b for b in istek('GET', 'bundleIds', params={'filter[identifier]': BUNDLE})['data'] if b['attributes']['identifier'] == BUNDLE)
     prof = istek('POST', 'profiles', json={'data': {'type': 'profiles', 'attributes': {'name': ad, 'profileType': 'IOS_APP_STORE'},
         'relationships': {'bundleId': {'data': {'type': 'bundleIds', 'id': bid['id']}}, 'certificates': {'data': [{'type': 'certificates', 'id': cert['id']}]}}}})['data']
     print('imza profili oluşturuldu')

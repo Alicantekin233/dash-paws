@@ -47,6 +47,10 @@ jobs:
           python - "$T" <<'P'
           import plistlib, sys
           t = sys.argv[1]; e = plistlib.load(open(t + '/p.plist', 'rb'))['Entitlements']; e.pop('keychain-access-groups', None)
+          # profildeki joker iCloud izinleri yerine yalnız kullandığımız anahtar-değer deposu
+          kv = 'com.apple.developer.ubiquity-kvstore-identifier'; vardi = kv in e
+          for k in [k for k in e if 'icloud' in k or 'ubiquity' in k]: e.pop(k)
+          if vardi: e[kv] = e['application-identifier']
           plistlib.dump(e, open(t + '/ent.plist', 'wb')); print(e)
           P
           printf %s "$PAROLA" > "$T/parola"
