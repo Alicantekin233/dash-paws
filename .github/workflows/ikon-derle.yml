@@ -1,0 +1,28 @@
+# Yalnız uygulama simgesini ve açılış görselini derler (Assets.car). Çıktı "ikon" adıyla indirilir.
+name: İkon derle
+on:
+  workflow_dispatch:
+    inputs:
+      makine:
+        type: string
+        default: macos-15
+permissions:
+  contents: read
+jobs:
+  ikon:
+    runs-on: ${{ inputs.makine }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: mobil/dashpaws/ios/App/App/Assets.xcassets
+      - run: |
+          ls -d /Applications/Xcode*.app; xcodebuild -version
+          mkdir out
+          xcrun actool mobil/dashpaws/ios/App/App/Assets.xcassets --compile out --platform iphoneos --minimum-deployment-target 16.0 --app-icon AppIcon --target-device iphone --target-device ipad --output-partial-info-plist out/kismi.plist --output-format human-readable-text
+          ls -la out; plutil -p out/kismi.plist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ikon
+          path: out
+          retention-days: 3
