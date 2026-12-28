@@ -1,4 +1,4 @@
-<body style="margin:0;background:#000"><link rel="stylesheet" href="assets/fonts/fonts.css"><script src="lib/three.min.js"></script><script src="lib/GLTFLoader.js"></script><script src="lib/RGBELoader.js"></script><script>
+<body style="margin:0;background:#000"><link rel="stylesheet" href="assets/fonts/fonts.css"><script src="lib/three.min.js"></script><script src="lib/GLTFLoader.js"></script><script src="tools/ikon/RGBELoader.js"></script><script>
 const N=1024,V=+(new URLSearchParams(location.search).get('v')||1);
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(2);R.setSize(N,N);R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.append(R.domElement);
 const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.05,100);
@@ -25,7 +25,7 @@ const DU={d:{value:new THREE.Matrix4()},p:{value:(()=>{const k=document.createEl
 function sapka(g,ex,ey,ez,hy=.345,sz=.15){g.traverse(q=>{if(q.isMesh)q.material.onBeforeCompile=h=>{h.uniforms.dM=DU.d;h.uniforms.dP=DU.p;h.vertexShader='uniform mat4 dM;varying vec3 vD;\n'+h.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvD=(dM*modelMatrix*vec4(transformed,1.)).xyz;');h.fragmentShader='uniform sampler2D dP;varying vec3 vD;\n'+h.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(vD.z>0.&&abs(vD.x)<.5&&abs(vD.y)<.5){float a=texture2D(dP,vD.xy+.5).a;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.96),a);}');}});
 g.updateMatrixWorld(true);const P=new THREE.Vector3();g.B.Head.getWorldPosition(P);const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(ex,ey,ez,'YXZ'));const T=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.45,0,0));const o=new THREE.Vector3(0,hy,.02).applyQuaternion(q).add(P);const m=new THREE.Matrix4().compose(o,q.clone().multiply(T),new THREE.Vector3(sz,sz,sz));DU.d.value.copy(m).invert();}
 const v3=(a,b,c)=>new THREE.Vector3(a,b,c);
-(async()=>{const h=await new Promise((a,b)=>new THREE.RGBELoader().load('assets/env/sehir.hdr',a,0,b));const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromEquirectangular(h).texture;
+(async()=>{const h=await new Promise((a,b)=>new THREE.RGBELoader().load('tools/ikon/sehir.hdr',a,0,b));const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromEquirectangular(h).texture;
 S.traverse(o=>0);
 
 function koli(w,hh,dd,kap=1){const g=new THREE.Group(),t=.02,f=face('on'),y=face();const P=(m,a,b2,c,x,yy,z,rx=0,rz=0)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(a,b2,c),m);q.position.set(x,yy,z);q.rotation.set(rx,0,rz);q.castShadow=q.receiveShadow=true;g.add(q);return q;};
