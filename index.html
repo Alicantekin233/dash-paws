@@ -363,7 +363,7 @@ body:not(.oyunda) #ui{visibility:hidden}body:not(.oyunda) #toasts{visibility:vis
     <button id="go" hidden>▶ OYNA</button>
     <div class="sttiles" id="stTiles" hidden><button id="stOda"><i>👥</i><b>Arkadaşınla</b><small>Oda kur ya da katıl</small></button><button id="stKayak"><i>🏂</i><b>Zirve Adası</b><small>Snowboardla in</small></button><button id="vitBtn"><i>🏆</i><b>Garajım</b><small>Araçların</small></button></div>
     <div id="stTease" class="tease" aria-live="polite"></div>
-    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><button class="ghost" id="gizBtn">🔒 Gizlilik</button><span id="surumTag">sürüm 7.5</span></div>
+    <div class="stlinks"><button class="ghost" id="howBtn">❓ Nasıl oynanır</button><button class="ghost" id="veliBtn" hidden>👪 Veli</button><button class="ghost" id="gizBtn">🔒 Gizlilik</button><span id="surumTag">sürüm 7.6</span></div>
   </div>
   <div id="wiz" hidden></div>
   <div id="how" hidden><h2>Nasıl oynanır</h2>
@@ -1066,14 +1066,42 @@ const PLK={'a_hatch.glb':0.4,'a_sedan.glb':0.46,'a_suv.glb':0.34,'a_ev.glb':0.47
 /* araçların önündeki kendi rozetimiz: pati */
 const PATIY={'a_hatch.glb':[0.45,0.08],'a_sedan.glb':[0.445,0.09],'a_suv.glb':[0.54,0.08],'a_ev.glb':[0.56,0.07],'a_spor.glb':[0.47,0.07],'a_gt.glb':[0.51,0.07],'a_hiper.glb':[0.55,0.07],'a_van.glb':[0.455,0.1],'a_panel.glb':[0.325,0.12],'a_kamyonet.glb':[0.46,0.12],'a_kamyon.glb':[0.44,0.13],'a_cekici.glb':[0.395,0.15]};
 const PATIM=new THREE.MeshStandardMaterial({roughness:0.35,metalness:0.3,map:(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#e9edf2';x.fillRect(0,0,128,128);x.fillStyle='#12305c';x.beginPath();x.arc(64,64,56,0,7);x.fill();x.fillStyle='#ffc533';for(const[a,b,w,h]of[[64,82,23,18],[34,57,10,13],[54,38,10,14],[76,38,10,14],[95,57,10,13]]){x.beginPath();x.ellipse(a,b,w,h,0,0,7);x.fill();}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;})()});
+/* 7.6 teker ayıklama: üretilen modellerde teker parçasına çamurluk kırıntıları yapışık gelebiliyor ve aks hafif eğik durabiliyor.
+   Teker dönünce bunlar savrulup yalpalama gibi görünüyordu. Burada tekerin gerçek merkezi ve yarıçapı bulunur, teker olmayan üçgenler
+   ayrılıp gövdede sabit bırakılır, eğik aks düzeltilir. */
+function tekerAyikla(g0){const g=g0.index?g0.toNonIndexed():g0,P=g.attributes.position,N=P.count,X=new Float32Array(N),Y=new Float32Array(N),Z=new Float32Array(N),D=new Float32Array(N);
+  for(let i=0;i<N;i++){X[i]=P.getX(i);Y[i]=P.getY(i);Z[i]=P.getZ(i);}const med=a=>{const q=Float32Array.from(a).sort();return q[q.length>>1];};
+  /* yoğun dış sınır: en dıştan içe doğru, köşelerin en az %4'ünün toplandığı ilk halka */
+  const yogun=(q,oran,pay)=>{const n=q.length,need=Math.max(12,n*oran);for(let k=n-1;k>0;k--){const lo=q[k]*pay;let a=0,b=k;while(a<b){const m=a+b>>1;if(q[m]<lo)a=m+1;else b=m;}if(k-a+1>=need)return q[k];}return q[n-1];};
+  let cx=med(X),cy=med(Y),cz=med(Z),R=0;
+  for(let it=0;it<4;it++){for(let i=0;i<N;i++)D[i]=Math.hypot(Y[i]-cy,Z[i]-cz);R=yogun(Float32Array.from(D).sort(),0.04,0.95);let n=0,sr=0;for(let i=0;i<N;i++)if(D[i]>=0.9*R&&D[i]<=R*1.001){sr+=D[i];n++;}if(!n)break;const rm=sr/n;let sy=0,sz=0;for(let i=0;i<N;i++)if(D[i]>=0.9*R&&D[i]<=R*1.001){sy+=(Y[i]-cy)/D[i]*(D[i]-rm);sz+=(Z[i]-cz)/D[i]*(D[i]-rm);}cy+=2*sy/n;cz+=2*sz/n;}
+  for(let i=0;i<N;i++)D[i]=Math.hypot(Y[i]-cy,Z[i]-cz);const hw=yogun(Float32Array.from(X).map(x=>Math.abs(x-cx)).sort(),0.03,0.9),ok=i=>D[i]<=R*1.025&&Math.abs(X[i]-cx)<=hw*1.06;
+  const ic=[],dis=[];for(let i=0;i<N;i+=3)(ok(i)&&ok(i+1)&&ok(i+2)?ic:dis).push(i);
+  const bb=new THREE.Box3().setFromBufferAttribute(P),eski=()=>{const c=bb.getCenter(new THREE.Vector3());g.translate(-c.x,-c.y,-c.z);return{geo:g,c,r:Math.min(bb.max.y-bb.min.y,bb.max.z-bb.min.z)/2,w:bb.max.x-bb.min.x,rest:null,kotu:true};};
+  if(!(R>0.05)||ic.length<N/3*0.55||dis.length>N/3*0.15&&R<(bb.max.y-bb.min.y)*0.42)return eski();/* teker düzgün çıkarılamıyor: yerine sade teker takılır */
+  const kes=L=>{const q=new THREE.BufferGeometry();for(const k in g.attributes){const a=g.attributes[k],s_=a.itemSize,d=new a.array.constructor(L.length*3*s_);L.forEach((i,j)=>d.set(a.array.subarray(i*s_,(i+3)*s_),j*3*s_));q.setAttribute(k,new THREE.BufferAttribute(d,s_,a.normalized));}return q;};
+  const geo=dis.length?kes(ic):g,rest=dis.length?kes(dis):null;
+  /* aks yönü: teker köşelerinin en az yayıldığı doğrultu */
+  {let mx=0,my=0,mz=0,n=0;const C=[1e-9,0,0,0,1e-9,0,0,0,1e-9],q=geo.attributes.position;for(let i=0;i<q.count;i++){mx+=q.getX(i);my+=q.getY(i);mz+=q.getZ(i);n++;}mx/=n;my/=n;mz/=n;
+   for(let i=0;i<q.count;i++){const a=q.getX(i)-mx,b=q.getY(i)-my,c=q.getZ(i)-mz;C[0]+=a*a;C[1]+=a*b;C[2]+=a*c;C[4]+=b*b;C[5]+=b*c;C[8]+=c*c;}C[3]=C[1];C[6]=C[2];C[7]=C[5];
+   const m=new THREE.Matrix3().fromArray(C),I=m.clone();let v=new THREE.Vector3(1,0,0);try{I.invert?I.invert():I.getInverse(m);for(let k=0;k<50;k++)v.applyMatrix3(I).normalize();if(v.x<0)v.negate();}catch(e){v.set(1,0,0);}
+   const ac=Math.acos(clamp(v.x,-1,1));if(ac>=0.5)return eski();
+   /* eğik ya da yamuk aks: teker yüzleri dik kalacak şekilde aks x eksenine çekilir */
+   if(ac>0.008){const ky=v.y/v.x,kz=v.z/v.x;for(const ad of['position','normal']){const q2=geo.attributes[ad];if(!q2)continue;for(let i=0;i<q2.count;i++){if(ad==='position'){const x=q2.getX(i)-cx;q2.setY(i,q2.getY(i)-ky*x);q2.setZ(i,q2.getZ(i)-kz*x);}}q2.needsUpdate=true;}}
+   if(window.__kontrol)(window.__tk=window.__tk||[]).push([N/3,dis.length,(ac*57.3).toFixed(1),R.toFixed(2),'alt'+(cy-R).toFixed(2)].join(' '));}
+  geo.translate(-cx,-cy,-cz);return{geo,c:new THREE.Vector3(cx,cy,cz),r:R,w:hw*2,rest};}
 function loadTripoCar(file,sub,key,pm,cb,fail){new THREE.GLTFLoader().load('assets/models/'+file,g=>{try{g.scene.updateMatrixWorld(true);let body=null;const ws=[];
     g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.name||(o.parent&&o.parent.name)||'',geo=plainGeo(o.geometry,o.matrixWorld);if(/^w_/.test(n))ws.push([n,geo]);else body=[geo,o.material];});
     if(!body||ws.length<4)throw new Error('gövde ya da teker eksik');
     for(const c of sub.children)c.visible=false;sub.tripo=true;
     const map=body[1].map,bm=new THREE.Mesh(body[0],paintMat(map,pm,1));bm.castShadow=true;sub.add(bm);
     const wm=jantMat(map),arr=LW[key]=LW[key]||[];arr.length=0;
-    for(const[n,geo]of ws){geo.computeBoundingBox();const c=geo.boundingBox.getCenter(new THREE.Vector3()),r=(geo.boundingBox.max.y-geo.boundingBox.min.y)/2;geo.translate(-c.x,-c.y,-c.z);
-      const pv=new THREE.Group();pv.position.copy(c);sub.add(pv);const sp=new THREE.Group();pv.add(sp);const w=new THREE.Mesh(geo,wm);w.castShadow=true;sp.add(w);arr.push({pv,sp,front:n.charAt(2)==='f',r});}
+    const TL=ws.map(([n,g0])=>[n,tekerAyikla(g0)]),sade=TL.some(q=>q[1].kotu);
+    for(const[n,T]of TL){const c=T.c,r=T.r;if(c.y<r-0.015)c.y=r-0.015;/* yere gömülen teker yol hizasına çekilir */if(T.rest&&!sade){T.rest.computeBoundingSphere();const km=new THREE.Mesh(T.rest,bm.material);km.castShadow=true;sub.add(km);}
+      const pv=new THREE.Group();pv.position.copy(c);sub.add(pv);const sp=new THREE.Group();pv.add(sp);
+      if(sade){/* modelin tekeri bozuk: temiz, yuvarlak bir teker */const w=clamp(T.w,0.18,r*0.75),t=new THREE.Mesh(WG.clone().scale(w,r,r),TIRE);t.castShadow=true;sp.add(t);sp.add(new THREE.Mesh(WG.clone().scale(w+0.02,r*0.58,r*0.58),PRIM));for(let k=0;k<2;k++){const q=part(UB,SPOKEM,w+0.035,r*1.08,r*0.16,0,0,0,sp);q.rotation.x=k*Math.PI/2;}}
+      else{const w=new THREE.Mesh(T.geo,wm);w.castShadow=true;sp.add(w);}
+      arr.push({pv,sp,front:n.charAt(2)==='f',r});}
     body[0].computeBoundingBox();const bb=body[0].boundingBox;{const o=PLK[file];if(o){const q=body[0].attributes.position,y=bb.max.y*o;let z=0;for(let i=0;i<q.count;i++)if(Math.abs(q.getX(i))<0.24&&Math.abs(q.getY(i)-y)<0.07)z=Math.min(z,q.getZ(i));plateAt(sub,0,y,z-0.012);}}{const y=PATIY[file];if(y){const Y=bb.max.y*y[0],R_=y[1],q=body[0].attributes.position;let z=0;for(let i=0;i<q.count;i++)if(Math.abs(q.getX(i))<R_&&Math.abs(q.getY(i)-Y)<R_*0.9)z=Math.max(z,q.getZ(i));const m=new THREE.Mesh(new THREE.CircleGeometry(R_,24),PATIM);m.position.set(0,Y,z+0.012);sub.add(m);}}if(cb)cb(sub,bb);
   }catch(e){console.warn('Araç modeli kurulamadı:',file,e.message+' '+(e.stack||'').slice(0,300));if(fail)fail();}},undefined,e=>console.warn('Araç modeli yüklenemedi:',file,e));}
 /* tekne ve uçak gövdeleri: yeşil anahtarlı tek parça; dönen pervaneler eski koddan, buruna ve motorlara taşınır */
@@ -2652,7 +2680,7 @@ function liveWheels(par,pos,r,w,key){const tg=WG.clone().scale(w,r,r),rg=WG.clon
     arr.push({pv,sp,front:!!front,r});}}
 function swapWheels(par,kd,key){for(const c of par.children)if(c.geometry===kd.wheels[0]||c.geometry===kd.wheels[1])c.visible=false;const c=kd._c,wx=c.W/2-0.075;
   liveWheels(par,[[-wx,c.wz[0],1],[wx,c.wz[0],1],[-wx,c.wz[1],0],[wx,c.wz[1],0]],c.wr,0.24,key);}
-function wheelsUpd(v,dt){const a=LW[lwKey(v)];if(!a)return;const sa=clamp(P.sa||0,-0.5,0.5);for(const w of a){w.sp.rotation.x+=P.speed*dt/w.r;if(w.front)w.pv.rotation.y=sa;}}
+function wheelsUpd(v,dt){const a=LW[lwKey(v)];if(!a)return;const sa=clamp(P.sa||0,-0.42,0.42);for(const w of a){w.sp.rotation.x+=P.speed*dt/w.r;if(w.front)w.pv.rotation.y=sa;}}
 function trailerUpd(v,dt){if(v.cls!=='tir'||v.kind==='kamyon')return;const Lt=v.kind==='pro'?8.2:6.8;if(P.th===undefined)P.th=P.h;
   let d=P.h-P.th;d=Math.atan2(Math.sin(d),Math.cos(d));d-=Math.abs(P.speed)/Lt*Math.sin(d)*dt;d=clamp(d,-1.2,1.2);P.th=P.h-d;VM.tir.hitch.rotation.y=-d;}
 /* plaka */
@@ -7225,7 +7253,7 @@ loadGLB();loadEnv();loadCity();loadHouses();
 let YUKK=0;function kalanYukle(){if(YUKK)return;YUKK=1;loadTripoTraffic();loadTripoCars();setTimeout(loadAnimals,60);setTimeout(loadTripoSeaAir,120);setTimeout(dtYukle,180);}
 setTimeout(kalanYukle,6000);
 
-if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='7.5';
+if(window.UYG&&UYG.odaKapali&&$('odaBtn'))$('odaBtn').hidden=true;if(window.UYG&&$('surumTag'))$('surumTag').textContent='7.6';
 applyGfx(true);paintSky();buildHero();applyPet();drawMini();requestAnimationFrame(loop);
 if(DAVET&&PROF.cur)setTimeout(davetGit,1500);
 window.__emp={REGS,BRREG,TERMS,buyBranch,upBranch,buyTerm,collectAll,kasaTotal,nextGoal,impTab,brAcc,brRate,regDone,ownedBr,empWelcome};
